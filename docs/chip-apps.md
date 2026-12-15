@@ -62,6 +62,7 @@ The [filmed receipt](devnet.json) contains the public packet from slot 533458239
 ```sh
 node tools/verify-devnet.mjs docs/devnet.json
 node tools/verify-devnet.mjs docs/devnet.json --online
+node tools/verify-devnet.mjs docs/devnet-first.json --online
 # Live hardware with pyserial, after disconnecting the browser from the port
 SAMETICK_PORT=COM14 node tools/verify-devnet.mjs --live
 ```

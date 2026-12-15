@@ -2,7 +2,7 @@
 
 **Two crates were over the temperature limit. The board reported zero alerts.** Four BIO cores wrote at once. Separating those writes recovered both alerts on a physical Dabao A0. We used sample temperatures and measured the actual event register over USB.
 
-[Watch the captioned live demo](docs/apps.mp4) · [Download Chip apps for offline use](https://github.com/anshitraj/dabao/raw/refs/heads/main/submission/ChipApps.html) · [Reproduce the results](docs/chip-apps.md)
+[Watch the captioned live demo](docs/apps.mp4) · [Timed narration](submission/voiceover.md) · [Download Chip apps for offline use](https://github.com/anshitraj/dabao/raw/refs/heads/main/submission/ChipApps.html) · [Reproduce the results](docs/chip-apps.md)
 
 Open the downloaded file and choose **Replay recording**. Try **Sweep 256 · model** to explore the timing map. The corresponding [physical sweep](docs/program-sweep.json) lost at least one alert in **184 of 256** schedules. BIO-sim's internal event latch matched the board in the example runs. Its status read sometimes differed, so the lab preserves both.
 
@@ -10,7 +10,16 @@ Open the downloaded file and choose **Replay recording**. Try **Sweep 256 · mod
 
 Run `npm ci` and `npm run dev` with Node 24, then open [Chip apps](http://127.0.0.1:5173/#apps). Write up to twelve instructions from a 19-operation RV32I subset and compare the model, local BIO-sim and a [compatible board](docs/hardware-setup.md).
 
-**Solana Devnet** fetches a finalized transaction on demand and verifies its Ed25519 signature on the Dabao CPU. It checks a one-bit change as a negative control. [See the recorded transaction on Explorer](https://explorer.solana.com/tx/38j5Tw6CkJjhiNJc8hXzWoajgDq64S9XpimoXXw8N8JfGeXAGNBDUwaEhKv6iaNepibAjDZQ5sdNobUUvADUTR8P?cluster=devnet) or [inspect the USB replies](docs/devnet.json). The offline download replays that capture. No wallet, funding or payment is involved.
+## Verify the Solana Devnet results
+
+In both runs, Dabao and WebCrypto accepted the original Ed25519 signature and rejected a copy with one signature bit changed. Devnet RPC supplied the finalized transaction. The board checked the signature on its CPU. No wallet or payment was involved.
+
+| Run | Solana Explorer | Packet and USB replies |
+|---|---|---|
+| [In the video at 00:49.84](docs/apps.mp4) | [Slot 533458239](https://explorer.solana.com/tx/38j5Tw6CkJjhiNJc8hXzWoajgDq64S9XpimoXXw8N8JfGeXAGNBDUwaEhKv6iaNepibAjDZQ5sdNobUUvADUTR8P?cluster=devnet) | [Filmed receipt](docs/devnet.json) |
+| First hardware check | [Slot 533457701](https://explorer.solana.com/tx/5Y3Nvw7rPmrsaZUtwmWA2om1AsRMUHNRuZTFXDL7wbbSbTnKmKuna7Gb9SajTWCmGGGPyQq49zipuBEWXq4vFtso?cluster=devnet) | [First receipt](docs/devnet-first.json) |
+
+[Recheck both transactions or try a live board](docs/chip-apps.md#live-solana-devnet-verification) · [Verification code](tools/verify-devnet.mjs). The downloadable app replays the filmed receipt.
 
 ## Discover the FIFO behavior
 
