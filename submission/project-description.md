@@ -1,8 +1,10 @@
-# SameTick · When PASS hides a failure
+# Dabao Processor Lab
 
-A Dabao takes four jobs marked P, A, S, S. Its four processors return PASS. A normal string comparison passes. Job IDs tell a different story. Two cores received job 03, while job 04 stayed in the queue.
+What happens when four processors try to read from the same queue? Dabao Processor Lab is a browser app that lets you try it on a real Dabao board. Enter four letters, set the timing and follow the arrows to see which processor read each letter.
 
-SameTick is a local concurrency debugger for the four RISC-V cores in Baochip-1x’s BIO engine. The schedule controls let you group readers, inspect an RTL clock edge, and test exactly-once delivery. The repair engine separates simultaneous readers while keeping earlier groups ahead of later ones. Running the repaired schedule produces PASS again. This time four different jobs arrive.
+Try PASS. When the last two processors read together, both receive the first S. The output still spells PASS, but the second S sits unread. Click **Separate the readers**. The word stays the same. Now each processor has read a different numbered card.
+
+The app runs small RISC-V programs on the four BIO processors inside the Baochip-1x. It compares what arrives over USB with the results of a simulation of the published circuit design. You can inspect the simulated clock cycle where two processors read the same card.
 
 Reversing the experiment turned up a [question about the programming manual](../docs/writer-finding.md). Four cores wrote to an empty queue and each reported completion separately. Only core 0 appeared in the queue. The manual describes contenders waiting their turn. The published design reproduced the board result. Separating the writers restored all four entries.
 

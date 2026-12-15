@@ -1,5 +1,7 @@
 # Verification notes
 
+The numbered cards in the browser represent individual entries in the hardware queue. The protocol calls these entries jobs. The existing `sametick-lab-1` and `sametick-lab-2` format names keep earlier captures readable.
+
 ## Independent paths
 
 Model v1 assigns job index equal to the rank of each requested group. RTL and USB instead parse packed FIFO values. Each job is a Unicode scalar in bits 20–0 and a one-based ID in bits 29–21. Reports place hardware core identity in bits 31–30. Four scalar values are required. A grapheme made of multiple code points occupies multiple positions.

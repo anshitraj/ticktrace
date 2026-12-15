@@ -24,7 +24,7 @@ test("workbench, keyboard, correction, export, import, explorer", async ({
   await button("Run experiment").click();
   await expect(p.locator("h1")).toContainText("BBBB");
   await button("Reset").click();
-  await button("Make every job unique").click();
+  await button("Read one at a time").click();
   await expect(p.locator(".response")).toContainText("Before BOBA");
   await expect(p.locator(".response")).toContainText("After BAOT");
   const download = p.waitForEvent("download");
@@ -38,8 +38,8 @@ test("workbench, keyboard, correction, export, import, explorer", async ({
   await button("Cancel sweep").click();
   await expect(p.locator("h3")).toContainText("Stopped");
   await button("Run all 75").click();
-  await expect(p.locator("h3")).toContainText("24 delivered all four jobs");
-  await expect(p.locator("h3")).toContainText("51 repeated a job");
+  await expect(p.locator("h3")).toContainText("24 read all four cards");
+  await expect(p.locator("h3")).toContainText("51 read a card more than once");
   await p.getByText("Browse individual timings").click();
   await p.locator(".scheduleList button").first().click();
   await expect(p.locator(".paper h2")).toContainText("#01");
@@ -62,11 +62,11 @@ test("live RTL new payload and correction", async ({ page: p, request }) => {
   await p.goto("/");
   await p.getByRole("button", { name: "All tools" }).click();
   await p.getByLabel("Execution source").selectOption("live");
-  await p.getByLabel("Input jobs").fill("ABCD");
+  await p.getByLabel("Input letters").fill("ABCD");
   await p.getByText("Run experiment").click();
   await expect(p.locator("h1")).toContainText("ABAC", { timeout: 30000 });
   await expect(p.locator(".scopebar")).toContainText("Live");
-  await p.getByText("Make every job unique").click();
+  await p.getByText("Read one at a time").click();
   await expect(p.locator(".response")).toContainText("After ACBD", {
     timeout: 30000,
   });
@@ -76,9 +76,9 @@ test("incomplete evidence, repeated letters and narrow screens", async ({
 }) => {
   await p.goto("/");
   await p.getByRole("button", { name: "All tools" }).click();
-  await p.getByLabel("Input jobs").fill("XYZ");
+  await p.getByLabel("Input letters").fill("XYZ");
   await expect(p.getByText("Run experiment")).toBeDisabled();
-  await p.getByLabel("Input jobs").fill("AAAA");
+  await p.getByLabel("Input letters").fill("AAAA");
   await p.getByLabel("Execution source").selectOption("saved");
   await p.getByText("Replay saved RTL").click();
   await expect(p.getByRole("alert")).toContainText("No saved RTL");
@@ -86,7 +86,7 @@ test("incomplete evidence, repeated letters and narrow screens", async ({
   await p.getByText("Run experiment").click();
   await expect(p.locator("h1")).toContainText("AAAA become AAAA");
   await expect(p.locator(".metrics")).toContainText("3 / 4");
-  await p.getByText("Make every job unique").click();
+  await p.getByText("Read one at a time").click();
   await expect(p.locator(".metrics")).toContainText("4 / 4");
   for (const [width, height] of [
     [390, 844],
@@ -178,7 +178,7 @@ test("saved silicon replays independently of live USB", async ({ page: p }) => {
   );
   await expect(p.locator(".metrics")).toContainText("Silicon vs RTLPass");
   await expect(p.getByText("Dabao disconnected")).toBeVisible();
-  await p.getByText("Make every job unique").click();
+  await p.getByText("Read one at a time").click();
   await expect(p.locator(".response")).toContainText("After BAOT");
   await p.getByText("Explorer", { exact: true }).click();
   await p.getByText("Browse individual timings").click();
@@ -199,7 +199,7 @@ test("judge walkthrough, hidden PASS and competing writes", async ({
   await expect(p.locator("h1")).toContainText("Why did PASS fail?");
   await expect(p.locator(".metrics")).toContainText("Exactly onceFail");
   await expect(p.locator(".repair")).toContainText("Group 3 → 4");
-  await button("Make every job unique").click();
+  await button("Read one at a time").click();
   await expect(p.locator(".response")).toContainText("After PASS");
   await expect(p.locator(".metrics")).toContainText("Exactly oncePass");
   await button("Writers").click();
@@ -256,10 +256,13 @@ test("writer program runs live RTL and compares captured board", async ({
 test("no typing demo and offline fingerprint recheck", async ({ page: p }) => {
   await p.goto("/");
   const button = (name: string) => p.getByRole("button", { name, exact: true });
+  await expect(p).toHaveTitle("Dabao Processor Lab");
+  await expect(button("Dabao Processor Lab home")).toBeVisible();
+  await expect(p.locator("h1")).toContainText("Who read what?");
   await expect(p.getByLabel("Your four letters")).toHaveValue("PASS");
   await button("See an example").click();
-  await expect(p.locator(".lessonText")).toContainText("taken twice");
-  await expect(p.locator(".punch").last()).toContainText("Job 03SJob 03");
+  await expect(p.locator(".lessonText")).toContainText("read twice");
+  await expect(p.locator(".punch").last()).toContainText("Card 03SCard 03");
   for (const width of [320, 390, 768, 1024, 1280, 1440]) {
     await p.setViewportSize({ width, height: 800 });
     expect(
@@ -267,7 +270,7 @@ test("no typing demo and offline fingerprint recheck", async ({ page: p }) => {
     ).toBeLessThanOrEqual(width);
   }
   await button("Separate the readers").click();
-  await expect(p.locator(".punch").last()).toContainText("Job 04");
+  await expect(p.locator(".punch").last()).toContainText("Card 04");
   await button("Try four writers").click();
   await expect(p.locator(".lessonText")).toContainText("Only one");
   await button("Separate the writers").click();
@@ -332,14 +335,14 @@ test("Explorer updates its prediction and search with the input", async ({
   await click("Explorer");
   await p.getByText("Change the rule or find an output").click();
   await p.getByLabel("Desired output").fill("BOBA");
-  await p.getByLabel("Input jobs").fill("hvff");
+  await p.getByLabel("Input letters").fill("hvff");
   await expect(p.getByLabel("Desired output")).toHaveValue("hvhf");
-  await expect(p.locator(".outcome")).toContainText("3 of 4 jobs");
+  await expect(p.locator(".outcome")).toContainText("3 of 4 cards");
   await click("One at a time");
-  await expect(p.locator(".outcome")).toContainText("All four jobs delivered");
+  await expect(p.locator(".outcome")).toContainText("All four cards read");
   await p.getByLabel("Execution source").selectOption("board");
   await click("Use browser model");
-  await expect(p.getByLabel("Input jobs")).toHaveValue("hvff");
+  await expect(p.getByLabel("Input letters")).toHaveValue("hvff");
   await expect(p.locator(".scheduleList")).not.toBeVisible();
   for (const width of [320, 360, 390, 768, 1140, 1280, 1440]) {
     await p.setViewportSize({ width, height: 800 });

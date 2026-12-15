@@ -109,7 +109,7 @@ function download(data: R[], csv = false) {
   a.href = URL.createObjectURL(
     new Blob([body], { type: csv ? "text/csv" : "application/json" }),
   );
-  a.download = "sametick-" + data.length + (csv ? ".csv" : ".json");
+  a.download = "dabao-processor-lab-" + data.length + (csv ? ".csv" : ".json");
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
@@ -404,7 +404,7 @@ function App() {
   const panel = (x: R) => (
     <div className="metrics">
       {[
-        ["Unique jobs", check(x, contract).unique + " / 4"],
+        ["Cards read", check(x, contract).unique + " / 4"],
         ["Duplicates", check(x, contract).duplicates],
         ["Unclaimed", check(x, contract).missing.length],
         ["FIFO left", letters(x.tail) || "Empty"],
@@ -461,7 +461,7 @@ function App() {
   );
   const wordField = (
     <label>
-      Input jobs · four letters
+      Input letters
       <input
         disabled={busy}
         value={word}
@@ -500,7 +500,7 @@ function App() {
         <div className="bar">
           <button
             className="brand"
-            aria-label="SameTick home"
+            aria-label="Dabao Processor Lab home"
             disabled={busy}
             onClick={() => {
               go(6);
@@ -509,7 +509,7 @@ function App() {
             }}
           >
             <img src="/symbol.svg" alt="" />
-            SameTick
+            Dabao Processor Lab
           </button>
           <nav>
             {(page === 6 ? [6, 5, 0] : [6, 0, 4, 1, 5, 2, 3]).map((i) => (
@@ -602,14 +602,14 @@ function App() {
         )}
         {bootloader && (
           <div role="status" className="warning">
-            Dabao is waiting in its bootloader. If SameTick is already
-            installed, start it and reconnect to the new USB port.{" "}
+            Dabao is waiting in its bootloader. If Dabao Processor Lab is
+            already installed, start it and reconnect to the new USB port.{" "}
             <button
               disabled={busy}
               onClick={async () => {
                 if (
                   !confirm(
-                    "Start the installed application? Only continue if you installed SameTick on this board. Starting an unknown developer image can permanently erase factory secrets.",
+                    "Start the installed application? Only continue if you installed Dabao Processor Lab on this board. Starting an unknown developer image can permanently erase factory secrets.",
                   )
                 )
                   return;
@@ -676,15 +676,15 @@ function App() {
                   contract === contracts[0]
                     ? concealed
                       ? "Why did PASS fail?"
-                      : "PASS delivered all four jobs"
+                      : "PASS · All four cards read"
                     : r.word !== output(r) || stats.duplicates
                       ? "How did " + r.word + " become " + output(r) + "?"
-                      : r.word + " · Four jobs delivered"}
+                      : r.word + " · All four cards read"}
                 </h1>
                 <p>
                   {concealed
-                    ? "The letters match, but two cores took the same job. Compare the numbers under each letter."
-                    : "Four cores share one queue. If two read together, both can take the same job."}
+                    ? "The letters match, but two cores took the same card. Compare the numbers under each letter."
+                    : "Four cores share one queue. If two read together, both can take the same card."}
                 </p>
               </div>
               <div className="row">
@@ -885,7 +885,7 @@ function App() {
                         )
                       }
                     >
-                      Make every job unique <ArrowRight />
+                      Read one at a time <ArrowRight />
                     </button>
                   </div>
                 )}
@@ -911,8 +911,8 @@ function App() {
                         <code>{groupText(r.slots)}</code>. Output is listed by
                         core number.{" "}
                         {stats.unique === 4
-                          ? "Every job now has one owner."
-                          : "This run still has duplicate jobs."}
+                          ? "Each card was read once."
+                          : "A card was still read more than once."}
                       </p>
                       <button onClick={() => download([previous, r])}>
                         Export both runs
@@ -1149,7 +1149,7 @@ function App() {
                               : "Host drain"}
                           </td>
                           <td>
-                            {letters([e.head])} · J0{e.head >>> 21}
+                            {letters([e.head])} · #0{e.head >>> 21}
                           </td>
                           <td>{e.level}</td>
                           <td>{e.readEnable}</td>
@@ -1239,22 +1239,23 @@ function Guide() {
     <article>
       <h1>Quick guide</h1>
       <p>
-        Four processors take jobs from one queue. A job has a letter and a
-        number. Check both.
+        Four processors read from one shared queue. Each card shows a letter and
+        its position in the queue. Follow the numbers to see which card each
+        processor read.
       </p>
       <details>
         <summary>Run your own test</summary>
         <p>
-          Connect a board running SameTick in one Chrome window. Enter any four
-          letters or leave PASS in place. Choose Run live test and select Dabao
-          USB Serial – Dabao CDC. Two readers take their turns together. Click
-          Separate the readers to try again.
+          Connect a board running Dabao Processor Lab in one Chrome window.
+          Enter any four letters or leave PASS in place. Choose Run live test
+          and select Dabao USB Serial – Dabao CDC. The last two processors read
+          at the same time. Click Separate the readers to try again.
         </p>
         <p>
-          After reset, if you see the bootloader and you know SameTick is
-          installed, start the installed app and reconnect to its new port. See
-          docs/hardware-setup.md before installing anything. First developer
-          boot can permanently erase secrets.
+          After reset, if you see the bootloader and you know Dabao Processor
+          Lab is installed, start the installed app and reconnect to its new
+          port. See docs/hardware-setup.md before installing anything. First
+          developer boot can permanently erase secrets.
         </p>
       </details>
       <details>
@@ -1275,9 +1276,9 @@ function Guide() {
       <details>
         <summary>What counts as a pass?</summary>
         <p>
-          Exactly once means each job reaches one reader. Broadcast means every
-          reader gets the first job. Observe only skips the rule. The simulation
-          can match the chip even when a job is missed.
+          Exactly once means each card reaches one reader. Broadcast means every
+          reader gets the first card. Observe only skips the rule. The
+          simulation can match the chip even when a card is missed.
         </p>
       </details>
       <details>

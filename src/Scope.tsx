@@ -83,7 +83,7 @@ export function Scope({ r, auto }: { r: RecordV1; auto: boolean }) {
               {letters([r.jobs[i]])}
             </text>
             <text x={66 + i * 80} y="141" textAnchor="middle">
-              {remain[0] === r.jobs[i] ? "J0" + (i + 1) + " •" : "J0" + (i + 1)}
+              {remain[0] === r.jobs[i] ? "#0" + (i + 1) + " •" : "#0" + (i + 1)}
             </text>
             <rect
               x={516 + i * 78}
@@ -106,7 +106,7 @@ export function Scope({ r, auto }: { r: RecordV1; auto: boolean }) {
             </text>
             <text x={551 + i * 78} y="141" className="tag" textAnchor="middle">
               C{i}
-              {+r.slots[i] < step ? " · J0" + (ids[i] >>> 21) : ""}
+              {+r.slots[i] < step ? " · #0" + (ids[i] >>> 21) : ""}
             </text>
           </g>
         ))}
@@ -121,7 +121,7 @@ export function Scope({ r, auto }: { r: RecordV1; auto: boolean }) {
           PROCESSOR
         </text>
         <text x="740" y="188">
-          JOB
+          CARD
         </text>
         {cores.map((i) => (
           <g key={i}>
@@ -203,7 +203,7 @@ export function Scope({ r, auto }: { r: RecordV1; auto: boolean }) {
                     style={{ fill: color }}
                     className="lane"
                   >
-                    J0{ids[c] >>> 21}
+                    #0{ids[c] >>> 21}
                   </text>
                 </g>
               )}

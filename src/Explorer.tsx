@@ -43,8 +43,8 @@ const options = [
   ["0123", "One at a time"],
 ];
 const goals = [
-  "Each job goes to one reader",
-  "Everyone gets the first job",
+  "Each card goes to one reader",
+  "Everyone gets the first card",
   "Just show what happens",
 ];
 const num = (s: string) => String(schedules.indexOf(s) + 1).padStart(2, "0");
@@ -150,7 +150,7 @@ export function Explorer({
           <label>
             Or type four letters
             <input
-              aria-label="Input jobs"
+              aria-label="Input letters"
               value={word}
               spellCheck={false}
               disabled={busy}
@@ -210,7 +210,7 @@ export function Explorer({
                     </div>
                     <strong>{letters([value])}</strong>
                     <span>
-                      Job 0{id + 1}
+                      Card 0{id + 1}
                       {dup ? " · shared" : ""}
                     </span>
                   </div>
@@ -220,8 +220,8 @@ export function Explorer({
             <div className="outcome">
               <b>
                 {unique === 4
-                  ? "All four jobs delivered"
-                  : unique + " of 4 jobs delivered"}
+                  ? "All four cards read"
+                  : unique + " of 4 cards read"}
               </b>
               {sample.tail.length > 0 && (
                 <span>Still waiting　{letters(sample.tail)}</span>
@@ -270,7 +270,7 @@ export function Explorer({
             <h2>Try all 75 timings</h2>
             <p>
               {contract === contracts[0]
-                ? "Count how often every reader gets a different job."
+                ? "Count how often every reader gets a different card."
                 : goals[contracts.indexOf(contract)]}
             </p>
           </div>
@@ -320,13 +320,13 @@ export function Explorer({
                         <span className="Pass">
                           {grid.filter((t) => t.state === "Pass").length}{" "}
                           {contract === contracts[0]
-                            ? "delivered all four jobs"
-                            : "sent job 01 to everyone"}
+                            ? "read all four cards"
+                            : "sent card 01 to everyone"}
                         </span>
                         <span className="Fail">
                           {grid.filter((t) => t.state === "Fail").length}{" "}
                           {contract === contracts[0]
-                            ? "repeated a job"
+                            ? "read a card more than once"
                             : "missed the target"}
                         </span>
                       </>

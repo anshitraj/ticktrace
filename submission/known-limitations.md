@@ -8,4 +8,4 @@
 - One Unicode scalar per job. Some characters may lack display glyphs. Export JSON to keep the exact values. The local record store is bounded. Imports are user-supplied and unauthenticated. The protocol checks compatibility, not identity of the physical device.
 - Four 1,125-run stress sessions tested repeatability on one board. Each grouping appears five times per session. Neither arbitrary clock offsets nor other boards have been tested. See [the writer finding](../docs/writer-finding.md).
 - Two sessions include a public SHA-256 fingerprint of the USB stream. These checks detect changes against the recorded checksum. They cannot establish the source of the file, prevent deliberate recomputation, or certify the quality of the random bits.
-- SameTick uses a bare-metal RISC-V application and the BIO engine. The simulation covers BIO. Xous userspace, memory protection, Iris inspection and a full-chip simulation are outside this implementation.
+- Dabao Processor Lab uses a bare-metal RISC-V application and the BIO engine. The simulation covers BIO. Xous userspace, memory protection, Iris inspection and a full-chip simulation are outside this implementation.

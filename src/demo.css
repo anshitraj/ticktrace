@@ -52,7 +52,8 @@ header {
   padding: 0;
   margin-right: 14px;
   gap: 5px;
-  font: 800 27px/1 var(--display);
+  white-space: nowrap;
+  font: 800 25px/1 var(--display);
   letter-spacing: -1.5px;
 }
 .bar .brand img {
@@ -88,8 +89,8 @@ header {
 .home .bar .brand,
 .home .bar .brand:hover:not(:disabled) {
   color: var(--chalk);
-  font-size: 33px;
-  letter-spacing: -1.85px;
+  font-size: clamp(24px, 2.1vw, 30px);
+  letter-spacing: -0.055em;
   margin-right: clamp(15px, 3vw, 56px);
 }
 .home .bar .brand img {
@@ -666,8 +667,8 @@ header {
     flex-wrap: nowrap;
   }
   .home .bar .brand {
-    font-size: 28px;
-    margin-right: 10px;
+    font-size: 23px;
+    margin-right: 4px;
   }
   .home nav button {
     font-size: 14px;
@@ -764,11 +765,11 @@ header {
 }
 @media (max-width: 560px) {
   .home .bar .brand {
-    font-size: 25px;
+    font-size: clamp(16px, 5vw, 24px);
     margin: 0;
   }
   .home .bar .brand img {
-    width: 28px;
+    width: 1.15em;
   }
   .home .bar .right button:last-child {
     display: none;
@@ -862,6 +863,12 @@ header {
   }
 }
 @media (max-width: 420px) {
+  .home .bar .right button {
+    padding: 0 9px;
+  }
+  .home .bar .right button svg {
+    display: none;
+  }
   .demoActions .restart {
     font-size: 12px;
     padding: 7px;

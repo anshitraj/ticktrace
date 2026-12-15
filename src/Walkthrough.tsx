@@ -55,19 +55,19 @@ const tests = [
 ];
 const stories = [
   [
-    "Can PASS hide",
-    "a missing job?",
-    "Four processors take one letter each. The last two read at the same time.",
+    "Four processors.",
+    "Who read what?",
+    "Each processor reads one letter from PASS. The last two read at the same time. Do they get the same S?",
   ],
   [
-    "One job,",
-    "taken twice.",
-    "Readers 3 and 4 took S #03. S #04 stayed behind.",
+    "One card,",
+    "read twice.",
+    "Both processors read the first S on card 03. Nobody read the second S on card 04.",
   ],
   [
-    "Same PASS.",
-    "Four jobs.",
-    "Taking turns gave each reader a different job.",
+    "Same word.",
+    "All four cards.",
+    "The processors took turns. Each card was read exactly once.",
   ],
   [
     "Four sent.",
@@ -125,7 +125,7 @@ function Routes({ record, word }: { record?: Sample; word: string }) {
                 : "#" + number(i) + " left"
               : writing
                 ? "Writer"
-                : "Job " + number(id)}
+                : "Card " + number(id)}
         </span>
         {duplicate && top && <b>×2</b>}
       </div>
@@ -135,7 +135,9 @@ function Routes({ record, word }: { record?: Sample; word: string }) {
     <div className="circuit" aria-label="Illustrated Dabao experiment">
       <img src="/board.svg" alt="" width="600" height="470" />
       <div className="silk">DABAO　/　BIO</div>
-      <div className="routeLabel">{writing ? "Writers" : "Jobs in line"}</div>
+      <div className="routeLabel">
+        {writing ? "Writers" : "Letters in order"}
+      </div>
       <div className="punch inputs">{cores.map((i) => tile(i, true))}</div>
       <svg
         className="routeLines"
@@ -365,18 +367,18 @@ export function Walkthrough({
         ? "Start the installed app"
         : "Dabao · USB required";
   const [first, accent, line] = problem
-    ? ["Unexpected", "result.", "Check the reported jobs in Test details."]
+    ? ["Unexpected", "result.", "Check the numbers in Test details."]
     : custom && stage === 0
       ? [
           "Who gets",
           "each letter?",
-          "Readers 3 and 4 reach for the same letter. Try your own word.",
+          "Each processor reads one letter. Watch what happens when the last two read at the same time.",
         ]
       : custom && stage === 1
         ? [
-            "One job,",
-            "taken twice.",
-            "Readers 3 and 4 took " +
+            "One card,",
+            "read twice.",
+            "Readers 3 and 4 both read " +
               [...word][2] +
               " (#03). " +
               [...word][3] +
@@ -385,8 +387,8 @@ export function Walkthrough({
         : custom && stage === 2
           ? [
               "Four readers.",
-              "Four jobs.",
-              "Taking turns gave each reader a different job.",
+              "All four cards.",
+              "The processors took turns. Each card was read exactly once.",
             ]
           : stories[stage];
   const before = stage === 2 || stage === 4 ? runs[stage - 1] : undefined;
@@ -486,7 +488,7 @@ export function Walkthrough({
                 {countBefore !== undefined ? countBefore + " → " : ""}
                 {writing
                   ? ids.length + " of 4 received"
-                  : new Set(ids).size + " of 4 jobs · " + letters(ids)}
+                  : new Set(ids).size + " of 4 cards · " + letters(ids)}
               </span>
               <span className={problem ? "absent" : "ok"}>
                 {problem ? <AlertCircle /> : <CheckCircle2 />}
@@ -528,9 +530,10 @@ export function Walkthrough({
           <details>
             <summary>How it works</summary>
             <p>
-              Each letter is a numbered job. The two S jobs look alike, so
-              compare their numbers. Reading together can give two processors
-              the same job. Taking turns keeps them separate.
+              Each card represents one letter in the shared queue. Its number
+              tells you where it started. If two processors read at the same
+              time, they can both get the same card. Compare the numbers to see
+              which cards they read.
             </p>
             <p>
               {offline

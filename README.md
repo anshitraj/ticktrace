@@ -1,36 +1,42 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="public/dark.svg">
-  <img alt="SameTick" src="public/wordmark.svg" width="245">
-</picture>
+# <img src="public/symbol.svg" width="32" alt=""> Dabao Processor Lab
 
-# SameTick · When PASS hides a failure
+This browser app lets you test how four processors on a Dabao board share data. Change when they read and write, then see which messages arrive twice or go missing.
 
-Four RISC-V cores on a physical Dabao returned **PASS**. Two of them took the same S. SameTick shows the missing job, proposes a schedule that keeps earlier readers first, and tests the fix on the board or in the published BIO RTL.
+## Who read the second S in PASS?
 
-**Run it on your Dabao.** With [SameTick firmware](docs/hardware-setup.md) running, open [the local app](http://127.0.0.1:5173/) in Chrome. Keep PASS or type your own four letters. Click **Run live test** and select **Dabao USB Serial - Dabao CDC** if prompted. Follow the split arrows from job 03. Click **Separate the readers** to run again with the same letters. Use **Change word** to try another input, or continue with **Try four writers** and **Separate the writers**.
+Type **PASS**. Each letter appears on a numbered card. The last two processors read at the same time. Both get the first S, so the result still spells **PASS** even though nobody read the last card.
 
-**Without a board**, choose **See an example**. The label changes to **Recorded example**. Cancelling a USB connection never starts a replay. The arrows show the completed deliveries at reading speed.
+![Two arrows from the first S show that readers 3 and 4 both received card 03. Card 04 is still waiting.](docs/demo.png)
 
-![A physical PASS capture with job 03 repeated and job 04 still in the queue](docs/demo.png)
+Click **Separate the readers**. The processors now take turns. The word stays the same, but the card numbers tell you what changed.
 
-| Four jobs in | Letters returned | Job numbers by core | Left | Exactly once |
-|---|---|---|---|---|
-| PASS, last two read together | PASS | 1, 2, 3, 3 | Job 4 | Fail |
-| PASS, after repair | PASS | 1, 2, 3, 4 | Empty | Pass |
+| When the processors read | Word returned | Cards read in processor order | Card left behind |
+|---|---|---|---|
+| Last two together | PASS | 01, 02, **03, 03** | **04** |
+| One at a time | PASS | 01, 02, **03, 04** | None |
 
-[Two real Chrome USB frames](docs/chrome-repair-pass.json) · [Demo script](submission/demo-script.md) · [Judge’s guide](submission/judging-criteria.md)
+This matters whenever several processors share a list of tasks. Two processors could do the same task and leave another waiting. Checking only the letters would miss it.
 
-We also ran a custom input, `hvff`, in Chrome. The last two readers both took the first f. After taking turns they took both f jobs. Across 75 possible timings, 24 delivered each job once. All 75 matched the simulated circuit. Compare the [USB results](docs/chrome-hvff.json) with the [simulated traces](docs/hvff-rtl.json) using `node tools/verify-sweep.mjs docs/chrome-hvff.json docs/hvff-rtl.json`. Individual reads use the basic USB protocol. Only the stress reports below include the hardware fingerprint.
+## Try it yourself
 
-**The surprising result came from reversing the test.** Four processors wrote to a queue with space for all four. Each reported completion, yet only one ID arrived. The board agreed with RTL. The programming guide describes competing writers waiting their turn. [Inspect the evidence and controls](docs/writer-finding.md).
+[Start the app locally](#run-locally) and open it in Chrome.
+
+- **With a Dabao** running the [lab firmware](docs/hardware-setup.md), type any four letters and click **Run live test**. Select **Dabao USB Serial - Dabao CDC** if asked. Click **Separate the readers** to test the same letters again.
+- **Without a board**, click **See an example** to replay a recorded run. In **All tools**, choose **Reference model** to try your own letters in the browser.
+
+[Compare the two board readings](docs/chrome-repair-pass.json) · [Demo script](submission/demo-script.md) · [Judge’s guide](submission/judging-criteria.md)
+
+## What happens when all four processors send a message?
+
+Four processors wrote to a queue with space for all four messages. Each reported completion, yet only one message arrived. The circuit simulation reproduced this result. When the processors took turns, all four messages arrived. [See how we tested the behavior described in the programming guide](docs/writer-finding.md).
 
 ![A four-way write with four completion tokens and one queued ID](docs/writers.png)
 
 ## Which parts of Dabao does this use?
 
-| Part | Role in SameTick |
+| Part | Role in Dabao Processor Lab |
 |---|---|
-| Four BIO RISC-V processors | Each takes or sends one numbered job. Shared hardware queues and events let us control who goes together. |
+| Four BIO RISC-V processors | Each processor reads or sends one numbered message. Hardware events control which processors act together. |
 | VexRiscv host and USB | Loads the experiments, reads queue levels and sends the actual results to Chrome or Python. |
 | Hardware random number generator | Supplies a public random sample for each new hardware report. The first word normally chooses the test order. |
 | Hardware crypto accelerator | Calculates a SHA-256 fingerprint as the board sends the report. |
@@ -69,11 +75,11 @@ npm run verify:silicon -- --port COM14 --runs 1125
 
 Add `--seed 3956390544` to reproduce the Chrome case order. The command opens a report, requests the trials and retrieves the board fingerprint after the handshake. It never installs firmware. A mismatch, invalid frame, incomplete acquisition or changed repeat yields a nonzero exit code. Use `--out .local/my-test` to set a fresh filename stem.
 
-## Four jobs, three dequeues
+## Why BOAT can turn into BOBA
 
-A queue holds **B O A T**. Cores 0 and 2 request its head on the same simulated rising edge. Both receive the first job. The FIFO advances once. Cores 1 and 3 receive O and A. In core order the deliveries spell **BOBA**. T remains.
+A queue holds **B O A T**. Cores 0 and 2 request its head on the same simulated rising edge. Both receive the first card. The FIFO advances once. Cores 1 and 3 receive O and A. In core order the deliveries spell **BOBA**. T remains.
 
-The [manual](https://baochip.github.io/baochip-1x/print.html) describes this broadcast behavior. SameTick makes the distinction between hardware semantics and application intent testable. The RTL agrees with the model. An application expecting every job exactly once would still fail.
+The [manual](https://baochip.github.io/baochip-1x/print.html) describes this broadcast behavior. The chip can behave exactly as designed while an application that needs each card read once still fails.
 
 | Requested readers in order | Dabao & BIO-sim by core | FIFO after | Exactly once |
 |---|---|---|---|
@@ -83,6 +89,8 @@ The [manual](https://baochip.github.io/baochip-1x/print.html) describes this bro
 | 0 → 1 → 2 → 3 | BOAT | Empty | Pass |
 
 Earlier reader-only tests on the same board matched RTL on all 150 paired observations. These are separate from the stress sessions. Inspect [BOAT on silicon](public/silicon.json), [BOAT in RTL](public/rtl.json), [AABC on silicon](docs/silicon-AABC.json) and [AABC in RTL](docs/AABC.json). The real board supplied the deliveries and FIFO levels. The simulator supplied the edge traces.
+
+We also tested all 75 timings with the custom input `hvff`. All 75 board results matched the circuit simulation. In 24 cases every card was read exactly once. Compare the [USB results](docs/chrome-hvff.json) with the [simulation traces](docs/hvff-rtl.json) using `node tools/verify-sweep.mjs docs/chrome-hvff.json docs/hvff-rtl.json`. The hardware fingerprint covers stress reports only.
 
 ## Run locally
 
@@ -96,11 +104,10 @@ npm run dev
 Open the printed localhost URL, normally http://127.0.0.1:5173. The Windows shortcut is `./start.ps1`. For a locked install use `npm ci`. The interface uses local fonts and needs no account or external service. A production build serves the model, evidence and browser serial client. The live simulation endpoint is available only through the local development server.
 
 1. Open **All tools**. Select **Dabao · saved sweep**. Keep input BOAT and the BOAT → BOBA preset. Click **Replay saved Dabao**. The captured USB record is available without hardware.
-2. Open **View evidence**, then **Inspect** under RTL simulation. In record #18, edge 6817 shows BIO 0 and 2 reading job 01 together. The host eventually drains T. These edge numbers apply to this simulation.
-3. Return to **Workbench**. Choose **Make every job unique**. This separates the shared group while preserving earlier readers. In core order you see BAOT with four distinct IDs and an empty queue. Choose **Core order** before repairing if you want BOAT. [Chrome pair](docs/chrome-repair-boat.json).
-4. Select **Reference model** and try AAAA. Compare job IDs. In **Explorer**, choose **Run all 75** and open **Browse individual timings** to see which readers shared a job. Open **Change the rule or find an output** to search for a result or change how deliveries are judged.
-
-5. Click **Try hidden PASS** in Workbench. Compare the two S job numbers before and after repair. The reference model uses predictions. Select **Dabao · saved sweep** for recorded physical results.
+2. Open **View evidence**, then **Inspect** under RTL simulation. In record #18, edge 6817 shows BIO 0 and 2 reading card 01 together. The host eventually drains T. These edge numbers apply to this simulation.
+3. Return to **Workbench**. Choose **Read one at a time**. This separates the shared group while preserving earlier readers. In core order you see BAOT with four distinct IDs and an empty queue. Choose **Core order** before repairing if you want BOAT. [Chrome pair](docs/chrome-repair-boat.json).
+4. Select **Reference model** and try AAAA. Compare card numbers. In **Explorer**, choose **Run all 75** and open **Browse individual timings** to see which readers shared a card. Open **Change the rule or find an output** to search for a result or change how deliveries are judged.
+5. Click **Try hidden PASS** in Workbench. Compare the numbers on both S cards before and after repair. The reference model uses predictions. Select **Dabao · saved sweep** for recorded physical results.
 6. Open **Writers**, try **All together** then **Separate the writes**. Check the queue against the independent completion tokens. Select **Stress lab** for repeatability counts and export. To acquire new data select **Physical Dabao** and connect the board.
 
 [Stress lab](docs/stress.png) · [Explorer screenshot](docs/explorer.png) · [Evidence screenshot](docs/evidence.png) · [Field notes](docs/research.md)
@@ -108,7 +115,7 @@ Open the printed localhost URL, normally http://127.0.0.1:5173. The Windows shor
 ## Architecture
 
 ```text
-Four Unicode reader jobs or four writer IDs + group per core
+Four numbered Unicode characters or four writer IDs + group per core
   ├─ TypeScript reference model ──────────────────────────┐
   ├─ Local Vite endpoint → Python → BIO-sim APB → FST ───┤
   ├─ Bundled or imported JSON ────────────────────────────┤
@@ -119,7 +126,7 @@ Four Unicode reader jobs or four writer IDs + group per core
       SVG replay · explorer · local history · JSON / CSV
 ```
 
-Each processor appears once. Removing unused slots leaves exactly 75 ordered partitions with 1, 14, 36 and 24 arrangements across one to four groups. **75/75** BOAT RTL records matched the reference prediction for each job and remaining FIFO. All 75 extracted waveforms showed the requested groups. **24** passed exactly once and **51** failed it. This covers a discrete schedule space. It excludes arbitrary clock offsets and unrelated chip functions.
+Each processor appears once. Removing unused slots leaves exactly 75 ordered partitions with 1, 14, 36 and 24 arrangements across one to four groups. **75/75** BOAT RTL records matched the reference prediction for each card and remaining FIFO. All 75 extracted waveforms showed the requested groups. **24** passed exactly once and **51** failed it. This covers a discrete schedule space. It excludes arbitrary clock offsets and unrelated chip functions.
 
 ## Build live RTL
 
@@ -144,7 +151,7 @@ To rerun all 225 cases from scratch and check the resulting data and edge lists 
 
 ## Physical Dabao
 
-The signed UF2 was installed and tested through a direct USB data cable. Boot1 used COM13 and the application enumerated on COM14 in this session. Your port numbers may differ. Read [board setup and risks](docs/hardware-setup.md) before changing any firmware. **The first developer boot can erase device secrets and advance permanent state.** With SameTick already running on a dedicated board, connect via USB data cable and select **Connect Dabao** in Chrome or Edge. After a reset, if the bootloader appears on a board with SameTick already installed, choose **Start installed app**, wait for the port change and connect again. The app requires a versioned CDC handshake. A saved record does not imply a current connection.
+The signed UF2 was installed and tested through a direct USB data cable. Boot1 used COM13 and the application enumerated on COM14 in this session. Your port numbers may differ. Read [board setup and risks](docs/hardware-setup.md) before changing any firmware. **The first developer boot can erase device secrets and advance permanent state.** With Dabao Processor Lab already running on a dedicated board, connect via USB data cable and select **Connect Dabao** in Chrome or Edge. After a reset, if the bootloader appears on a board with Dabao Processor Lab already installed, choose **Start installed app**, wait for the port change and connect again. The app requires a versioned CDC handshake. A saved record does not imply a current connection.
 
 ## Tests
 
@@ -164,8 +171,8 @@ The live browser test skips if the simulator is absent. The USB test skips unles
 
 ## Evidence and scope
 
-JSON v1 stores source, input, job IDs, grouping, build metadata, reports, queue state and timestamp. Export JSON to replay. CSV gives a summary. The local browser keeps the latest 500 observations. Imported JSON is unauthenticated. [Limitations](submission/known-limitations.md) include the unsuccessful first synchronization attempt, single-board coverage and timing scope. Next steps include replication on other boards, follow-up on the event path and finer clock offsets.
+JSON v1 stores source, input, card IDs, grouping, build metadata, reports, queue state and timestamp. Export JSON to replay. CSV gives a summary. The local browser keeps the latest 500 observations. Imported JSON is unauthenticated. [Limitations](submission/known-limitations.md) include the unsuccessful first synchronization attempt, single-board coverage and timing scope. Next steps include replication on other boards, follow-up on the event path and finer clock offsets.
 
 ## Credits and license
 
-SameTick code and artwork use the [MIT license](LICENSE). The documented behavior, processor and harness are Baochip work. [BIO-sim](https://github.com/baochip/bio-sim) and [Armstrong Subero’s SDK](https://github.com/ArmstrongSubero/dabao-sdk) are fetched separately under their own licenses. The board build uses the SDK’s CDC example, Corigine driver and TinyUSB. Preserve their notices when distributing firmware. Bricolage Grotesque, Geist and IBM Plex Mono are served from Fontsource under the SIL OFL. Lucide provides interface icons. Dependency versions are locked in package-lock.json. [Submission materials](submission/project-description.md) include a recording script and checklist.
+Dabao Processor Lab code and artwork use the [MIT license](LICENSE). The documented behavior, processor and harness are Baochip work. [BIO-sim](https://github.com/baochip/bio-sim) and [Armstrong Subero’s SDK](https://github.com/ArmstrongSubero/dabao-sdk) are fetched separately under their own licenses. The board build uses the SDK’s CDC example, Corigine driver and TinyUSB. Preserve their notices when distributing firmware. Bricolage Grotesque, Geist and IBM Plex Mono are served from Fontsource under the SIL OFL. Lucide provides interface icons. Dependency versions are locked in package-lock.json. [Submission materials](submission/project-description.md) include a recording script and checklist.

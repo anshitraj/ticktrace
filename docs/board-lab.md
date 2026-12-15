@@ -1,10 +1,10 @@
-# SameTick · Dabao verification
+# Dabao Processor Lab · Verification report
 
 2026-12-15T17:22:04.807Z · pyserial
 
 COMPLETE · 1125/1125 board responses matched RTL. 1125 requested.
 225/225 cases · 900 repeat trials · 0 changed from first observation.
-360 trials delivered all four distinct jobs or writer IDs. A delivery failure can agree with RTL.
+360 trials delivered all four distinct card or writer IDs. A delivery failure can agree with RTL.
 BOAT 375 · PASS 375 · Writers 375
 Seed 20261215 · shuffled blocks of 225 · host timestamps only. Cycle evidence comes from RTL.
 BIO-sim 7e9c9615e1c900c7ddae1c4645a87078b217abc3

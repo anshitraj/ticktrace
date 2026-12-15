@@ -241,11 +241,11 @@ export function explain(r: RecordV1) {
   const left = r.tail.length
     ? "FIFO still holds " + letters(r.tail) + "."
     : "The FIFO is empty.";
-  if (!repeated) return "Each core received a different job. " + left;
+  if (!repeated) return "Each core received a different card. " + left;
   return (
     "Cores " +
     cores.filter((i) => ids[i] === repeated).join(" and ") +
-    " received job 0" +
+    " received card 0" +
     (repeated >>> 21) +
     " (" +
     letters([repeated]) +

@@ -44,7 +44,7 @@ async function load(file: string) {
 function save(name: string, value: unknown) {
   const a = document.createElement("a"),
     md = typeof value === "string";
-  a.download = "sametick-" + name + (md ? ".md" : ".json");
+  a.download = "dabao-processor-lab-" + name + (md ? ".md" : ".json");
   a.href = URL.createObjectURL(
     new Blob([md ? value : JSON.stringify(value)], {
       type: md ? "text/markdown" : "application/json",
@@ -669,7 +669,7 @@ export function Labs({
                   distinct IDs.
                 </b>
                 The simulation predicts both successful deliveries and lost or
-                repeated jobs.
+                repeated messages.
               </div>
               <div className="row fix">
                 <button
