@@ -353,10 +353,8 @@ export function drawBoard(
   box(20.21, 0, 4.12, 0.07, 5.5, 0.04, tin);
   let down = false,
     start = [0, 0, 0, 0],
-    frame = 0,
     tilt = -0.72,
-    spin = 0.39,
-    target = [tilt, spin];
+    spin = 0.39;
   function render() {
     group.rotation.set(tilt, 0, spin, "XYZ");
     renderer.render(scene, camera);
@@ -373,31 +371,12 @@ export function drawBoard(
     render();
   });
   observer.observe(canvas);
-  function animate() {
-    tilt += (target[0] - tilt) * 0.19;
-    spin += (target[1] - spin) * 0.19;
-    if (Math.abs(target[0] - tilt) + Math.abs(target[1] - spin) < 0.002) {
-      [tilt, spin] = target;
-      render();
-      return;
-    }
+  canvas.ondblclick = () => {
+    tilt = -0.72;
+    spin = 0.39;
     render();
-    frame = requestAnimationFrame(animate);
-  }
-  function view(side: string) {
-    cancelAnimationFrame(frame);
-    target =
-      side === "Pins"
-        ? [0, 0]
-        : side === "Back"
-          ? [pi - 0.72, 0.39]
-          : [-0.72, 0.39];
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches)
-      [tilt, spin] = target;
-    animate();
-  }
+  };
   canvas.onpointerdown = (e) => {
-    cancelAnimationFrame(frame);
     canvas.setPointerCapture(e.pointerId);
     down = true;
     start = [e.clientX, e.clientY, tilt, spin];
@@ -412,9 +391,7 @@ export function drawBoard(
     down = false;
   };
   return {
-    view,
     dispose() {
-      cancelAnimationFrame(frame);
       observer.disconnect();
       group.children.forEach((child) => {
         if (child instanceof T.Mesh) {

@@ -68,14 +68,20 @@ try {
   await p.locator("canvas").first().waitFor({ state: "visible" });
   start = Date.now();
   await say(
-    "Dabao A0 connected over USB. This screen recording uses a live pyserial bridge.",
+    "Two crates are too warm. Why does a real Dabao A0 miss both alerts?",
   );
-  await click("Pins");
+  const area = await p.locator(".boardViewer canvas").boundingBox();
+  const x = area.x + area.width / 2,
+    y = area.y + area.height / 2;
+  await p.mouse.move(x, y);
+  await p.mouse.down();
+  await p.mouse.move(x - 32, y + 15, { steps: 12 });
+  await p.mouse.up();
   await say(
-    "Four BIO cores can write to the same event register. What happens when they finish together?",
+    "Four BIO cores share one event register. We read it live over USB through pyserial.",
     3900,
   );
-  await click("Front");
+  await p.mouse.dblclick(x, y);
   await click("Chip apps");
   await click("Connect Dabao");
   await expect(p.locator(".appTitle").first()).toContainText("USB connected");

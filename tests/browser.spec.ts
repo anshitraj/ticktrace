@@ -455,16 +455,15 @@ test("portable explorer verifies hardware with networking offline", async ({
   await expect(p.getByRole("button", { name: "Repeat on USB" })).toHaveCount(0);
   expect(network).toEqual([]);
 });
-test("board views, CSV, chip apps and separate proof sources", async ({
+test("board without controls, CSV, chip apps and separate proof sources", async ({
   page: p,
 }) => {
   await p.goto("/");
   const button = (name: string) => p.getByRole("button", { name, exact: true });
-  await button("Back").click();
-  await button("Pins").click();
-  await button("Pin 1 PC13").focus();
-  await expect(p.locator("output").first()).toContainText("BIO29");
-  await button("Front").click();
+  await expect(p.locator(".boardViewer canvas")).toHaveCount(1);
+  await expect(
+    p.locator(".boardViewer button, .boardViewer figcaption"),
+  ).toHaveCount(0);
   await button("Chip apps").click();
   await button("Replay recording").click();
   await expect(p.locator(".appResults")).toContainText(
