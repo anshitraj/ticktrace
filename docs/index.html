@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The test said PASS. Nobody read the last S. | TickTrace</title>
+<meta name="description" content="How tracking four letters on a physical Dabao A0 turned into 3,120 timing tests, two missing temperature warnings and a one-instruction fix.">
+<meta property="og:image" content="https://anshitraj.github.io/ticktrace/demo/cover.jpg">
+<link rel="stylesheet" href="story.css"><link rel="icon" href="ticktrace.svg">
+</head>
+<body>
+<nav><a href="./"><img src="ticktrace.svg" alt="">TickTrace</a><a href="demo/">Watch demo</a><a href="https://github.com/anshitraj/ticktrace">GitHub ↗</a></nav>
+<main>
+<header class="wide">
+<div class="kicker">Dabao hackathon &nbsp; / &nbsp; Hardware field notes</div>
+<h1>The test said PASS.<br><span>Nobody read the last&nbsp;S.</span></h1>
+<p>How four letters on a RISC-V board led me to two missing warnings and a one-instruction fix.</p>
+<div class="by">Anshit Raj &nbsp; · &nbsp; 16 December 2026 <a href="demo/">Watch the 2:43 demo ↗</a></div>
+</header>
+<section class="wide lab" aria-label="Interactive comparison of two saved USB runs">
+<label for="swap">Recorded on Dabao A0 &nbsp; / &nbsp; Reader output</label>
+<div class="cards" id="cards"><div>P<small>Card 01</small></div><div>A<small>Card 02</small></div><div class="twice">S<small>Card 03</small></div><div class="twice">S<small>Card 03</small></div></div>
+<p aria-live="polite" id="result">The last two readers shared card 03. Card 04 stayed in the queue.</p>
+<button id="swap" hidden>Give each reader a turn →</button>
+</section>
+<article>
+<p>I gave four processors a job I could check by eye. Each would take one letter from a queue. I put in P, A, S and S. The four processors came back with P, A, S and S.</p>
+<p>I could have written a test that compared those two strings. It would have passed every time I ran this example.</p>
+<p>Luckily, each letter also carried a number.</p>
+<p>The first processor got card 01. The second got 02. The last two both got 03. I asked the board what was left in the queue and got the fourth card back, still carrying its S.</p>
+<p>Try the button above. It switches between <a href="https://github.com/anshitraj/ticktrace/blob/main/docs/chrome-repair-pass.json">two USB recordings</a> from the same board. Watch the number under the final letter. That tiny change is the reason I built <strong>TickTrace</strong>.</p>
+<h2>What counts as a successful read?</h2>
+<p>Dabao is a development board with a useful feature called BIO. It gives you four little RISC-V processors that can work in parallel. They can exchange data through shared queues. The technical name for one of these queues is a FIFO, short for “first in, first out.”</p>
+<p>In the first recording I let the last two processors read together. Both saw the same item at the front of the queue. The queue advanced once. If I wanted to share a value with two listeners, that would be useful. If I wanted four workers to collect four different jobs, I’d have a problem.</p>
+<p>That distinction changed my test. I started checking which item each worker handled, how many items remained and whether anyone got the same job twice.</p>
+<blockquote>Two workers can agree on the value and still be holding the same ticket.</blockquote>
+<p>Then I turned the experiment around. What happens when all four processors try to <em>put</em> something into the queue?</p>
+<h2>Four writers, four free spaces</h2>
+<p>I gave each processor a different number, from 0 to 3. Each processor wrote its number into one queue, then checked in through a second queue. Think of the second queue as a roll call. I could ask who finished without relying on the thing I was trying to measure.</p>
+<p>All four checked in. The first queue had room for four new entries. It had received exactly one new number, 0.</p>
+<p>Zero matters here. It’s the first processor’s ID. An empty queue and a queue containing the number zero mean completely different things. TickTrace reads the queue level as well as the data so it can tell the two apart.</p>
+<p>The <a href="https://github.com/baochip/baochip-1x/blob/750f0e844bfd0a1bb238aa40c99ee1949e3f7ed5/docs/src/ch02-00-bio-overview.md#L123-L127">programming guide I used</a> describes a priority order and says competing writers wait for a turn. I expected to see the lower-numbered processor go first, followed by the others. My experiment left a narrower question. Under this particular timing, could a processor get past its write without leaving a value in the queue?</p>
+<h2>The smallest example I could find</h2>
+<p>I built a button called <strong>Minimize</strong>. It searches the measured cases for a simpler way to produce the same loss. It switches off extra writers, removes anything already in the queue and cuts unnecessary delays.</p>
+<p>It came back with two writers and an empty queue. That gave me four short experiments I could explain on a piece of paper.</p>
+<table>
+<thead><tr><th>Who writes?</th><th>Who finished?</th><th>What arrived?</th></tr></thead>
+<tbody><tr><td>Core 0 alone</td><td>0</td><td>0</td></tr>
+<tr><td>Core 1 alone</td><td>1</td><td>1</td></tr>
+<tr><td>Both together</td><td>0 and 1</td><td>0</td></tr>
+<tr><td>Core 1 one instruction later</td><td>0 and 1</td><td>0 and 1</td></tr></tbody></table>
+<p>Each processor could write on its own. The queue had plenty of room. The moment I moved the second write one instruction later, both IDs showed up.</p>
+<figure><a href="minimal.png"><img loading="lazy" src="minimal.png" alt="The two active cores share slot zero. The queue shows only core zero. Two other cores are parked."></a><figcaption>The reduced example in TickTrace. The two orange and green rows on the left are the active writers. The lower row shows the one value that arrived.</figcaption></figure>
+<p>I wouldn’t scatter delays through a real application on the strength of this test. Here, the cores start together and the instruction timing is controlled. In software where a core can pause unpredictably, I’d give one processor ownership of the queue or arrange explicit turns.</p>
+<h2>Why I ran a simulator with a real board plugged in</h2>
+<p>The board could show me both completion IDs, the queue depth and the number that made it through. I wanted to see the instant when the circuit chose between the two requests. A USB cable can’t show me that.</p>
+<p>So I ran the same programs in <a href="https://github.com/baochip/bio-sim">BIO-sim</a>, using the published circuit design. The simulator lets me pause at a clock edge and inspect the internal signals.</p>
+<p>At simulated edge 6,803, both cores were asking to write. The circuit selected core 0. The queue accepted one word. Neither core was told to wait. In the adjusted program, the simulator showed two writes, at edges 6,803 and 6,807. Those clock numbers belong to the simulation. I could independently check the resulting queue on the physical board.</p>
+<p>That gave me a prediction. For every group of processors writing at the same step, I should see the lowest-numbered one in the queue. I needed more than a handful of examples to test it.</p>
+<h2>How I got to 3,120 cases</h2>
+<p>Each core had five choices. It could write in one of four time slots or sit out. Four cores give 625 combinations. Remove the one where everyone sits out and you have 624. I repeated those combinations with zero, one, two, three and four items already in the queue.</p>
+<p>I ran all 3,120 cases twice on one Dabao A0, in different orders. Here’s what I got in each run.</p>
+<table><thead><tr><th>Question</th><th>Cases</th></tr></thead><tbody>
+<tr><td>Did all active IDs arrive exactly once?</td><td>1,040</td></tr>
+<tr><td>Was at least one ID missing?</td><td>2,080</td></tr>
+<tr><td>Did the recorded queue agree with BIO-sim?</td><td>3,120</td></tr>
+<tr><td>Did the lowest-ID prediction fit?</td><td>3,120</td></tr></tbody></table>
+<p>For every case that lost data, TickTrace found another measured timing that delivered all the IDs in order. The <a href="https://github.com/anshitraj/ticktrace/blob/main/docs/probe-report.md">report</a> includes the original cases, the controls and the alternatives.</p>
+<p>There’s a trap in those numbers. I deliberately tried every combination in a small window, including many collisions. It would be wrong to turn that into a failure rate for software in the field. I also tested just one board, one queue and one clock setup. I’d love to see someone repeat the experiment on a second board.</p>
+<h2>What if the missing value was a warning?</h2>
+<p>For a second application, I picked four sample temperatures. Imagine a delivery van with four compartments. Anything warmer than 8 °C should raise a warning.</p>
+<p>The numbers were <strong>6.5, 9.1, 7.3 and 10.8 °C</strong>. Two warnings were due. With all four cores reporting together, the board showed zero.</p>
+<p>This experiment uses a shared register where each warning gets its own bit. The first core saw a perfectly fine 6.5 °C, so it wrote a zero. That zero still competed for the register. When it got through on its own, the two warnings disappeared.</p>
+<p>I left the temperatures alone and gave each core its own turn. Both warnings came back.</p>
+<figure><a href="apps.png"><img loading="lazy" src="apps.png" alt="USB recording of the temperature program showing zero of two alerts, followed by two of two with separate writes."></a><figcaption>Sample inputs, physical board. The screen recording captured the register through USB. There were no external temperature sensors.</figcaption></figure>
+<p>Out of 256 timings on the board, 28 lost both warnings, 156 lost one and 72 delivered both. The simulator also gave me an open question. Its internal alert bits agreed with the board in the separated example, but reading the simulator’s status register returned zero in those bits. I kept <a href="https://github.com/anshitraj/ticktrace/blob/main/docs/chip-apps.md">both readings in the results</a>. I still don’t know why they differ.</p>
+<h2>What else can you try?</h2>
+<p>I added a small editor for short BIO programs. It accepts up to twelve instructions from a set of nineteen RISC-V operations. In the video I tag packets with the core that sent them. The tag lets me tell two identical readings apart, which is exactly what I needed with those two S cards.</p>
+<p>There’s also a separate signature check. The browser fetched a <a href="https://explorer.solana.com/tx/38j5Tw6CkJjhiNJc8hXzWoajgDq64S9XpimoXXw8N8JfGeXAGNBDUwaEhKv6iaNepibAjDZQ5sdNobUUvADUTR8P?cluster=devnet">public transaction from Solana Devnet</a>. The board’s main RISC-V processor verified its Ed25519 signature. The browser checked it independently. I flipped one bit in a copy of the signature and both checks rejected it. The network supplied the transaction’s finality status. No funds moved.</p>
+<h2>Start with the second S</h2>
+<p>You can <a href="demo/">watch the walkthrough</a> or open the <a href="https://github.com/anshitraj/ticktrace/raw/refs/heads/main/submission/Discover.html">offline explorer</a>. Save the HTML file, open it in Chrome or Edge, choose <strong>Minimize</strong> and then <strong>Verify repair</strong>. The explorer checks the saved evidence on your computer. The <a href="https://github.com/anshitraj/ticktrace#run-locally">full project</a> can run new experiments with a compatible board and a local simulator.</p>
+<p>My next test would give the cores different start times and let one pause in the middle. I want to know how far the simple prediction holds once the processors stop moving in lockstep.</p>
+<p>Meanwhile I’ve changed the first question I ask when I see PASS. Which S did you read?</p>
+<p class="credit">Built for the Dabao hackathon with help from OpenAI Codex on implementation, testing, writing and editing. The demo uses synthetic Indian English narration. The <a href="https://github.com/anshitraj/ticktrace/blob/main/docs/discovery.md">method and raw recordings</a> are public.</p>
+</article></main>
+<footer class="wide">TickTrace &nbsp; · &nbsp; Anshit Raj &nbsp; · &nbsp; <a href="https://github.com/anshitraj/ticktrace">Source and evidence</a> &nbsp; · &nbsp; <a href="demo/">Watch the demo</a></footer>
+<script>
+const button=document.getElementById('swap'),cards=document.getElementById('cards'),result=document.getElementById('result')
+fetch('chrome-repair-pass.json').then(r=>r.json()).then(rows=>{
+  const pair=['0122','0123'].map(slots=>rows.find(r=>r.slots===slots&&r.word==='PASS'&&r.source==='board'&&r.reports.length===4))
+  if(!pair.every(Boolean))return
+  let index=0
+  function show(){
+    const row=pair[index], sorted=[...row.reports].sort((a,b)=>(a>>>30)-(b>>>30))
+    const ids=sorted.map(v=>(v>>>21)&511)
+    cards.replaceChildren(...sorted.map((v,i)=>{
+      const el=document.createElement('div'),sub=document.createElement('small')
+      el.textContent=String.fromCodePoint(v&0x1fffff)
+      sub.textContent='Card '+String(ids[i]).padStart(2,'0')
+      if(ids.filter(n=>n===ids[i]).length>1)el.className='twice'
+      el.append(sub)
+      return el
+    }))
+    result.textContent=row.after===0?'All four cards were read once. The queue is empty.':'The last two readers shared card 03. Card 04 stayed in the queue.'
+    button.textContent=index?'Read the last two together ↺':'Give each reader a turn →'
+    button.hidden=false
+  }
+  show()
+  button.onclick=()=>{index=1-index;show()}
+}).catch(()=>{button.hidden=true})
+</script>
+</body></html>

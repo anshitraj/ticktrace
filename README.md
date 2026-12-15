@@ -2,9 +2,9 @@
 
 **Two temperature readings should have triggered warnings. The board reported zero.** Four BIO cores wrote at once. Separating those writes recovered both alerts on a physical Dabao A0. We used sample temperatures and measured the actual event register over USB.
 
-[Watch the captioned live demo](docs/apps.mp4) · [Timed narration](submission/voiceover.md) · [Download Chip apps for offline use](https://github.com/anshitraj/ticktrace/raw/refs/heads/main/submission/ChipApps.html) · [Reproduce the results](docs/chip-apps.md)
+[Watch the narrated demo (2:43)](https://anshitraj.github.io/ticktrace/demo/) · [Read the interactive story](https://anshitraj.github.io/ticktrace/) · [Transcript](submission/narration.md) · [Download Chip apps for offline use](https://github.com/anshitraj/ticktrace/raw/refs/heads/main/submission/ChipApps.html) · [Reproduce the results](docs/chip-apps.md)
 
-The videos and some screenshots show the earlier project name. The original hardware recordings are unchanged.
+The [original USB recording](docs/apps.mp4) and older screenshots show the earlier project name. The new walkthrough uses those recordings, with English captions and synthetic Indian English narration. The Devnet timestamps below refer to the original recording.
 
 Open the downloaded file and choose **Replay recording**. Try **Sweep 256 · model** to explore the timing map. The corresponding [physical sweep](docs/program-sweep.json) lost at least one alert in **184 of 256** schedules. BIO-sim's internal event latch matched the board in the example runs. Its status read sometimes differed, so the lab preserves both.
 

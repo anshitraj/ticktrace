@@ -1,0 +1,154 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.087
+Look at the word PASS.
+
+00:00:02.087 --> 00:00:04.955
+Four letters in, four letters out.
+
+00:00:04.955 --> 00:00:07.560
+You'd probably move on, right?
+
+00:00:07.860 --> 00:00:10.193
+Now look at the little numbers.
+
+00:00:10.193 --> 00:00:13.084
+Both processors picked up card three.
+
+00:00:13.084 --> 00:00:15.824
+Card four is still sitting in the queue.
+
+00:00:16.140 --> 00:00:20.370
+Give them separate turns, and the last card finally gets read.
+
+00:00:20.370 --> 00:00:23.576
+The word on screen looks exactly the same.
+
+00:00:23.900 --> 00:00:26.244
+That's why I built TickTrace.
+
+00:00:26.244 --> 00:00:32.152
+Here, all four BIO cores on a Dabao board write their own numbers into a shared queue.
+
+00:00:32.460 --> 00:00:34.581
+There's room for everyone.
+
+00:00:34.581 --> 00:00:36.646
+All four say they're done.
+
+00:00:36.646 --> 00:00:39.584
+But the only number in the queue is zero.
+
+00:00:39.900 --> 00:00:41.798
+Let's click Minimize.
+
+00:00:41.798 --> 00:00:45.905
+Now the queue starts empty, and only two cores are writing.
+
+00:00:45.905 --> 00:00:47.864
+We still lose one.
+
+00:00:48.180 --> 00:00:50.736
+Each core works fine on its own.
+
+00:00:50.736 --> 00:00:55.223
+Watch what happens when I move the second write just one instruction later.
+
+00:00:55.223 --> 00:00:57.488
+Both numbers make it through.
+
+00:00:57.820 --> 00:01:02.653
+I tested 3,120 combinations twice on the same board.
+
+00:01:02.653 --> 00:01:06.840
+In each run, 2,080 lost at least one number.
+
+00:01:07.140 --> 00:01:10.076
+Why run a simulator if we have the board?
+
+00:01:10.076 --> 00:01:12.598
+USB tells us what arrived.
+
+00:01:12.598 --> 00:01:18.248
+BIO-sim lets us see both requests reach the circuit, and just one get through.
+
+00:01:18.580 --> 00:01:25.056
+For every case that lost a number, we found a different timing that worked on the board and in simulation.
+
+00:01:25.380 --> 00:01:27.467
+Here's why that matters.
+
+00:01:27.467 --> 00:01:29.979
+These are sample temperatures.
+
+00:01:29.979 --> 00:01:32.322
+The limit is eight degrees.
+
+00:01:32.322 --> 00:01:34.496
+Two readings are over it.
+
+00:01:34.820 --> 00:01:37.756
+We're reading a real board over USB.
+
+00:01:37.756 --> 00:01:42.711
+When all four cores report together, the first core's all clear gets through.
+
+00:01:42.711 --> 00:01:44.992
+Both warnings disappear.
+
+00:01:45.300 --> 00:01:47.901
+Keep the readings exactly the same.
+
+00:01:47.901 --> 00:01:50.937
+Give each core a turn, and there they are.
+
+00:01:50.937 --> 00:01:52.712
+Both warnings.
+
+00:01:53.020 --> 00:01:55.855
+Every square here is a hardware test.
+
+00:01:55.855 --> 00:02:01.512
+We missed at least one warning in 184 of these 256 timings.
+
+00:02:01.820 --> 00:02:04.231
+You can try your own code too.
+
+00:02:04.231 --> 00:02:08.560
+Here I'm tagging each packet with the number of the core that sent it.
+
+00:02:08.860 --> 00:02:10.635
+Run it on the board.
+
+00:02:10.635 --> 00:02:12.744
+One packet comes through.
+
+00:02:12.744 --> 00:02:15.936
+Separate the writes, and we get all four.
+
+00:02:16.260 --> 00:02:17.968
+One last check.
+
+00:02:17.968 --> 00:02:21.964
+The browser fetches a real transaction from Solana Devnet.
+
+00:02:21.964 --> 00:02:24.824
+The board checks its digital signature.
+
+00:02:25.140 --> 00:02:27.998
+The board and the browser both accept it.
+
+00:02:27.998 --> 00:02:32.015
+Flip just one bit in the signature, and both reject it.
+
+00:02:32.015 --> 00:02:33.872
+No money moves.
+
+00:02:34.180 --> 00:02:36.959
+Try the recorded runs in your browser.
+
+00:02:36.959 --> 00:02:39.337
+Start with that second S.
+
+00:02:39.337 --> 00:02:41.904
+It's surprisingly easy to miss.

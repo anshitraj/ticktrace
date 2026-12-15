@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TickTrace | Watch the Dabao hardware demo</title>
+<meta name="description" content="A 2 minute 43 second walkthrough of the physical Dabao A0 experiments, BIO-sim comparison and Solana Devnet signature check.">
+<meta property="og:image" content="https://anshitraj.github.io/ticktrace/demo/cover.jpg">
+<link rel="stylesheet" href="../story.css"><link rel="icon" href="../ticktrace.svg">
+</head>
+<body>
+<nav><a href="../"><img src="../ticktrace.svg" alt="">TickTrace</a><a href="../">Read the story</a><a href="https://github.com/anshitraj/ticktrace">GitHub ↗</a></nav>
+<main class="movie">
+<h1>What happens when four processors write at once?</h1>
+<video controls playsinline preload="metadata" poster="cover.jpg" aria-label="TickTrace hardware walkthrough with English narration and on-screen captions" src="../ticktrace.mp4"><a href="../ticktrace.mp4">Download the walkthrough</a></video>
+<div class="chapters" hidden>
+<button data-time="0">0:00 The missing S</button>
+<button data-time="23.8">0:24 Four writers</button>
+<button data-time="67.04">1:07 BIO-sim</button>
+<button data-time="85.28">1:25 Missing alerts</button>
+<button data-time="121.72">2:02 Custom BIO</button>
+<button data-time="136.16">2:16 Solana Devnet</button>
+</div>
+<p>Follow two readers through a shared queue, see one instruction restore a missing write and watch the temperature demo run on a physical Dabao A0. The results are screen recordings of USB tests and simulator runs, edited for time. The four temperatures are sample inputs.</p>
+<p><a href="../ticktrace.mp4" download>Download MP4</a> &nbsp; · &nbsp; <a href="https://github.com/anshitraj/ticktrace/blob/main/submission/narration.md">Transcript</a> &nbsp; · &nbsp; <a href="../">Read the article</a> &nbsp; · &nbsp; <a href="https://github.com/anshitraj/ticktrace#verify-the-solana-devnet-results">Check the Devnet receipt</a></p>
+<p class="credit">Anshit Raj · Dabao hackathon · 2:43 · 1080p · Synthetic Indian English narration, with English captions in the video.</p>
+</main>
+<script>
+const player=document.querySelector('video')
+document.querySelector('.chapters').hidden=false
+for(const button of document.querySelectorAll('button[data-time]')){
+  button.onclick=()=>{player.currentTime=Number(button.dataset.time);player.play();player.scrollIntoView({block:'nearest'})}
+}
+</script>
+</body></html>
