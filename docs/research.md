@@ -1,5 +1,12 @@
 # Research log · 15 December 2026
 
+## Discover follow-up · 16 December
+
+- The [BIO design notes](https://www.bunniestudios.com/blog/2026/bio-the-bao-i-o-coprocessor/) and [programming guide](https://baochip.github.io/baochip-1x/ch02-00-bio-overview.html) motivate checking whether all contending writers ultimately deliver. The [pinned stall and priority logic](https://github.com/baochip/bio-sim/blob/7e9c9615e1c900c7ddae1c4645a87078b217abc3/rtl/bio_bdma.sv#L695-L756) motivates a separate hypothesis about priority per active offset. Neither supplies a board measurement.
+- A [practitioner discussion of verification on r/FPGA](https://www.reddit.com/r/FPGA/comments/1wgr2h3/how_do_you_guys_do_verification/) emphasizes deriving expected behavior independently of the implementation. Discover counts every ID from the requested writers, separately from the hardware versus simulation comparison. The discussion informed test design only.
+- [Zeller and Hildebrandt on isolating failure-inducing inputs](https://www.cs.toronto.edu/~chechik/courses18/csc410/delta-debugging.pdf) inspired the removal controls. The small domain lets us search every measured subcase and rank the results explicitly. We do not implement ddmin.
+- [BIO-Mirror](https://github.com/x0rc1ph3r/bio-mirror/blob/main/BIOMIRROR.md) checks simulated GPIO event traces against a behavior contract. Discover studies a different question, whether physical FIFO conservation holds even when the measured queue agrees with the published design. See [experiment details](discovery.md).
+
 At 21:36 IST the empty checkout had Node 24.11, Windows PowerShell, Git and Ubuntu 26.04 under WSL2. No matching USB device. A second Ports scan found only Bluetooth. [Rules](https://crossbar-inc.com/pages/dabao-hackathon) accept simulator entries. [Submission](https://crossbar-inc.com/pages/dabao-submit) closes Dec 15 at 9 pm Eastern, Dec 16 at 07:30 IST. Leave 06:00–07:30 for final checks and entry.
 
 ## Primary sources

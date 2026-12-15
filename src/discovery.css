@@ -1,0 +1,507 @@
+.discovery {
+  --amber: #f7be61;
+  --copper: #e48139;
+  --rust: #923e24;
+  --pale: #fff0c8;
+  --track: #23533e;
+  --violet: #5a43ac;
+  --intact: #17825a;
+  font-size: 15px;
+}
+.discovery h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.02;
+  margin: 9px 0;
+}
+.discovery h2 {
+  margin: 0;
+  letter-spacing: -0.04em;
+  font-size: 25px;
+}
+.discovery p {
+  line-height: 1.5;
+  margin: 6px 0;
+  color: var(--quiet);
+}
+.discovery small {
+  color: var(--quiet);
+}
+.discovery .eyebrow {
+  color: var(--green);
+}
+.probeTop,
+.probeLine,
+.probeActions,
+.probeSteps,
+.mapKey,
+.probeFifo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.probeTop,
+.probeLine,
+.mapKey {
+  justify-content: space-between;
+}
+.probeTop {
+  margin: 6px 0 20px;
+}
+.discovery progress {
+  width: 100%;
+  accent-color: var(--green);
+}
+.probeTotals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 16px 0;
+  border-block: 1px solid var(--ghost);
+  margin-bottom: 22px;
+}
+.probeTotals div {
+  color: var(--quiet);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 1.6vw;
+  border-left: 1px solid var(--ghost);
+}
+.probeTotals div:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+.probeTotals strong {
+  font: 700 32px/1.1 var(--display);
+  color: var(--pine);
+  letter-spacing: -0.045em;
+}
+.probeTotals div:nth-child(3) strong {
+  color: var(--rust);
+}
+.investigation {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(330px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.probeStudy,
+.probeMap,
+.probeEvidence {
+  border: 1px solid var(--ghost);
+  border-radius: 20px;
+  background: var(--paper);
+  padding: 20px;
+  min-width: 0;
+}
+.probeSteps {
+  margin-bottom: 16px;
+  gap: 5px;
+}
+.probeSteps svg {
+  width: 16px;
+  color: var(--quiet);
+}
+.probeSteps > button,
+.depths button {
+  border: 0;
+  background: transparent;
+  padding: 8px 12px;
+}
+.probeSteps > button:last-child {
+  margin-left: auto;
+}
+.probeSteps > button[aria-pressed="true"],
+.depths button[aria-pressed="true"] {
+  background: var(--leaf);
+  color: var(--pine);
+  font-weight: 700;
+}
+.probeTrace {
+  border-radius: 14px;
+  background: var(--deep);
+  color: var(--chalk);
+  padding: 20px 24px;
+}
+.probeTrace small,
+.probeTrace p {
+  color: var(--board-text);
+}
+.probeTrace small {
+  font-size: 13px;
+}
+.probeTrace p {
+  font-size: 13px;
+  margin: 12px 0 0;
+}
+.probeLanes {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+  margin: 20px 0;
+  font: 500 14px var(--mono);
+  align-items: center;
+  text-align: center;
+}
+.probeLanes > span {
+  font-size: 12px;
+  color: var(--soft);
+}
+.probeLane {
+  display: contents;
+}
+.probeLane b {
+  font-weight: 500;
+  color: var(--mint);
+}
+.probeLane b:first-child {
+  color: var(--chalk);
+}
+.probeLane button {
+  border: 1px solid var(--track);
+  padding: 0;
+  background: var(--pine);
+  color: var(--board-text);
+  min-height: 39px;
+}
+.probeLane button:hover:not(:disabled) {
+  border-color: var(--mint);
+  background: var(--track);
+}
+.probeLane button[aria-pressed="true"] {
+  color: var(--deep);
+  background: var(--mint);
+}
+.probeLane button.miss[aria-pressed="true"] {
+  background: var(--amber);
+}
+.probeLane button.park[aria-pressed="true"] {
+  background: var(--soft);
+}
+.probeLane button[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--chalk);
+}
+.probeLane b.lost {
+  color: var(--brass);
+}
+.probeFifo {
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--track);
+}
+.probeFifo small {
+  margin-right: 8px;
+}
+.probeFifo span {
+  flex: 1;
+  border: 1px dashed var(--quiet);
+  text-align: center;
+  border-radius: 5px;
+  line-height: 32px;
+  height: 34px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.probeFifo .prefill {
+  background: var(--track);
+  border-style: solid;
+}
+.probeFifo .received {
+  background: var(--mint);
+  color: var(--deep);
+  border-color: var(--mint);
+}
+.probeConclusion {
+  padding: 18px 4px 0;
+}
+.probeMap .probeLine:nth-child(2) {
+  font-size: 14px;
+  margin-top: 12px;
+}
+.depths {
+  display: flex;
+}
+.depths button {
+  font: 500 14px var(--mono);
+  padding: 4px 10px;
+  min-height: 32px;
+}
+.mapFrame {
+  position: relative;
+  width: min(92%, 330px);
+  margin: 28px auto 14px;
+  padding-left: 12px;
+}
+.mapFrame > span {
+  position: absolute;
+  top: -21px;
+  left: 43%;
+  font: 500 12px var(--mono);
+  color: var(--quiet);
+}
+.mapFrame > span + span {
+  top: 40%;
+  left: -12px;
+  writing-mode: vertical-rl;
+}
+.probePixels {
+  display: grid;
+  grid-template-columns: repeat(25, 1fr);
+  gap: 2px;
+  aspect-ratio: 1;
+  grid-template-rows: repeat(25, 1fr);
+}
+.toolsPage .probePixels button,
+.mapKey i {
+  background: var(--cell);
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  min-height: 0;
+}
+.probePixels button:hover:not(:disabled),
+.probePixels button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+  z-index: 1;
+  transform: scale(1.12);
+}
+.probePixels button:focus-visible {
+  outline: 3px solid var(--violet);
+  z-index: 2;
+}
+.loss0 {
+  --cell: var(--intact);
+}
+.loss1 {
+  --cell: var(--amber);
+}
+.loss2 {
+  --cell: var(--copper);
+}
+.loss3 {
+  --cell: var(--rust);
+}
+.mismatch {
+  --cell: var(--violet);
+}
+.mapKey i {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.mapKey {
+  font-size: 14px;
+  justify-content: space-evenly;
+}
+.discovery .probeHover {
+  text-align: center;
+  font: 500 12px/1.5 var(--mono);
+  margin: 12px 0;
+}
+.discovery details {
+  border-top: 1px solid var(--ghost);
+  padding: 14px 0 0;
+}
+.discovery summary {
+  font-size: 14px;
+  color: var(--forest);
+  font-weight: 600;
+}
+.discovery code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  line-height: 1.65;
+}
+.probeEvidence {
+  margin-top: 18px;
+  padding: 24px;
+}
+.probeEvidence details {
+  padding: 16px 0;
+}
+.probeEvidence .probeActions:last-child {
+  margin-top: 12px;
+}
+.probeTable {
+  overflow: auto;
+  margin: 20px 0;
+}
+.probeTable table {
+  width: 100%;
+  white-space: nowrap;
+  text-align: left;
+}
+.probeTable .inspection {
+  background: var(--leaf);
+}
+.probeTable button {
+  font: 500 13px var(--mono);
+  min-height: 30px;
+  padding: 5px 10px;
+}
+@media (max-width: 1260px) {
+  .toolsPage .bar {
+    flex-wrap: wrap;
+    padding: 8px;
+  }
+  .toolsPage .bar nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+  .home .bar nav {
+    gap: 1px;
+  }
+  .home nav button {
+    padding-inline: 7px;
+  }
+  .home .bar .brand {
+    margin-right: 6px;
+  }
+}
+@media (max-width: 970px) {
+  .probeTotals div {
+    flex-direction: column;
+    gap: 4px;
+    align-items: start;
+  }
+  .probeSteps {
+    gap: 0;
+  }
+  .probeSteps > button {
+    padding-inline: 7px;
+    font-size: 14px;
+  }
+  .probeTrace {
+    padding: 15px;
+  }
+  .probeLanes {
+    gap: 4px;
+  }
+  .probeMap,
+  .probeStudy {
+    padding: 14px;
+  }
+  .home .bar {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 8px;
+  }
+  .home .bar nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 800px) {
+  .investigation {
+    grid-template-columns: 1fr;
+  }
+  .probeEvidence {
+    padding: 16px;
+  }
+  .probeEvidence .probeActions,
+  .probeActions {
+    gap: 5px;
+  }
+  .probeActions button {
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  .probeTotals div {
+    font-size: 12px;
+  }
+  .probeTotals strong {
+    font-size: 24px;
+  }
+  .probeLanes > span {
+    font-size: 10px;
+  }
+  .probeLanes {
+    font-size: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .home .bar nav {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    gap: 0;
+    width: 100%;
+  }
+  .home .bar nav button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  .probeSteps > button {
+    padding: 5px;
+    font-size: 12px;
+  }
+  .probeSteps > svg {
+    width: 12px;
+  }
+  .probeTrace {
+    padding: 12px;
+  }
+  .probeTrace small {
+    font-size: 11px;
+  }
+  .probeTotals div {
+    font-size: 11px;
+  }
+  .probeTotals strong {
+    font-size: 22px;
+  }
+  .probeLanes {
+    gap: 3px;
+  }
+  .probeLane button {
+    min-height: 34px;
+  }
+  .probeFifo span {
+    font-size: 10px;
+  }
+  .probeTotals {
+    margin-bottom: 12px;
+  }
+}
+.probeRules > div {
+  display: grid;
+  grid-template-columns: 2fr 1fr 110px 140px;
+  align-items: center;
+  gap: 18px;
+  min-height: 52px;
+  border-top: 1px solid var(--ghost);
+  padding: 8px 0;
+}
+.probeRules > div:first-child {
+  margin-top: 18px;
+}
+.probeRules strong {
+  text-align: center;
+  color: var(--green);
+}
+.probeRules progress {
+  accent-color: var(--copper);
+}
+.probeRules > div:has(strong) progress {
+  accent-color: var(--green);
+}
+@media (max-width: 800px) {
+  .probeRules > div {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .probeRules span {
+    grid-column: 1/-1;
+  }
+  .probeRules progress {
+    grid-column: 1/-1;
+  }
+  .probeRules strong {
+    text-align: right;
+  }
+}

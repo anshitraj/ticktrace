@@ -28,7 +28,9 @@
     "check": "tsc --noEmit",
     "build": "npm run check && vite build",
     "lint": "eslint src tests",
-    "test": "vitest run tests/core.test.ts tests/lab.test.ts",
-    "e2e": "playwright test tests/browser.spec.ts"
+    "test": "vitest run --no-file-parallelism tests/core.test.ts tests/lab.test.ts tests/discovery.test.ts",
+    "e2e": "playwright test tests/browser.spec.ts",
+    "discover": "node tools/discover.mjs",
+    "portable": "node tools/portable.mjs"
   }
 }

@@ -1,6 +1,34 @@
 # <img src="public/symbol.svg" width="32" alt=""> Dabao Processor Lab
 
-This browser app lets you test how four processors on a Dabao board share data. Change when they read and write, then see which messages arrive twice or go missing.
+**Four processors finished writing. Only one message arrived.** We reduced that result to two writers and an empty queue on a physical Dabao A0. Moving one write a single instruction later restored both messages.
+
+[Download the offline explorer](https://github.com/anshitraj/dabao/raw/refs/heads/main/submission/Discover.html) · [Watch the 55-second walkthrough](docs/discover.mp4) · [Inspect the evidence](docs/probe-report.md)
+
+Open the downloaded HTML in Chrome or Edge and click **Minimize**, then **Verify repair**. Pick a square on the timing map to try another case. The file includes measured USB frames and simulation results. It checks them locally, with no installation or network required. The video uses recorded hardware data and reruns six cases in BIO-sim.
+
+![Discover shows the four writer timings, the queue and all 624 cases for a starting depth of four](docs/discover.png)
+
+## Why the board can match its design and still surprise a programmer
+
+The [BIO guide](https://baochip.github.io/baochip-1x/ch02-00-bio-overview.html) describes contending writers waiting their turn. We tested what that implies when the queue has room for every writer. Two independent shuffles on one board gave the same results.
+
+| Check | Result per sweep |
+|---|---:|
+| Queue levels, data and completion IDs match the published RTL | 3,120 / 3,120 |
+| Every completed writer delivered its ID exactly once | 1,040 / 3,120 |
+| Cases with missing IDs | 2,080 / 3,120 |
+| Failing configurations with a measured, order-preserving repair | 2,080 / 2,080 |
+
+The lowest-numbered writer at each instruction offset predicted every observed queue in this experiment. Only simulation supplies clock edges. This is a question about the documented behavior under specific conditions on one board. [Read the method, controls and limitations](docs/discovery.md).
+
+**Check it yourself** with Node 24 from a checkout. No packages or hardware are needed for these commands.
+
+```sh
+npm run discover
+node tools/discover.mjs docs/probe-repeat.json 000ff
+```
+
+For a live run, [start the app](#run-locally), open **Discover**, and connect a [probe-enabled Dabao](docs/hardware-setup.md). **Repeat on USB** checks the selected experiment and controls. **Run 3,120 on USB** takes a new hardware fingerprint. With [BIO-sim installed](#build-live-rtl), **Rerun BIO-sim** regenerates the selected waveforms and compares the extracted edges.
 
 ## Who read the second S in PASS?
 
@@ -138,7 +166,7 @@ sudo apt-get install git curl build-essential verilator zlib1g-dev binutils-risc
 bash tools/setup-rtl.sh
 ```
 
-The script checks out [BIO-sim 7e9c961](https://github.com/baochip/bio-sim/tree/7e9c9615e1c900c7ddae1c4645a87078b217abc3), assembles the BIO code, checks instruction fields, builds the upstream harness and runs the signature grouping. The harness downloads nlohmann/json 3.11.3. GTKWave provides fst2vcd. On the development laptop the Ubuntu GTKWave package was extracted under .local/gtk without installing its GUI. Reload the workbench and select **RTL · live**. Each run starts a fresh process. This is an on-demand simulation. The arrows and replay controls slow down the explanation. Only simulated waveforms carry clock-edge timing, and the stress test reuses saved RTL runs. The endpoint passes input on stdin. It accepts one local request at a time.
+The script checks out [BIO-sim 7e9c961](https://github.com/baochip/bio-sim/tree/7e9c9615e1c900c7ddae1c4645a87078b217abc3), assembles the BIO code, checks instruction fields, builds the upstream harness and runs the signature grouping. The harness downloads nlohmann/json 3.11.3. GTKWave provides fst2vcd. On the development laptop the Ubuntu GTKWave package was extracted under .local/gtk without installing its GUI. Reload the workbench and select **RTL · live**. Each run starts a fresh process. Only simulated waveforms carry clock-edge timing. The stress test reuses saved RTL runs. The endpoint accepts one local request at a time.
 
 ```sh
 python3 tools/rtl.py BOAT 0102 --trace
@@ -163,11 +191,12 @@ node tools/verify-sweep.mjs
 node tools/verify-sweep.mjs public/silicon.json public/rtl.json
 node tools/verify-sweep.mjs docs/silicon-AABC.json docs/AABC.json
 npm run build
+npm run portable
 npx playwright install chromium
 npm run e2e
 ```
 
-The live browser test skips if the simulator is absent. The USB test skips unless SAMETICK_PORT names a dedicated board already running this firmware. For that opt-in test, close Web Serial, create .local, install pyserial and point SAMETICK_PYTHON at a Windows Python executable. The test saves its response under .local and performs no flashing.
+Live RTL tests skip if the simulator is absent. The physical USB tests skip unless SAMETICK_PORT names a dedicated board already running this firmware. For those tests, close Web Serial, create .local, install pyserial and point SAMETICK_PYTHON at the Python executable. The tests save responses under .local and perform no flashing. The discovery test uses the browser sweep engine with a pyserial transport. To regenerate the walkthrough with the Vite server running and FFmpeg on PATH, run `node tools/film-discovery.mjs`.
 
 ## Evidence and scope
 

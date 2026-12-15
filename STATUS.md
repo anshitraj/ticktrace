@@ -1,6 +1,14 @@
 # Dabao Processor Lab handoff · 16 December 2026
 
-## Current build · live test and hardware verification
+## Current build · Discover
+
+The probe-enabled application was installed on the existing A0 development board. All 139 UF2 blocks fall within the application partition. The SDK reported unchanged boot hashes, enabled bootwait and a successful boot1 reset check. The application reappeared on COM14.
+
+- [Two sweeps](docs/discovery.md) with different hardware-selected orders covered 3,120 distinct cases each. Every result matched BIO-sim. Of these, 2,080 configurations lost at least one ID. Each has a measured, order-preserving alternative. The smallest observed reproducer uses C0 and C1 with no prefill. A one-instruction move restored both messages.
+- The [report](docs/probe-report.md) includes raw frames, deletion controls and edge lists. The two USB sweeps were captured with Python and with the TypeScript engine over a pyserial transport. A repeat simulation produced a byte-identical matrix. The earlier 225 RTL cases and a fresh 1,125-trial hardware test also matched.
+- The [walkthrough](docs/discover.mp4) uses a USB recording and on-demand simulation. The [offline viewer](submission/Discover.html) contains data, fonts and code. Choose **Discover** in the running app for live tests. Publishing the repository does not enter the project into the competition.
+
+## Earlier build · live test and hardware verification
 
 The new application was installed with owner approval on the existing developer board. SDK transfer acknowledged 136 blocks. Boot partition hashes were unchanged and bootwait remained enabled. The updated UF2 digest is in [setup](docs/hardware-setup.md). Both H/R/W and hardware reports work on COM14.
 

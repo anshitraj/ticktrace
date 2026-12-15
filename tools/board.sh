@@ -23,7 +23,7 @@ main=root/'examples/usb_cdc/main.c'
 s=main.read_text()
 main.write_text(s[:s.index('static void echo_task')]+Path('firmware/host.c').read_text()+'\n'+s[s.index('int main(void)'):])
 with main.with_name('image.h').open('w') as hdr:
-    for name in ('read','write'):
+    for name in ('read','write','probe'):
         data=Path('.local/'+name+'.bin').read_bytes()
         hdr.write('#define '+name.upper()+'_HASH "'+hashlib.sha256(data).hexdigest()+'"\n')
         hdr.write('static uint32_t '+name+'_code[]={'+','.join(hex(x[0]) for x in struct.iter_unpack('<I',data))+'};\n')

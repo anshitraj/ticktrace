@@ -22,7 +22,7 @@ with serial.Serial(device,115200,timeout=4,write_timeout=2) as port:
     print(json.dumps([exchange(start), None]),flush=True)
     for request in sys.stdin:
         request=request.strip()
-        if not re.fullmatch(r'(R[0-9a-f]{8}[0-3]{4}[0-9a-f]{32}|W[0-9a-f]{8}[0-3]{4})',request):
+        if not re.fullmatch(r'(R[0-9a-f]{8}[0-3]{4}[0-9a-f]{32}|W[0-9a-f]{8}[0-3]{4}|D[0-9a-f]{8}[0-4](?!ffff)[0-3f]{4})',request):
             sys.exit('Unknown test request')
         raw=exchange(request)
         print(json.dumps([raw, datetime.now(timezone.utc).isoformat()]),flush=True)

@@ -1,5 +1,7 @@
 # What the evidence supports
 
+- Discover adds an independent test family with 1–4 active writers, 0–4 preloaded F1 markers and 0–3 NOP offsets per writer. The two 3,120-case sweeps are from the same A0. The reduction and repair claims apply only within this matrix. A checksum binds the ordered frames to the recorded digest, without authentication. The remaining bullets describe the earlier experiments.
+
 - The physical dataset is from one Dabao A0, reader inputs BOAT, PASS and AABC and 75 groupings per experiment. USB observations capture delivery and levels. Clock-edge evidence comes only from RTL. A first developer boot risks irreversible changes. Read [hardware setup](../docs/hardware-setup.md).
 - BIO-sim models the block and drives APB from a host harness. It does not run the production application CPU, OS or USB controller. An RTL edge is not a silicon timing measurement.
 - Four cores each read once from a preloaded FIFO or each write once to an initially empty FIFO. The 75 arrangements cover ordered group membership. Other clock phases, stalls, producers, workloads and chip functions remain outside scope.

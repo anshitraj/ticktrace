@@ -1,0 +1,39 @@
+1
+00:00:00,055 --> 00:00:04,360
+Four cores wrote to a queue with four free slots. Only one ID arrived.
+
+2
+00:00:04,360 --> 00:00:10,061
+These are recorded USB results from one Dabao A0. Every test matched the simulated circuit.
+
+3
+00:00:10,061 --> 00:00:15,373
+Park two cores. Empty the queue. Two writers still report success, but only C0 arrives.
+
+4
+00:00:15,373 --> 00:00:20,723
+At simulated edge 6803 both cores wrote. Neither stalled. The guide says contenders wait.
+
+5
+00:00:20,723 --> 00:00:25,248
+Move C1’s write one instruction later. Now both IDs arrive.
+
+6
+00:00:25,248 --> 00:00:30,474
+One rule predicted every queue. For each shared offset, the lowest core ID wins.
+
+7
+00:00:30,474 --> 00:00:35,528
+Each writer also passed on its own. The table includes both controls and both repairs.
+
+8
+00:00:35,528 --> 00:00:45,253
+Now rerun these six cases against the published RTL in Verilator.
+
+9
+00:00:45,253 --> 00:00:50,753
+The repaired writes are four simulated clocks apart. USB measures delivery, not clock edges.
+
+10
+00:00:50,753 --> 00:00:55,199
+Export the measurements and the report to reproduce the experiment.

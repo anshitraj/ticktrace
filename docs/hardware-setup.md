@@ -1,14 +1,18 @@
 # Physical Dabao · experimental
 
-The app is now called Dabao Processor Lab. If you already installed the SameTick firmware, the name change requires no board update. The firmware filename and USB commands are unchanged.
+## Discover firmware · 16 December 2026
+
+The new timing sweep needs the **D** command. The 139-block application is installed on the development A0 used here. Its UF2 SHA-256 is `c31bc0ec7f2ce7bb18965b3bd19b10a8c8ee0066fd3b137cc1a494646e9edda6`. All blocks were within the application range, from 0x60060000 through 0x60068aff. The SDK confirmed unchanged boot0 and boot1 hashes, existing bootwait enabled, no bootwait counter change and boot1 returning after reset. Two 3,120-case USB sweeps on COM14 matched the Verilator matrix. The earlier read, write and hardware report commands also passed a fresh 1,125-case run.
+
+Older SameTick installations still work for the earlier experiments. They cannot run Discover over USB. If you have an older build, use the offline explorer or recorded data. A successful H handshake identifies the reader template only. A D reply also has to identify the probe template. [Protocol and reproduction](discovery.md).
 
 **Verified on Dabao A0.** Boot1 answered on COM13. Dabao Processor Lab enumerated on COM14 and completed both 75-schedule sweeps via pyserial. Chrome Web Serial independently ran all 75 BOAT schedules on COM14. Port numbers may differ on your computer. A USB data cable suffices for this design. No external UART is used.
 
 In Chrome, choose **Connect Dabao** and select **Dabao USB Serial - Dabao CDC**. Look for **Dabao ready · USB**. Keep PASS or type four letters and click **Run live test**. Click **Separate the readers** to repeat the experiment with the readers taking turns. For the editable experiment choose **All tools** and check for **Physical Dabao** and **Dabao connected**. Run **BOAT → BOBA** to reproduce the duplicate, then **Read one at a time** to serialize the reads. Both should pass **Silicon vs RTL**. Only the second should pass **Exactly once**. To verify the saved [Chrome sweep](chrome-sweep.json) offline, run `node tools/verify-sweep.mjs docs/chrome-sweep.json public/rtl.json` from the project root.
 
-## Installed hardware report firmware
+## Earlier hardware report firmware
 
-The latest authorized application update on the same development board was acknowledged in 136 blocks. The UF2 file SHA-256 was `4a0972ac86143a96576fc7b1317245e09b23e34a34b5c8794d4b9a1a60776f89`. The SDK checked that the boot partition hashes were unchanged. Bootwait remained enabled. The application reappeared on COM14. Chrome completed the guided reads, writes and a fresh 1,125-trial hardware report on that port. This board already has the update.
+An earlier application on the same development board was acknowledged in 136 blocks. The UF2 file SHA-256 was `4a0972ac86143a96576fc7b1317245e09b23e34a34b5c8794d4b9a1a60776f89`. The SDK checked that the boot partition hashes were unchanged. Bootwait remained enabled. The application reappeared on COM14. Chrome completed the guided reads, writes and a fresh 1,125-trial hardware report on that port.
 
 The build uses the pinned SDK’s TRNG and streaming SHA-256 drivers. The build script patches the temporary TRNG source to return an error if the second wait expires without enough words in the buffer. It leaves the SDK checkout untouched. Read the [protocol and limits](verification.md) before interpreting the checksum.
 

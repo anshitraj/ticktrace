@@ -1,5 +1,13 @@
 # Dabao Processor Lab · live demonstration
 
+**Open Discover first.** “Four writers finished. How many messages arrived?” Point to C0 in the queue. “There was space for all four. The board matches the published circuit. Does that match what a programmer would expect?”
+
+Choose **Minimize**. “Two writers and an empty queue are enough. Each works alone. Here both report finishing, yet one message disappears.” Choose **Verify repair**. “We moved the second write one instruction later. Both messages arrived.” Pick a timing square and inspect its result.
+
+Show the selected experiments under **Check the evidence**. Use **Repeat on USB** on a connected probe-enabled board or **Rerun BIO-sim** with the local simulator. Point out the source label. The bundled explorer uses a recorded sweep. The [walkthrough](../docs/discover.mp4) shows recorded USB results and a fresh simulation.
+
+## Optional reader demonstration
+
 Open the app in Chrome with the board plugged in. Start with PASS. If Chrome asks for a port, choose **Dabao USB Serial - Dabao CDC**. Check for **Live Dabao · USB** after the run. Without hardware, choose **See an example** and tell the audience this is an earlier measurement.
 
 **First 20 seconds · Ask the audience**  

@@ -34,11 +34,13 @@ import { Explorer } from "./Explorer";
 import "@fontsource-variable/bricolage-grotesque";
 import { Labs } from "./Labs";
 import { Link } from "./serial";
+import { Discovery } from "./DiscoveryView";
 import "@fontsource-variable/geist";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "./style.css";
 import "./demo.css";
 import "./tools.css";
+import "./discovery.css";
 
 const link = new Link(),
   pages = [
@@ -49,6 +51,7 @@ const link = new Link(),
     "Writers",
     "Stress lab",
     "Live test",
+    "Discover",
   ];
 const sources = {
   model: "Reference model",
@@ -122,7 +125,7 @@ function stored(): R[] {
 }
 function App() {
   const [repairChoice, chooseRepair] = useState("");
-  const [page, go] = useState(6),
+  const [page, go] = useState(location.hash === "#discover" ? 7 : 6),
     [mode, source] = useState<Mode>("model"),
     [live, available] = useState(false),
     [connected, connect] = useState(false),
@@ -512,7 +515,7 @@ function App() {
             Dabao Processor Lab
           </button>
           <nav>
-            {(page === 6 ? [6, 5, 0] : [6, 0, 4, 1, 5, 2, 3]).map((i) => (
+            {(page === 6 ? [6, 7, 5, 0] : [6, 7, 0, 4, 1, 5, 2, 3]).map((i) => (
               <button
                 disabled={busy}
                 key={i}
@@ -545,7 +548,7 @@ function App() {
             ))}
           </nav>
           <div className="row right">
-            {page !== 6 && (
+            {page !== 6 && page !== 7 && (
               <select
                 disabled={busy}
                 aria-label="Execution source"
@@ -629,40 +632,46 @@ function App() {
             >
               Start installed app
             </button>{" "}
-            <button onClick={() => go(3)}>Setup guide</button>
+            <button disabled={busy} onClick={() => go(3)}>
+              Setup guide
+            </button>
           </div>
         )}
-        {page !== 6 && mode === "board" && !connected && !bootloader && (
-          <div className="warning">
-            Connect Dabao in this window to run on the board.{" "}
-            {(page === 0 || page === 1) && (
+        {page !== 6 &&
+          page !== 7 &&
+          mode === "board" &&
+          !connected &&
+          !bootloader && (
+            <div className="warning">
+              Connect Dabao in this window to run on the board.{" "}
+              {(page === 0 || page === 1) && (
+                <button
+                  disabled={busy}
+                  onClick={() => {
+                    source("model");
+                    setProgress("");
+                    warn("");
+                  }}
+                >
+                  Use browser model
+                </button>
+              )}{" "}
               <button
                 disabled={busy}
                 onClick={() => {
-                  source("model");
+                  source("capture");
+                  if (page < 2 && word !== "PASS" && word !== "BOAT")
+                    input("BOAT");
                   setProgress("");
                   warn("");
                 }}
               >
-                Use browser model
+                {page < 2 && word !== "PASS" && word !== "BOAT"
+                  ? "Show saved BOAT"
+                  : "Use saved results"}
               </button>
-            )}{" "}
-            <button
-              disabled={busy}
-              onClick={() => {
-                source("capture");
-                if (page < 2 && word !== "PASS" && word !== "BOAT")
-                  input("BOAT");
-                setProgress("");
-                warn("");
-              }}
-            >
-              {page < 2 && word !== "PASS" && word !== "BOAT"
-                ? "Show saved BOAT"
-                : "Use saved results"}
-            </button>
-          </div>
-        )}
+            </div>
+          )}
         {page === 0 && (
           <>
             <div className="title">
@@ -1190,6 +1199,14 @@ function App() {
           </>
         )}
         {page === 3 && <Guide />}
+        <Discovery
+          visible={page === 7}
+          connected={connected}
+          link={link}
+          busy={busy}
+          wait={wait}
+          live={live}
+        />
         <Labs
           demo={{
             connectBoard: usb,

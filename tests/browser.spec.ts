@@ -351,3 +351,107 @@ test("Explorer updates its prediction and search with the input", async ({
     ).toBeLessThanOrEqual(width);
   }
 });
+test("Discover reduces a recorded failure, checks controls and exports a report", async ({
+  page: p,
+}) => {
+  const click = (name: string) =>
+    p.getByRole("button", { name, exact: true }).click();
+  await p.goto("/");
+  await click("Discover");
+  const outcome = p.locator(".probeConclusion");
+  await expect(outcome).toContainText("4 completed · 1 arrived");
+  await expect(p.locator(".probeRules")).toContainText("3120 / 3120");
+  await expect(p.locator(".probePixels button")).toHaveCount(624);
+  await expect(p.locator(".probeTable tbody tr")).toHaveCount(6);
+  await click("Minimize");
+  await expect(outcome).toContainText("2 completed · 1 arrived");
+  await expect(outcome).toContainText("6803");
+  await click("Verify repair");
+  await expect(outcome).toContainText("2 completed · 2 arrived");
+  await expect(outcome).toContainText("C1 moved from +0 to +1");
+  const downloading = p.waitForEvent("download");
+  await click("Engineering report");
+  const download = await downloading;
+  const { readFileSync } = await import("node:fs");
+  const report = readFileSync(await download.path(), "utf8");
+  expect(report).toContain("|000ff|C0 · C1|C0|C0|Fail|Match|001ff|");
+  await click("Core 1 delay 0");
+  await expect(outcome).toContainText("2 completed · 1 arrived");
+  await p.locator(".probePixels [aria-pressed=true]").press("ArrowDown");
+  await expect(p.locator(".probePixels [aria-pressed=true]")).toBeFocused();
+  await click("Inspect 00001");
+  await expect(p.locator(".probeTrace")).toContainText("00001");
+  for (const width of [320, 390, 768, 850, 960, 1024, 1265, 1440]) {
+    await p.setViewportSize({ width, height: 850 });
+    expect(
+      await p.evaluate(() => document.body.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
+  const file = p.locator(".discovery input[type=file]");
+  await file.setInputFiles("public/probe-board.json");
+  await expect(p.locator(".discovery .eyebrow")).toContainText("Imported");
+  await file.setInputFiles({
+    name: "bad.json",
+    mimeType: "application/json",
+    buffer: Buffer.from("{}"),
+  });
+  await expect(p.getByRole("alert")).toContainText("previous dataset");
+  await click("Restore recording");
+  await expect(p.locator(".discovery .eyebrow")).toContainText(
+    "Recorded Dabao A0",
+  );
+  await expect(
+    p.getByRole("button", { name: "Run 3,120 on USB" }),
+  ).toBeDisabled();
+});
+test("Discover reruns six selected RTL traces and rejects invalid probe parameters", async ({
+  page: p,
+  request,
+}) => {
+  test.setTimeout(120000);
+  test.skip(
+    !(await (await request.get("/api/bio")).json()).available,
+    "Simulator unavailable",
+  );
+  await p.goto("/#discover");
+  await p.getByRole("button", { name: "Rerun BIO-sim" }).click();
+  await expect(p.locator(".probeEvidence [role=status]")).toContainText(
+    "Fresh BIO-sim results match all 6",
+    { timeout: 100000 },
+  );
+  for (const key of ["fffff", "0ffff", "50123", "00000 extra", ["00000"]]) {
+    const res = await p.evaluate(
+      async (probe) =>
+        (
+          await fetch("/api/bio", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ kind: "probe", probe }),
+          })
+        ).status,
+      key,
+    );
+    expect(res).toBe(400);
+  }
+});
+test("portable explorer verifies hardware with networking offline", async ({
+  page: p,
+  context,
+}) => {
+  const { pathToFileURL } = await import("node:url");
+  const network: string[] = [];
+  p.on("request", (r) => {
+    if (/^https?:/.test(r.url())) network.push(r.url());
+  });
+  await context.setOffline(true);
+  await p.goto(pathToFileURL("submission/Discover.html").href);
+  await expect(p.locator(".probeTotals")).toContainText("2,080");
+  await p.getByRole("button", { name: "Minimize" }).click();
+  await expect(p.locator(".probeConclusion")).toContainText("C0 · C1");
+  await p.getByRole("button", { name: "Verify repair" }).click();
+  await expect(p.locator(".probeConclusion")).toContainText(
+    "2 completed · 2 arrived",
+  );
+  await expect(p.getByRole("button", { name: "Repeat on USB" })).toHaveCount(0);
+  expect(network).toEqual([]);
+});

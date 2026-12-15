@@ -34,8 +34,15 @@ export default defineConfig({
             }
           }
           try {
-            const { word, slots, kind } = JSON.parse(data);
-            if (
+            const { word, slots, kind, probe } = JSON.parse(data);
+            if (kind === "probe") {
+              if (
+                typeof probe !== "string" ||
+                !/^[0-4][0123f]{4}$/.test(probe) ||
+                probe.endsWith("ffff")
+              )
+                throw Error();
+            } else if (
               typeof word !== "string" ||
               [...word].length !== 4 ||
               /[\p{Cc}\p{Cs}]/u.test(word) ||
@@ -46,7 +53,10 @@ export default defineConfig({
             )
               throw Error();
             running = true;
-            const args = ["python3", "tools/rtl.py", "--stdin"];
+            const args =
+              kind === "probe"
+                ? ["python3", "tools/probe_rtl.py", probe]
+                : ["python3", "tools/rtl.py", "--stdin"];
             if (process.platform === "win32")
               args.unshift("wsl", "-d", "Ubuntu", "--");
             const child = execFile(

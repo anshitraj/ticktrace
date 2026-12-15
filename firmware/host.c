@@ -76,8 +76,55 @@ static int experiment(int writing) {
     }
     return 0;
 }
+// D + nonce + initial F1 depth + four instruction offsets (f parks a core).
+// Never load host-supplied machine code. Only move the single F1 write.
+static int probe(void) {
+    unsigned depth=parse(9,1), active=0;
+    if(depth>4) return 1;
+    for(unsigned i=0;i<4;i++){
+        unsigned offset=parse(10+i,1);
+        if(offset!=15 && offset>3) return 1;
+        active+=offset!=15;
+    }
+    if(!active || active+depth>BIO_FIFO_DEPTH) return 1;
+    if(bio_init(FCLK_HZ)) return 2;
+    uint32_t image[16];
+    for(unsigned i=0;i<4;i++){
+        unsigned offset=parse(10+i,1);
+        for(unsigned k=0;k<16;k++) image[k]=probe_code[k];
+        image[7]=probe_code[8];
+        if(offset==15) image[7]=probe_code[15];
+        else image[7+offset]=probe_code[7];
+        if(bio_load_code_words(i,image,16)) return 3;
+    }
+    BIO_SFR_QDIV0=BIO_SFR_QDIV1=BIO_SFR_QDIV2=BIO_SFR_QDIV3=1u<<16;
+    BIO_SFR_ELEVEL=0x10540000;
+    BIO_SFR_ETYPE=0xf00000;
+    bio_start_cores(15);
+    if(!wait_level(2,4)) return 4;
+    delay_us(2);
+    if(BIO_SFR_FLEVEL!=0x400) return 5;
+    for(unsigned i=0;i<depth;i++) bio_push_fifo1(0x80+i);
+    if(!wait_level(1,depth)) return 6;
+    put(BIO_SFR_FLEVEL,4);
+    bio_push_fifo2(1);
+    if(!wait_level(0,active)) return 7;
+    delay_us(2);
+    put(BIO_SFR_FLEVEL,4);
+    unsigned count=bio_fifo_level(1);
+    if(count>BIO_FIFO_DEPTH || bio_fifo_level(0)!=active) return 8;
+    for(unsigned i=0;i<count;i++){
+        if(!bio_fifo_level(1)) return 9;
+        put(bio_pop_fifo1(),8);
+    }
+    for(unsigned i=0;i<active;i++){
+        if(!bio_fifo_level(0)) return 10;
+        put(bio_pop_fifo0(),8);
+    }
+    return 0;
+}
 // B = board-selected shuffle, S = supplied seed. E finishes either one.
-// Hash the actual opening and R/W replies including their LF delimiters.
+// Hash the actual opening and R/W/D replies including their LF delimiters.
 static sha256_ctx_t stream;
 static uint32_t session;
 static unsigned limit, received;
@@ -130,23 +177,24 @@ static int finish_report(void) {
 }
 static void handle(void){
     int writing=(used==13 && line[0]=='W');
+    int probing=(used==14 && line[0]=='D');
     int begin=(used==13 && line[0]=='B') || (used==21 && line[0]=='S');
     int end=used==9 && line[0]=='E';
-    if(!(begin || end || writing || (used==9 && line[0]=='H') || (used==45 && line[0]=='R'))) return;
+    if(!(begin || end || writing || probing || (used==9 && line[0]=='H') || (used==45 && line[0]=='R'))) return;
     for(unsigned i=1;i<used;i++)
         if(!((line[i]>='0'&&line[i]<='9')||(line[i]>='a'&&line[i]<='f'))) return;
     pos=0;
     out[pos++]=(begin||end)?'2':'1';
     for(unsigned i=0;i<used;i++) out[pos++]=line[i];
-    if(!begin && !end) for(unsigned i=0;i<64;i++) out[pos++]=writing?WRITE_HASH[i]:READ_HASH[i];
+    if(!begin && !end) for(unsigned i=0;i<64;i++) out[pos++]=probing?PROBE_HASH[i]:writing?WRITE_HASH[i]:READ_HASH[i];
     unsigned status=pos;
     pos+=2;
     int error=0;
-    int sample=writing || line[0]=='R';
+    int sample=writing || probing || line[0]=='R';
     if(begin) error=start_report();
     if(end) error=finish_report();
     if(sample){
-        error=experiment(writing);
+        error=probing?probe():experiment(writing);
         if(error) put(BIO_SFR_FLEVEL,4);
         bio_stop_cores(15);
         BIO_SFR_FIFO_CLR=15;

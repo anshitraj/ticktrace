@@ -1,2 +1,6 @@
 * text=auto eol=lf
 *.png binary
+*.mp4 binary
+submission/Discover.html linguist-generated=true
+public/probe-*.json linguist-generated=true
+docs/probe-repeat.json linguist-generated=true
