@@ -1,39 +1,39 @@
 1
 00:00:00,000 --> 00:00:08,680
-Two crates are too warm. Why did the chip report zero alerts? We built Dabao Processor Lab to find out.
+We gave the Dabao chip four temperature readings. Two should have triggered warnings. So why did we get none?
 
 2
 00:00:08,680 --> 00:00:12,160
-Two of these four samples exceed eight degrees Celsius.
+We set the limit at eight degrees Celsius.
 
 3
 00:00:12,160 --> 00:00:19,760
-All four cores write at once. Core zero wins, and its reading is normal. Both warnings disappear.
+Each processor checks one reading. All four report at once, but only the first processor’s “all clear” gets through.
 
 4
 00:00:19,760 --> 00:00:22,800
-We stagger the writes. Both alerts arrive.
+Let them take turns. Both warnings appear.
 
 5
 00:00:22,800 --> 00:00:30,000
-The board shows us the result. BIO-sim lets us look inside the circuit and see which update got through.
+The real board shows us what happened. We use BIO-sim to look inside the chip’s design and see why.
 
 6
 00:00:30,000 --> 00:00:35,720
-We tested 256 timings. 184 lost at least one alert.
+At least one warning went missing in 184 out of 256 tests.
 
 7
 00:00:35,720 --> 00:00:44,960
-Now I’m changing the program itself. I add nine to each reading, then tag each packet with the core that sent it.
+Now I’ll change the code so each processor adds its number to the message. That way, we can see exactly whose messages arrive.
 
 8
 00:00:44,960 --> 00:00:49,840
-Writing together, one packet gets through. Taking turns, all four arrive.
+All at once, only one message arrives. Taking turns, all four arrive.
 
 9
 00:00:49,840 --> 00:00:57,520
-Next, we fetch a finalized transaction from Solana Devnet. Dabao checks its digital signature right on the chip.
+Next, we fetch a transaction from Solana’s test network, Devnet. Dabao checks its digital signature.
 
 10
 00:00:57,520 --> 00:01:04,760
-Dabao and the browser both accept the original. Flip one signature bit, and both reject it.
+Dabao and the browser both accept the signature. We change just one bit, and both reject it.
