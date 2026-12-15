@@ -3,9 +3,17 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { compile, inspectTrial, repair } from "../src/program.ts";
 import { memo, mutate, signature } from "../src/memo.ts";
+import { auditDevnet } from "../src/devnet.ts";
 const doc = JSON.parse(readFileSync(process.argv[2], "utf8"));
 const { rows, signatures, source } = doc;
-if (signatures.length) {
+if (doc.format === "dabao-devnet-1") {
+  const online = process.argv.includes("--online");
+  await auditDevnet(doc, online);
+  console.log(
+    "Saved USB and WebCrypto checks passed",
+    online ? "· Devnet bytes and slot confirmed" : "· Offline only",
+  );
+} else if (signatures.length) {
   assert.equal(rows.length, 0);
   assert.equal(source, "Ed25519");
   if (signatures[0].value === memo) {

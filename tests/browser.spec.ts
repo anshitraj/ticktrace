@@ -491,13 +491,12 @@ test("board without controls, CSV, chip apps and separate proof sources", async 
   await expect(p.locator(".appResults")).toContainText("2 · 8 · 26 · 80", {
     timeout: 30000,
   });
-  await button("Solana memo").click();
-  await button("Replay recording").click();
-  await expect(p.locator(".appResults")).toContainText("Signature matches");
-  await expect(p.locator(".appResults")).toContainText("Signature rejected");
-  await button("Verify in browser").click();
-  await expect(p.locator(".appResults")).toContainText("WebCrypto only");
-  await expect(p.locator(".appResults")).not.toContainText("Dabao CPU");
+  await button("Solana Devnet").click();
+  await expect(button("Verify on Dabao")).toBeDisabled();
+  await expect(button("Replay recording")).toHaveCount(0);
+  await expect(button("Verify in browser")).toHaveCount(0);
+  await p.getByLabel("Transaction signature").fill("invalid");
+  await expect(p.getByRole("alert")).toContainText("Base58");
 });
 test("landing and chip apps fit narrow screens", async ({ page: p }) => {
   for (const w of [320, 390, 768, 1060, 1240]) {
@@ -534,7 +533,7 @@ test("portable chip apps replay USB offline and sweep the model", async ({
   await expect(p.locator(".sweepMap")).toContainText("184 of 256");
   await button("Slots 0123 missing 0").click();
   await expect(p.getByLabel("Slots · cores 0–3")).toHaveValue("0123");
-  await button("Solana memo").click();
+  await button("Solana Devnet").click();
   await button("Replay recording").click();
   await expect(p.locator(".appResults")).toContainText("Signature rejected");
   expect(network).toEqual([]);

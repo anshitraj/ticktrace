@@ -302,3 +302,16 @@
 .sweepMap button:hover:not(:disabled) {
   background: white;
 }
+.devnetReceipt code {
+  display: block;
+  overflow-wrap: anywhere;
+  font: 12px/1.5 var(--mono);
+  padding: 8px 0;
+}
+.devnetReceipt a {
+  color: var(--forest);
+  font-weight: 650;
+}
+.devnetReceipt p {
+  margin: 4px 0 10px;
+}

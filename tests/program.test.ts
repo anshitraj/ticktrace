@@ -1,4 +1,5 @@
-import { it, expect } from "vitest";
+import { it, expect, vi } from "vitest";
+import { auditDevnet, checkDevnet, genesis } from "../src/devnet";
 import { readFileSync } from "node:fs";
 import {
   compile,
@@ -148,6 +149,74 @@ it("rechecks every live screen recording frame, including the custom edit", asyn
       ).agrees,
     ).toBe(true);
   }
-  expect((await signature(memo, log[261])).board).toBe(true);
-  expect((await signature(mutate(memo), log[262])).board).toBe(false);
+  const report = JSON.parse(readFileSync("docs/devnet.json", "utf8"));
+  await auditDevnet(report);
+  expect(report.checks.map((c: { usb: unknown }) => c.usb)).toEqual(
+    log.slice(261),
+  );
+});
+it("rejects invalid Devnet receipts and changed USB verdicts", async () => {
+  const proof = JSON.parse(readFileSync("docs/devnet.json", "utf8"));
+  for (const [key, value] of [
+    ["id", "wrong"],
+    ["genesis", "wrong"],
+    ["commitment", "processed"],
+    ["slot", -1],
+  ]) {
+    await expect(
+      auditDevnet({ ...proof, tx: { ...proof.tx, [key]: value } }),
+    ).rejects.toThrow();
+  }
+  proof.checks[1].usb.reply = proof.checks[1].usb.reply.slice(0, -2) + "01";
+  await expect(auditDevnet(proof)).rejects.toThrow();
+});
+it("never falls back to a recording on network, cluster, transaction or finality failures", async () => {
+  const proof = JSON.parse(readFileSync("docs/devnet.json", "utf8"));
+  const good = {
+    slot: proof.tx.slot,
+    blockTime: proof.tx.blockTime,
+    version: "legacy",
+    transaction: [proof.tx.value, "base64"],
+    meta: { err: null },
+  };
+  const send = vi.fn();
+  try {
+    for (const bad of [
+      null,
+      { ...good, meta: { err: "failed" } },
+      { ...good, version: 0 },
+      { ...good, transaction: [memo, "base64"] },
+    ]) {
+      const fetcher = vi
+        .fn()
+        .mockResolvedValueOnce(
+          Response.json({ jsonrpc: "2.0", id: 1, result: genesis }),
+        )
+        .mockResolvedValueOnce(
+          Response.json({ jsonrpc: "2.0", id: 1, result: bad }),
+        );
+      vi.stubGlobal("fetch", fetcher);
+      await expect(checkDevnet(proof.tx.id, send)).rejects.toThrow();
+      expect(
+        JSON.parse(fetcher.mock.calls[1][1].body).params[1].commitment,
+      ).toBe("finalized");
+    }
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(
+          Response.json({ jsonrpc: "2.0", id: 1, result: "mainnet" }),
+        ),
+    );
+    await expect(checkDevnet(proof.tx.id, send)).rejects.toThrow("cluster");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response("", { status: 429 })),
+    );
+    await expect(checkDevnet("", send)).rejects.toThrow("rate limited");
+    expect(send).not.toHaveBeenCalled();
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

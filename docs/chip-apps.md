@@ -49,11 +49,28 @@ echo '{"mode":1,"inputs":[65,91,73,108],"offsets":"0123","words":[85078675,12294
 
 Use a new destination each time. The runner preserves four machine images, the simulator log, a portable command file and the original FST. Compare the final `q` in the `event_aggregator` scope with the APB read in `run.log`. [Proposed guide clarification](bio-guide-correction.md).
 
-## Ed25519 on the main processor
+## Live Solana Devnet verification
+
+Open **Chip apps → Solana Devnet** in the local web app. Connect the board. Click **Verify on Dabao** to fetch a recent supported transaction, or enter a public Devnet transaction signature. Every click starts a new lookup. There is no background subscription. A network error, unsupported transaction or disconnected board cannot trigger a saved or browser-only result.
+
+The browser checks the cluster genesis hash. For automatic selection it searches up to three recent finalized blocks for a successful legacy transaction with a single signer. It derives the transaction ID from the signature and cross-checks the block slot and serialized bytes using [getTransaction](https://solana.com/docs/rpc/http/gettransaction) with finalized commitment. For a supplied ID it queries that transaction directly and checks the returned signature against the ID. Finality and execution status come from the public Devnet RPC. The device verifies the original signed message, then checks a copy with one signature bit flipped. The software never requests keys, signs or broadcasts.
+
+![Devnet check on a connected Dabao](devnet.png)
+
+The [filmed receipt](devnet.json) contains the public packet from slot 533458239 and both USB exchanges. The offline HTML rechecks those saved replies against WebCrypto. Network history may expire and the RPC can rate limit requests. Use the following commands from the repository root with Node 24.
+
+```sh
+node tools/verify-devnet.mjs docs/devnet.json
+node tools/verify-devnet.mjs docs/devnet.json --online
+# Live hardware with pyserial, after disconnecting the browser from the port
+SAMETICK_PORT=COM14 node tools/verify-devnet.mjs --live
+```
+
+Add a public transaction signature after `--live` to select it. In PowerShell set `$env:SAMETICK_PORT='COM14'` separately. Set `SAMETICK_PYTHON` if the pyserial interpreter is outside PATH. The live runner writes `.local/latest-devnet.json`. Offline audits check the signature and recording consistency. The optional online check asks Devnet for the original packet again. A signature cannot establish payment settlement or prove which physical device produced a recording.
 
 The Solana example checks one public signature over the unchanged serialized legacy message. [Solana's transaction structure](https://solana.com/docs/core/transactions/transaction-structure) defines a 64-byte signature and the message layout. The browser checks packet bounds and indices, then uses WebCrypto. The Dabao CPU independently runs [Monocypher 4.0.2](https://github.com/LoupVaillant/Monocypher/tree/0d85f98c9d9b0227e42cf795cb527dff372b40a4) in software. Firmware checks the packet envelope and extracts the first account key. No PKE acceleration is claimed.
 
-The [fixture generator](../tools/memo.mjs) signs an offline [Memo](https://www.solana-program.com/docs/memo) instruction with an ephemeral key and a zero blockhash. No key is saved. Both implementations accepted the original and rejected the changed last bit, including a separate 1,232-byte boundary test using `node tools/memo.mjs --max`. The app accepts public signed packets only. It never signs, contacts an RPC node, broadcasts a transaction or proves settlement. Do not use this experimental checker as a transaction authorization system.
+The earlier [fixture generator](../tools/memo.mjs) remains a regression test for offline signatures and the 1,232-byte packet boundary. Its zero-blockhash memo is excluded from the live Devnet flow. Do not use this experimental checker as a transaction authorization system.
 
 ## Recheck the evidence
 

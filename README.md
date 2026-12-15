@@ -8,7 +8,9 @@ Open the downloaded file and choose **Replay recording**. Try **Sweep 256 · mod
 
 ![Rotatable 3D illustration of the Dabao board](docs/landing.png)
 
-Run `npm ci` and `npm run dev` with Node 24, then open [Chip apps](http://127.0.0.1:5173/#apps). Write up to twelve instructions from a 19-operation RV32I subset and compare the model, local BIO-sim and a [compatible board](docs/hardware-setup.md). A separate CPU demo verifies a public Solana memo signature and detects a one-bit change offline. It sends no payments.
+Run `npm ci` and `npm run dev` with Node 24, then open [Chip apps](http://127.0.0.1:5173/#apps). Write up to twelve instructions from a 19-operation RV32I subset and compare the model, local BIO-sim and a [compatible board](docs/hardware-setup.md).
+
+**Solana Devnet** fetches a finalized transaction on demand and verifies its Ed25519 signature on the Dabao CPU. It checks a one-bit change as a negative control. [See the recorded transaction on Explorer](https://explorer.solana.com/tx/38j5Tw6CkJjhiNJc8hXzWoajgDq64S9XpimoXXw8N8JfGeXAGNBDUwaEhKv6iaNepibAjDZQ5sdNobUUvADUTR8P?cluster=devnet) or [inspect the USB replies](docs/devnet.json). The offline download replays that capture. No wallet, funding or payment is involved.
 
 ## Discover the FIFO behavior
 

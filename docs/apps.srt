@@ -1,39 +1,39 @@
 1
-00:00:00,000 --> 00:00:05,269
+00:00:00,001 --> 00:00:05,358
 Two crates are too warm. Why does a real Dabao A0 miss both alerts?
 
 2
-00:00:05,269 --> 00:00:09,497
+00:00:05,358 --> 00:00:09,610
 Four BIO cores share one event register. We read it live over USB through pyserial.
 
 3
-00:00:09,497 --> 00:00:20,466
+00:00:09,610 --> 00:00:21,106
 These are sample temperatures. Two of the four crates are over 8 °C.
 
 4
-00:00:20,466 --> 00:00:24,675
+00:00:21,106 --> 00:00:25,309
 All four cores finish. Both alerts vanish. Stagger the writes and both arrive.
 
 5
-00:00:24,675 --> 00:00:31,403
+00:00:25,309 --> 00:00:32,032
 The board matches the RTL latch. The simulator status read differs. We preserve both.
 
 6
-00:00:31,403 --> 00:00:35,977
+00:00:32,032 --> 00:00:36,626
 On this board 184 of 256 schedules lost at least one alert. Each square is a USB trial.
 
 7
-00:00:35,977 --> 00:00:45,515
+00:00:36,626 --> 00:00:46,154
 Change the assembly. Add nine to each reading and tag it with the core ID.
 
 8
-00:00:45,515 --> 00:00:49,951
+00:00:46,154 --> 00:00:50,691
 One packet arrives, then four. The model and fresh BIO-sim run agree with USB.
 
 9
-00:00:49,951 --> 00:00:53,792
-The main processor can also check a public Solana memo offline. No payment is sent.
+00:00:50,691 --> 00:00:58,891
+Now fetch a real finalized Solana Devnet transaction and send its bytes to Dabao.
 
 10
-00:00:53,792 --> 00:00:59,389
-Both Dabao and WebCrypto accept the original. Changing one bit breaks the signature.
+00:00:58,891 --> 00:01:05,478
+Dabao and WebCrypto agree. One changed signature bit fails. The RPC reports finality.

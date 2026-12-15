@@ -12,7 +12,7 @@ The [programming guide](https://baochip.github.io/baochip-1x/ch02-00-bio-overvie
 
 Watch the [live hardware demo](../docs/apps.mp4), then open the downloaded [offline lab](ChipApps.html) and choose **Replay recording**. With four sample crate temperatures, two exceeded the threshold. A simultaneous write hid both alerts on a real board. Scheduling the writes separately preserved both. We measured at least one missing alert in 184 of 256 slot patterns.
 
-The [program editor](../docs/chip-apps.md) supports 19 RV32I operations. Run your own program on all four BIO cores, inspect the simulated event latch and status read separately, and export the measured results. An additional offline Solana memo demo compares the board CPU's Ed25519 verification against WebCrypto without sending funds.
+The [program editor](../docs/chip-apps.md) supports 19 RV32I operations. Run your own program on all four BIO cores, inspect the simulated event latch and status read separately, and export the measured results. A separate live verifier fetches a finalized Solana Devnet transaction and compares the board CPU's Ed25519 result against WebCrypto. The downloadable viewer replays the recorded checks.
 
 ## Try the reader experiment
 

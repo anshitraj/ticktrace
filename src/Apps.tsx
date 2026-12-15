@@ -24,11 +24,11 @@ import {
   type Program,
   type Observation,
   type Trial,
-  type Pair,
 } from "./program";
-import { memo, mutate, packet, signature, verifyRequest } from "./memo";
+
 import { hex, type Link } from "./serial";
 import "./apps.css";
+import { Devnet } from "./DevnetView";
 
 type Props = {
   link: Link;
@@ -39,16 +39,12 @@ type Props = {
   offline?: boolean;
 };
 type Row = Awaited<ReturnType<typeof inspectTrial>>;
-type Signed = Awaited<ReturnType<typeof signature>> & {
-  value: string;
-  usb?: Pair;
-};
 type Report = {
   origin: string;
   time: string;
   source: string;
   rows: Row[];
-  signatures: Signed[];
+  signatures: never[];
   sweep?: boolean;
 };
 function Sweep({
@@ -109,7 +105,6 @@ const descriptions = [
   "Each BIO core raises a different flag. Watch which bits survive simultaneous writes to x28.",
   "Start with all 24 software events set. Each core clears its own bit through x29.",
   "Write a short RV32I program. Each core runs it once, then writes x4 at its assigned slot. The second run separates the writes in stable order.",
-  "Check the signature on a public, single-signer legacy transaction. Try a signed test memo and a copy with one changed bit. No wallet, network request to Solana or transfer.",
 ];
 const fmt = (n: number) => "0x" + hex(n).slice(2);
 function output(p: Program, o: Observation) {
@@ -215,8 +210,8 @@ export function Apps({ link, connected, busy, wait, live, offline }: Props) {
     [source, edit] = useState(examples[0].source),
     [mode, setMode] = useState(1),
     [inputs, setInputs] = useState(["6.5", "9.1", "7.3", "10.8"]),
-    [offsets, setOffsets] = useState("0000"),
-    [value, setValue] = useState(memo);
+    [offsets, setOffsets] = useState("0000");
+
   const [report, show] = useState<Report>(),
     [error, warn] = useState(""),
     [status, progress] = useState("");
@@ -231,7 +226,7 @@ export function Apps({ link, connected, busy, wait, live, offline }: Props) {
   function choose(i: number) {
     reset();
     select(i);
-    setValue(memo);
+
     setOffsets("0000");
     const e = examples[i] || examples[0];
     edit(e.source);
@@ -241,16 +236,14 @@ export function Apps({ link, connected, busy, wait, live, offline }: Props) {
   let p: Program | undefined,
     issue = "";
   try {
-    if (sol) packet(value);
-    else
-      p = validate({
-        mode,
-        offsets,
-        inputs: inputs.map((s) =>
-          s.trim() ? Number(s) * (index === 0 ? 10 : 1) : NaN,
-        ),
-        words: compile(source),
-      });
+    p = validate({
+      mode,
+      offsets,
+      inputs: inputs.map((s) =>
+        s.trim() ? Number(s) * (index === 0 ? 10 : 1) : NaN,
+      ),
+      words: compile(source),
+    });
   } catch (e) {
     issue = (e as Error).message;
   }
@@ -261,24 +254,16 @@ export function Apps({ link, connected, busy, wait, live, offline }: Props) {
     const result: Report = {
       time: new Date().toISOString(),
       origin: saved
-        ? sol
-          ? "Recorded USB + WebCrypto"
-          : "Recorded USB + BIO-sim"
-        : sol
-          ? connected
-            ? "Live USB + WebCrypto"
-            : "WebCrypto only"
-          : [connected ? "Live USB" : "", live ? "Local BIO-sim" : ""]
-              .filter(Boolean)
-              .join(" + ") || "Model only",
-      source: sol ? "Ed25519" : source,
+        ? "Recorded USB + BIO-sim"
+        : [connected ? "Live USB" : "", live ? "Local BIO-sim" : ""]
+            .filter(Boolean)
+            .join(" + ") || "Model only",
+      source,
       rows: [],
       signatures: [],
     };
     try {
-      const bundle:
-        | { timestamp: string; trials: Trial[]; signatures: Signed[] }
-        | undefined = saved
+      const bundle: { timestamp: string; trials: Trial[] } | undefined = saved
         ? offline
           ? JSON.parse(document.getElementById("programs")!.textContent!)
           : await (await fetch("/programs.json")).json()
@@ -295,21 +280,6 @@ export function Apps({ link, connected, busy, wait, live, offline }: Props) {
           progress("Sweeping " + (i + 1) + " / 256");
           const usb = connected ? await send(request(program)) : undefined;
           result.rows.push(await inspectTrial({ program, usb }));
-        }
-      } else if (sol) {
-        for (const v of value === memo ? [memo, mutate(memo)] : [value]) {
-          progress("Checking signature…");
-          const usb = bundle
-            ? bundle.signatures.find((x) => x.value === v)?.usb
-            : connected
-              ? await send(verifyRequest(packet(v)))
-              : undefined;
-          if (saved && !usb) throw Error("No matching recording.");
-          result.signatures.push({
-            value: v,
-            usb,
-            ...(await signature(v, usb)),
-          });
         }
       } else if (p) {
         for (const program of [p, repair(p)]) {
@@ -354,27 +324,27 @@ export function Apps({ link, connected, busy, wait, live, offline }: Props) {
       wait(false);
     }
   }
-  const saved = sol
-    ? value === memo
-    : p &&
-      offsets === "0000" &&
-      source === examples[index].source &&
-      mode === examples[index].mode &&
-      p.inputs.join() === examples[index].inputs.join();
-  const label = connected
-    ? "Run on Dabao"
-    : sol
-      ? "Verify in browser"
-      : live
-        ? "Run BIO-sim"
-        : "Run model";
+  const saved =
+    !sol &&
+    p &&
+    offsets === "0000" &&
+    source === examples[index].source &&
+    mode === examples[index].mode &&
+    p.inputs.join() === examples[index].inputs.join();
+  const label = connected ? "Run on Dabao" : live ? "Run BIO-sim" : "Run model";
   return (
     <div className="apps">
       <div className="appTitle">
         <h1>Chip apps</h1>
         <span>
           {connected ? "USB connected" : "USB offline"} ·{" "}
-          {sol ? "WebCrypto" : live ? "BIO-sim available" : "Browser model"}
+          {sol
+            ? offline
+              ? "Recorded Devnet"
+              : "Solana Devnet"
+            : live
+              ? "BIO-sim available"
+              : "Browser model"}
         </span>
       </div>
       <div className="appTabs">
@@ -386,321 +356,275 @@ export function Apps({ link, connected, busy, wait, live, offline }: Props) {
             onClick={() => choose(i)}
           >
             <Icon />
-            {examples[i]?.name ?? "Solana memo"}
+            {examples[i]?.name ?? "Solana Devnet"}
           </button>
         ))}
       </div>
-      <div className="appGrid">
-        <section className="appEditor">
-          <div className="appTitle">
-            <h2>{examples[index]?.name ?? "Solana memo"}</h2>
-            <button disabled={busy} onClick={() => choose(index)}>
-              <RotateCcw />
-              Restore
-            </button>
-          </div>
-          <p>{descriptions[index]}</p>
-          <fieldset disabled={busy}>
-            {sol ? (
-              <>
-                <label>
-                  Public signed packet · Base64
-                  <textarea
-                    rows={6}
-                    spellCheck={false}
-                    value={value}
-                    onChange={(e) => {
-                      reset();
-                      setValue(e.target.value);
-                    }}
-                  />
-                </label>
-                <p>
-                  Never enter a seed or private key. The sample uses a zero
-                  blockhash and an ephemeral signer. Signature checks alone
-                  cannot establish settlement, network validity or signer
-                  identity.
-                </p>
-              </>
-            ) : (
-              <>
-                <div className="appTitle">
-                  <b>
-                    {index === 0
-                      ? "Sample temperatures · °C"
-                      : "Unsigned 16-bit samples"}
-                  </b>
-                  {index === 0 && (
-                    <label className="csvUpload">
-                      Import CSV
-                      <input
-                        type="file"
-                        accept=".csv,text/csv"
-                        onChange={async (e) => {
-                          const f = e.target.files?.[0];
-                          e.target.value = "";
-                          if (!f) return;
-                          reset();
-                          if (f.size > 256) {
-                            warn("Choose one row of four temperatures.");
-                            return;
-                          }
-                          const fields = (await f.text())
-                            .trim()
-                            .split(",")
-                            .map((x) => x.trim());
-                          if (
-                            fields.length !== 4 ||
-                            fields.some((x) => !/^\d+(\.\d)?$/.test(x))
-                          )
-                            warn("Use one row, for example 6.5,9.1,7.3,10.8");
-                          else setInputs(fields);
-                        }}
-                      />
-                    </label>
-                  )}
-                </div>
-                <div className="appInputs">
-                  {inputs.map((s, i) => (
-                    <label key={i}>
-                      Core {i}
-                      <input
-                        type="number"
-                        step={index === 0 ? 0.1 : 1}
-                        value={s}
-                        onChange={(e) => {
-                          reset();
-                          setInputs(
-                            inputs.map((v, j) =>
-                              j === i ? e.target.value : v,
-                            ),
-                          );
-                        }}
-                      />
-                    </label>
-                  ))}
-                </div>
-                <label>
-                  BIO assembly
-                  <textarea
-                    rows={Math.max(4, source.split("\n").length)}
-                    value={source}
-                    spellCheck={false}
-                    onChange={(e) => {
-                      reset();
-                      edit(e.target.value);
-                    }}
-                  />
-                </label>
-                <div className="appFields">
-                  <label>
-                    Output
-                    <select
-                      value={mode}
-                      onChange={(e) => {
-                        reset();
-                        setMode(Number(e.target.value));
-                      }}
-                    >
-                      {modes.map((m, i) => (
-                        <option value={i} key={m}>
-                          {m}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label>
-                    Slots · cores 0–3
+      {sol ? (
+        <Devnet
+          offline={offline}
+          connected={connected}
+          link={link}
+          wait={wait}
+          busy={busy}
+        />
+      ) : (
+        <div className="appGrid">
+          <section className="appEditor">
+            <div className="appTitle">
+              <h2>{examples[index].name}</h2>
+              <button disabled={busy} onClick={() => choose(index)}>
+                <RotateCcw />
+                Restore
+              </button>
+            </div>
+            <p>{descriptions[index]}</p>
+            <fieldset disabled={busy}>
+              <div className="appTitle">
+                <b>
+                  {index === 0
+                    ? "Sample temperatures · °C"
+                    : "Unsigned 16-bit samples"}
+                </b>
+                {index === 0 && (
+                  <label className="csvUpload">
+                    Import CSV
                     <input
-                      maxLength={4}
-                      value={offsets}
-                      onChange={(e) => {
+                      type="file"
+                      accept=".csv,text/csv"
+                      onChange={async (e) => {
+                        const f = e.target.files?.[0];
+                        e.target.value = "";
+                        if (!f) return;
                         reset();
-                        setOffsets(e.target.value);
+                        if (f.size > 256) {
+                          warn("Choose one row of four temperatures.");
+                          return;
+                        }
+                        const fields = (await f.text())
+                          .trim()
+                          .split(",")
+                          .map((x) => x.trim());
+                        if (
+                          fields.length !== 4 ||
+                          fields.some((x) => !/^\d+(\.\d)?$/.test(x))
+                        )
+                          warn("Use one row, for example 6.5,9.1,7.3,10.8");
+                        else setInputs(fields);
                       }}
                     />
                   </label>
-                </div>
-                <details open={index === 4}>
-                  <summary>Instruction guide &amp; machine words</summary>
+                )}
+              </div>
+              <div className="appInputs">
+                {inputs.map((s, i) => (
+                  <label key={i}>
+                    Core {i}
+                    <input
+                      type="number"
+                      step={index === 0 ? 0.1 : 1}
+                      value={s}
+                      onChange={(e) => {
+                        reset();
+                        setInputs(
+                          inputs.map((v, j) => (j === i ? e.target.value : v)),
+                        );
+                      }}
+                    />
+                  </label>
+                ))}
+              </div>
+              <label>
+                BIO assembly
+                <textarea
+                  rows={Math.max(4, source.split("\n").length)}
+                  value={source}
+                  spellCheck={false}
+                  onChange={(e) => {
+                    reset();
+                    edit(e.target.value);
+                  }}
+                />
+              </label>
+              <div className="appFields">
+                <label>
+                  Output
+                  <select
+                    value={mode}
+                    onChange={(e) => {
+                      reset();
+                      setMode(Number(e.target.value));
+                    }}
+                  >
+                    {modes.map((m, i) => (
+                      <option value={i} key={m}>
+                        {m}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Slots · cores 0–3
+                  <input
+                    maxLength={4}
+                    value={offsets}
+                    onChange={(e) => {
+                      reset();
+                      setOffsets(e.target.value);
+                    }}
+                  />
+                </label>
+              </div>
+              <details open={index === 4}>
+                <summary>Instruction guide &amp; machine words</summary>
+                <p>
+                  Use 1–12 instructions or eight hex digits per line. Read x0
+                  (zero), x1 (core ID) and x4–x9. Write x4–x9. x4 holds the
+                  input and result. x5–x9 start at zero. Each slot is an
+                  instruction delay from 0 to 3.
+                </p>
+                <code>{mnemonics.join(" · ")}</code>
+                {p && (
                   <p>
-                    Use 1–12 instructions or eight hex digits per line. Read x0
-                    (zero), x1 (core ID) and x4–x9. Write x4–x9. x4 holds the
-                    input and result. x5–x9 start at zero. Each slot is an
-                    instruction delay from 0 to 3.
+                    Encoded · <code>{p.words.map(hex).join(" ")}</code>
                   </p>
-                  <code>{mnemonics.join(" · ")}</code>
-                  {p && (
-                    <p>
-                      Encoded · <code>{p.words.map(hex).join(" ")}</code>
-                    </p>
-                  )}
-                </details>
-              </>
+                )}
+              </details>
+            </fieldset>
+            {(error || issue) && (
+              <p role="alert" className="attention">
+                {error || issue}
+              </p>
             )}
-          </fieldset>
-          {(error || issue) && (
-            <p role="alert" className="attention">
-              {error || issue}
-            </p>
-          )}
-          <div className="appActions">
-            <button
-              className="runApp"
-              disabled={busy || !!issue}
-              onClick={() => run()}
-            >
-              <Play />
-              {label}
-            </button>
-            {saved && (
-              <button disabled={busy} onClick={() => run(true)}>
-                Replay recording
+            <div className="appActions">
+              <button
+                className="runApp"
+                disabled={busy || !!issue}
+                onClick={() => run()}
+              >
+                <Play />
+                {label}
               </button>
-            )}
-            {!sol && (
+              {saved && (
+                <button disabled={busy} onClick={() => run(true)}>
+                  Replay recording
+                </button>
+              )}
+
               <button
                 disabled={busy || !!issue}
                 onClick={() => run(false, true)}
               >
                 Sweep 256 · {connected ? "USB" : "model"}
               </button>
-            )}
-          </div>
-        </section>
-        <aside className="appResults" aria-live="polite">
-          {status ? (
-            <>
-              <h2>{status}</h2>
-              {status.startsWith("Sweeping") && (
-                <button
-                  onClick={() => {
-                    stop.current = true;
-                  }}
-                >
-                  Stop after this case
-                </button>
-              )}
-            </>
-          ) : report ? (
-            <>
-              <div className="appTitle">
-                <b>{report.origin}</b>
-                <button
-                  onClick={() => {
-                    const a = document.createElement("a");
-                    a.href = URL.createObjectURL(
-                      new Blob([JSON.stringify(report, null, 2)], {
-                        type: "application/json",
-                      }),
-                    );
-                    a.download = "dabao-app.json";
-                    a.click();
-                    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-                  }}
-                >
-                  <Download />
-                  Export
-                </button>
-              </div>
-              {report.sweep ? (
-                <Sweep
-                  rows={report.rows}
-                  cold={cold}
-                  choose={(s) => {
-                    reset();
-                    setOffsets(s);
-                  }}
-                />
-              ) : (
-                report.rows.map((t, i) => (
-                  <Result key={i} t={t} index={i} cold={cold} />
-                ))
-              )}
-              {report.signatures.map((s, i) => (
-                <section key={i} className="reading">
-                  <small>
-                    {i
-                      ? "Last bit flipped"
-                      : s.value === memo
-                        ? "Original memo"
-                        : "Your packet"}
-                  </small>
-                  <h3>
-                    {s.board !== undefined && s.browser !== s.board
-                      ? "Verifier disagreement"
-                      : s.browser
-                        ? "Signature matches"
-                        : "Signature rejected"}
-                  </h3>
-                  <dl>
-                    <dt>WebCrypto</dt>
-                    <dd>{s.browser ? "Match" : "Reject"}</dd>
-                    {s.usb && (
-                      <>
-                        <dt>Dabao CPU</dt>
-                        <dd>{s.board ? "Match" : "Reject"}</dd>
-                      </>
-                    )}
-                  </dl>
-                </section>
-              ))}
-            </>
-          ) : (
-            <div className="appIntro">
-              <small>{sol ? "SIGNED MEMO" : "BEFORE YOU RUN"}</small>
-              <h2>
-                {sol
-                  ? value === memo
-                    ? "Dabao | shipment 42 | seals intact"
-                    : "Check a public transaction"
-                  : cold
+            </div>
+          </section>
+          <aside className="appResults" aria-live="polite">
+            {status ? (
+              <>
+                <h2>{status}</h2>
+                {status.startsWith("Sweeping") && (
+                  <button
+                    onClick={() => {
+                      stop.current = true;
+                    }}
+                  >
+                    Stop after this case
+                  </button>
+                )}
+              </>
+            ) : report ? (
+              <>
+                <div className="appTitle">
+                  <b>{report.origin}</b>
+                  <button
+                    onClick={() => {
+                      const a = document.createElement("a");
+                      a.href = URL.createObjectURL(
+                        new Blob([JSON.stringify(report, null, 2)], {
+                          type: "application/json",
+                        }),
+                      );
+                      a.download = "dabao-app.json";
+                      a.click();
+                      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+                    }}
+                  >
+                    <Download />
+                    Export
+                  </button>
+                </div>
+                {report.sweep ? (
+                  <Sweep
+                    rows={report.rows}
+                    cold={cold}
+                    choose={(s) => {
+                      reset();
+                      setOffsets(s);
+                    }}
+                  />
+                ) : (
+                  report.rows.map((t, i) => (
+                    <Result key={i} t={t} index={i} cold={cold} />
+                  ))
+                )}
+              </>
+            ) : (
+              <div className="appIntro">
+                <small>BEFORE YOU RUN</small>
+                <h2>
+                  {cold
                     ? "Which alerts make it through?"
                     : "One program, four cores"}
-              </h2>
-              {p && !sol && (
-                <>
-                  <div className="lanes">
-                    {execute(p).map((n, i) => (
-                      <div key={i}>
-                        <span>C{i}</span>
-                        {[0, 1, 2, 3].map((slot) => (
-                          <i
-                            key={slot}
-                            className={+p.offsets[i] === slot ? "firing" : ""}
-                          />
-                        ))}
-                        <code>
-                          {cold ? (n ? "Above 8°" : "In range") : "0x" + hex(n)}
-                        </code>
-                      </div>
-                    ))}
-                  </div>
-                  <p>
-                    Green marks the write slot. Cores in the same column
-                    compete. The second run separates them without changing the
-                    program or samples.
-                  </p>
-                </>
-              )}
-              <p>
-                {sol
-                  ? "The original message bytes go directly into Ed25519 verification. The browser runs independently of the board."
-                  : "The editor checks arithmetic and register access before sending machine words. Firmware checks them again before loading volatile BIO instruction memory."}
-              </p>
-              <p>
-                {offline
-                  ? "Open the local development app to run on USB."
-                  : connected
-                    ? "Live runs use the connected board."
-                    : "Connect Dabao for live USB results."}{" "}
-                {saved &&
-                  "Replay uses recorded evidence from the physical board."}
-              </p>
-            </div>
-          )}
-        </aside>
-      </div>
+                </h2>
+                {p && (
+                  <>
+                    <div className="lanes">
+                      {execute(p).map((n, i) => (
+                        <div key={i}>
+                          <span>C{i}</span>
+                          {[0, 1, 2, 3].map((slot) => (
+                            <i
+                              key={slot}
+                              className={+p.offsets[i] === slot ? "firing" : ""}
+                            />
+                          ))}
+                          <code>
+                            {cold
+                              ? n
+                                ? "Above 8°"
+                                : "In range"
+                              : "0x" + hex(n)}
+                          </code>
+                        </div>
+                      ))}
+                    </div>
+                    <p>
+                      Green marks the write slot. Cores in the same column
+                      compete. The second run separates them without changing
+                      the program or samples.
+                    </p>
+                  </>
+                )}
+                <p>
+                  The editor checks arithmetic and register access before
+                  sending machine words. Firmware checks them again before
+                  loading volatile BIO instruction memory.
+                </p>
+                <p>
+                  {offline
+                    ? "Open the local development app to run on USB."
+                    : connected
+                      ? "Live runs use the connected board."
+                      : "Connect Dabao for live USB results."}{" "}
+                  {saved &&
+                    "Replay uses recorded evidence from the physical board."}
+                </p>
+              </div>
+            )}
+          </aside>
+        </div>
+      )}
     </div>
   );
 }

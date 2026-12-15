@@ -57,6 +57,8 @@ const html = [
   apps
     ? '<script type="application/json" id="programs">' +
       read("public/programs.json").replaceAll("<", "\\u003c") +
+      '</script><script type="application/json" id="devnet">' +
+      read("docs/devnet.json").replaceAll("<", "\\u003c") +
       "</script>"
     : '<script type="application/json" id="probe-rtl">' +
       rtl.replaceAll("<", "\\u003c") +

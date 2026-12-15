@@ -127,18 +127,25 @@ try {
     "One packet arrives, then four. The model and fresh BIO-sim run agree with USB.",
     4400,
   );
-  await click("Solana memo");
+  await click("Solana Devnet");
   await say(
-    "The main processor can also check a public Solana memo offline. No payment is sent.",
+    "Now fetch a real finalized Solana Devnet transaction and send its bytes to Dabao.",
     3700,
   );
-  await click("Run on Dabao");
-  await expect(p.locator(".appResults")).toContainText("Signature rejected");
+  await click("Verify on Dabao");
+  await expect(p.locator(".appResults")).toContainText("Signature rejected", {
+    timeout: 30000,
+  });
   await expect(p.locator(".appResults")).toContainText("Signature matches");
+  await expect(p.locator(".appResults")).toContainText("Both checks passed");
+  await p.screenshot({ path: ".local/devnet.png" });
   await say(
-    "Both Dabao and WebCrypto accept the original. Changing one bit breaks the signature.",
-    4700,
+    "Dabao and WebCrypto agree. One changed signature bit fails. The RPC reports finality.",
+    5500,
   );
+  const download = p.waitForEvent("download");
+  await click("Export");
+  await (await download).saveAs(".local/film-devnet.json");
   await click("Disconnect");
   finish = Date.now();
   if (log.length !== 263)
