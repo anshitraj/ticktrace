@@ -1,0 +1,12 @@
+.local/
+node_modules/
+dist/
+test-results/
+*.fst
+*.o
+*.bin
+*.uf2
+*.log
+__pycache__/
+submission/*.mp4
+SameTick-submission.zip

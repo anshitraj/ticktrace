@@ -1,0 +1,90 @@
+
+[run] [##############################] 100%  250/250 cyc  320269 cyc/s  ETA 0s   
+[poke] WARN sfr_event_status is read-only; write ignored by RTL
+[poke] WARN sfr_flevel is read-only; write ignored by RTL
+[poke] WARN sfr_flevel is read-only; write ignored by RTL
+
+[run] [##############################] 100%  250/250 cyc  312043 cyc/s  ETA 0s   
+[poke] WARN sfr_event_status is read-only; write ignored by RTL
+[poke] WARN sfr_flevel is read-only; write ignored by RTL
+
+[run] [##############################] 100%  250/250 cyc  346360 cyc/s  ETA 0s   
+[poke] WARN sfr_event_status is read-only; write ignored by RTL
+[poke] WARN sfr_flevel is read-only; write ignored by RTL
+
+[run] [##############################] 100%  250/250 cyc  342870 cyc/s  ETA 0s   
+[poke] WARN sfr_event_status is read-only; write ignored by RTL
+[poke] WARN sfr_flevel is read-only; write ignored by RTL
+
+[run] [##############################] 100%  250/250 cyc  331453 cyc/s  ETA 0s   
+[poke] WARN sfr_event_status is read-only; write ignored by RTL
+[poke] WARN sfr_flevel is read-only; write ignored by RTL
+
+[run] [##############################] 100%  250/250 cyc  318728 cyc/s  ETA 0s   
+[poke] WARN sfr_event_status is read-only; write ignored by RTL
+[poke] WARN sfr_flevel is read-only; write ignored by RTL
+
+[run] [##############################] 100%  250/250 cyc  345509 cyc/s  ETA 0s   
+[poke] WARN sfr_event_status is read-only; write ignored by RTL
+[poke] WARN sfr_flevel is read-only; write ignored by RTL
+
+[run] [##############################] 100%  250/250 cyc  318863 cyc/s  ETA 0s   
+[poke] WARN sfr_event_status is read-only; write ignored by RTL
+[poke] WARN sfr_flevel is read-only; write ignored by RTL
+[cfg] fclk=700.000 MHz  pclk=fclk/16 (43.750 MHz)
+Addressing configuration for axil_crossbar_addr instance TOP.bio_bdma_wrapper.bio_bdma.axil_demux.axil_crossbar_wr_inst.s_ifaces[0].addr_inst
+ 0 ( 0): 40000000 / 29 -- 40000000-5fffffff
+ 1 ( 0): 60000000 / 29 -- 60000000-7fffffff
+Addressing configuration for axil_crossbar_addr instance TOP.bio_bdma_wrapper.bio_bdma.axil_demux.axil_crossbar_rd_inst.s_ifaces[0].addr_inst
+ 0 ( 0): 40000000 / 29 -- 40000000-5fffffff
+ 1 ( 0): 60000000 / 29 -- 60000000-7fffffff
+[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS
+[load] .local/read.bin -> core 0 (13 words)
+[clock] core 0 <= fixed div_int=1 div_frac=0  (qdiv=0x00010000)  actual=700000000 Hz
+[load] .local/read.bin -> core 1 (13 words)
+[clock] core 1 <= fixed div_int=1 div_frac=0  (qdiv=0x00010000)  actual=700000000 Hz
+[load] .local/read.bin -> core 2 (13 words)
+[clock] core 2 <= fixed div_int=1 div_frac=0  (qdiv=0x00010000)  actual=700000000 Hz
+[load] .local/read.bin -> core 3 (13 words)
+[clock] core 3 <= fixed div_int=1 div_frac=0  (qdiv=0x00010000)  actual=700000000 Hz
+[start] sfr_ctrl @0x00 <= 0xfff (en=0xf restart=0xf clkdiv=0xf)
+[run] up to 250 cycles (stop on trap)
+[peek] sfr @0x040 = 0x00000000
+[peek] sfr @0x00c = 0x00000000
+[fifo_write] bank 0 via sfr @0x010 (4 words)
+[peek] sfr @0x00c = 0x00000004
+[poke] sfr @0x038 <= 0x00000005
+[run] up to 250 cycles (stop on trap)
+[peek] sfr @0x040 = 0x00000000
+[peek] sfr @0x00c = 0x00000004
+[poke] sfr @0x038 <= 0x00000002
+[run] up to 250 cycles (stop on trap)
+[peek] sfr @0x040 = 0x00000000
+[peek] sfr @0x00c = 0x00000004
+[poke] sfr @0x038 <= 0x00000008
+[run] up to 250 cycles (stop on trap)
+[peek] sfr @0x040 = 0x00000000
+[peek] sfr @0x00c = 0x00000004
+[poke] sfr @0x038 <= 0x00001000
+[run] up to 250 cycles (stop on trap)
+[peek] sfr @0x040 = 0x00000000
+[peek] sfr @0x00c = 0x00000004
+[poke] sfr @0x038 <= 0x00002000
+[run] up to 250 cycles (stop on trap)
+[peek] sfr @0x040 = 0x00000000
+[peek] sfr @0x00c = 0x00000004
+[poke] sfr @0x038 <= 0x00004000
+[run] up to 250 cycles (stop on trap)
+[peek] sfr @0x040 = 0x00000000
+[peek] sfr @0x00c = 0x00000004
+[poke] sfr @0x038 <= 0x00008000
+[run] up to 250 cycles (stop on trap)
+[peek] sfr @0x040 = 0x00000000
+[peek] sfr @0x00c = 0x00000004
+[fifo_drain] bank 1 empty
+[fifo_drain] bank 0 level=4, reading 4
+[fifo_drain]   [0] = 0x00200042  (s16=66)
+[fifo_drain]   [1] = 0x0040004f  (s16=79)
+[fifo_drain]   [2] = 0x00600041  (s16=65)
+[fifo_drain]   [3] = 0x00800054  (s16=84)
+[done] sim_time = 12692064 ps  (2000 cycles)

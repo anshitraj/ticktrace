@@ -1,0 +1,12 @@
+# Judge’s guide
+
+| Criterion | What to try |
+|---|---|
+| Works | Connect a dedicated board running SameTick, click **Run live test**, then **Separate the readers**. The output still says PASS, but the job IDs change. Try your own four letters with **Change word**. See the [live Chrome pair](../docs/chrome-repair-pass.json). |
+| New | The reader broadcast is documented. SameTick adds identity-aware checks, order-preserving repair and a [writer experiment](../docs/writer-finding.md) that tests the programming guide’s waiting rule against real hardware and RTL. |
+| Open | MIT source and reproducible inputs. Run `npm run verify:silicon` with Node 24, even without a board. The independent Python decoder checks all four captures and verifies the two new hardware fingerprints. |
+| Uses the silicon | Four BIO cores, register FIFOs, hardware IDs, threshold events and the on-board VexRiscv host running USB CDC. The hardware random number generator picks the test order. The on-chip SHA-256 accelerator fingerprints each ordered set of USB replies. Chrome independently checks the recording. |
+
+The [official brief](https://crossbar-inc.com/pages/dabao-hackathon) allows any stack. SameTick focuses on verification, BIO and tooling. A native RISC-V application manages the four processors. No operating system, protected processes, die inspection or signing key is involved.
+
+Start at the [README](../README.md). [Chrome report](../docs/chrome-hardware.md) · [Limits](known-limitations.md) · [Credits](../docs/research.md).

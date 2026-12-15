@@ -1,0 +1,535 @@
+.toolsPage header {
+  background: var(--paper);
+  border-color: var(--ghost);
+}
+.toolsPage nav button[aria-current],
+.toolsPage nav button:hover:not(:disabled) {
+  color: var(--green);
+}
+.toolsPage nav button:hover:not(:disabled),
+.toolsPage button.bare:hover:not(:disabled) {
+  background: var(--mist);
+}
+.toolsPage button,
+.toolsPage select,
+.toolsPage input,
+.toolsPage .file {
+  border-radius: 10px;
+}
+.toolsPage .brand {
+  font-size: 25px;
+}
+.toolsPage .primary,
+.toolsPage .example,
+.toolsPage .black {
+  border-radius: 30px;
+}
+.toolsPage .example {
+  color: var(--pine);
+  border-color: var(--ghost);
+  background: var(--leaf);
+}
+.toolsPage .primary {
+  color: var(--chalk);
+  background: var(--green);
+}
+.toolsPage .primary:hover:not(:disabled) {
+  background: var(--forest);
+}
+.toolsPage .black,
+.choices button[aria-pressed="true"],
+.matrix button[aria-pressed="true"] {
+  background: var(--pine);
+}
+.toolsPage .scope {
+  background: var(--deep);
+}
+.toolsPage .scopebar,
+.toolsPage .transport {
+  background: var(--pine);
+}
+.toolsPage .scopebar i {
+  background: var(--mint);
+}
+.toolsPage .transport input {
+  accent-color: var(--mint);
+}
+.toolsPage .warning {
+  border-radius: 14px;
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--leaf);
+  color: var(--pine);
+}
+.toolsPage .warning[role="alert"] {
+  background: var(--brass);
+  color: var(--ink);
+}
+.toolsPage .eyebrow {
+  color: var(--green);
+}
+.toolsPage .response,
+.toolsPage .paper {
+  background: var(--paper);
+}
+.toolsPage .paper,
+.toolsPage .scope,
+.toolsPage fieldset,
+.toolsPage article,
+.toolsPage .readout {
+  border-radius: 16px;
+}
+.toolsPage .response {
+  border-radius: 0 0 16px 16px;
+}
+.toolsPage .repair,
+.toolsPage .comparison > div {
+  border-radius: 12px;
+}
+.toolsPage .comparison > div,
+.moves span,
+th {
+  background: var(--mist);
+}
+.moves .moved {
+  background: var(--leaf);
+  color: var(--pine);
+}
+.toolsPage article details {
+  border-top: 1px solid var(--ghost);
+  padding: 16px 0;
+}
+.toolsPage article summary {
+  color: var(--pine);
+  font-size: 18px;
+}
+.toolsPage article h1 {
+  margin-bottom: 22px;
+}
+.toolsPage summary:hover,
+.toolsPage a {
+  color: var(--green);
+}
+.toolsPage pre {
+  background: var(--deep);
+}
+.toolsPage button:focus-visible,
+.toolsPage input:focus-visible,
+.toolsPage summary:focus-visible {
+  outline-color: var(--signal);
+}
+.toolsPage select {
+  max-width: 100%;
+}
+.receipt {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--leaf);
+  border: 1px solid var(--ghost);
+  color: var(--pine);
+  padding: 18px 22px;
+  border-radius: 16px;
+  margin-top: 14px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.receipt svg {
+  flex: none;
+}
+.receipt p,
+.checker p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+.receipt details,
+.labwork details label {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.receipt code {
+  font-size: 13px;
+}
+.labwork details input {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.checker .file {
+  min-width: 130px;
+}
+.toolsPage .checker .row,
+.toolsPage .checker p {
+  margin: 0;
+}
+.toolsPage .checker .row {
+  gap: 14px;
+}
+.toolsPage .checker .row + p {
+  margin-top: 12px;
+}
+.explore {
+  max-width: 1070px;
+  margin: 6px auto 0;
+}
+.headline,
+.wordControl,
+.pickTiming button,
+.exampleTop,
+.outcome,
+.allTimings h3,
+.deliveries > div > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.headline,
+.exampleTop {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.headline h1 {
+  margin: 0;
+  font-size: clamp(30px, 3vw, 42px);
+}
+.wordControl {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.wordControl label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 8px;
+  color: var(--quiet);
+}
+.wordControl input {
+  width: 96px;
+  text-align: center;
+  padding: 6px;
+}
+.wordControl button {
+  font: 500 14px var(--mono);
+  letter-spacing: 1.5px;
+  border-radius: 24px;
+}
+.wordControl button[aria-pressed="true"] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--chalk);
+}
+.pickTiming,
+.deliveries {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.pickTiming {
+  margin-top: 22px;
+}
+.pickTiming button {
+  min-height: 68px;
+  background: none;
+  border: 1px solid var(--ghost);
+  color: var(--quiet);
+  gap: 4px;
+  font-size: 16px;
+  white-space: normal;
+  letter-spacing: -0.02em;
+  border-radius: 14px;
+}
+.pickTiming svg {
+  width: 58px;
+  height: 40px;
+  flex: none;
+}
+.pickTiming button:hover:not(:disabled) {
+  background: var(--leaf);
+}
+.pickTiming button[aria-pressed="true"] {
+  color: var(--green);
+  background: var(--leaf);
+  border-color: var(--green);
+}
+.toolsPage .exampleRun {
+  padding: 22px 26px;
+  margin-top: 14px;
+}
+.exampleTop h2 {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+.exampleTop small {
+  margin-left: 6px;
+}
+.exampleTop span {
+  font-size: 14px;
+  color: var(--quiet);
+}
+.deliveries {
+  margin-top: 16px;
+}
+.deliveries > div {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  min-height: 152px;
+  padding: 10px;
+  color: var(--pine);
+  background: var(--mist);
+  border-radius: 12px;
+}
+.deliveries > div > div {
+  font-size: 13px;
+  gap: 6px;
+}
+.deliveries strong {
+  font: 720 55px/1.03 var(--display);
+}
+.deliveries span {
+  font: 500 13px var(--mono);
+  text-align: center;
+}
+.deliveries > div.shared {
+  background: var(--pine);
+  color: var(--mint);
+}
+.deliveries .shared > div,
+.shared strong {
+  color: var(--chalk);
+}
+.outcome {
+  padding: 18px 0;
+  color: var(--quiet);
+  font-size: 15px;
+  flex-wrap: wrap;
+}
+.outcome b {
+  color: var(--ink);
+  font-size: 17px;
+}
+.explore .row,
+.allTimings h3 {
+  flex-wrap: wrap;
+}
+.exampleRun > .row > small {
+  margin-left: auto;
+}
+.explore details {
+  margin-top: 15px;
+  border-top: 1px solid var(--ghost);
+  padding-top: 14px;
+  color: var(--quiet);
+  font-size: 14px;
+}
+.explore .exampleRun details[open] {
+  color: var(--ink);
+}
+.allTimings {
+  margin-top: 24px;
+  padding-inline: 4px;
+}
+.allTimings h2 {
+  font-size: 25px;
+}
+.allTimings p {
+  margin: 2px 0;
+}
+.allTimings h3 {
+  margin: 12px 0;
+  font-family: inherit;
+  font-weight: 590;
+  font-size: 15px;
+}
+.allTimings select,
+.allTimings label {
+  max-width: 100%;
+  min-width: 0;
+}
+.scheduleList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  max-height: 330px;
+  overflow: auto;
+}
+.scheduleList button {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto 64px;
+  gap: 6px;
+  align-items: center;
+  text-align: left;
+  white-space: normal;
+  font-size: 14px;
+}
+.scheduleList button[aria-pressed="true"] {
+  background: var(--leaf);
+  border-color: var(--green);
+}
+.scheduleList button strong {
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+}
+.scheduleList button span:last-child {
+  text-align: right;
+  font-size: 13px;
+}
+@media (min-width: 1131px) and (max-width: 1390px) {
+  .bar {
+    gap: 5px;
+    width: 98%;
+  }
+  .toolsPage .bar nav button,
+  .toolsPage .bar .right button,
+  .toolsPage .bar .right select {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .toolsPage .bar .brand {
+    margin-right: 3px;
+    font-size: 22px;
+  }
+  .bar .right {
+    gap: 5px;
+  }
+}
+@media (max-width: 1000px) {
+  .pickTiming button {
+    flex-direction: column;
+    min-height: 83px;
+    gap: 1px;
+    padding: 9px 5px;
+    font-size: 14px;
+  }
+  .headline h1 {
+    width: 100%;
+  }
+  .scheduleList {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 800px) {
+  .toolsPage .bar nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .toolsPage .bar nav button {
+    padding-inline: 4px;
+  }
+  .toolsPage .exampleRun {
+    padding: 16px;
+  }
+  .receipt {
+    padding: 14px;
+  }
+  .deliveries > div {
+    min-height: 128px;
+  }
+  .deliveries strong {
+    font-size: 43px;
+  }
+  .exampleRun > .row > small {
+    margin-left: 0;
+  }
+  .deliveries span {
+    font-size: 12px;
+    letter-spacing: -0.5px;
+  }
+}
+@media (max-width: 610px) {
+  .wordControl label {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .wordControl {
+    gap: 4px;
+  }
+  .wordControl button {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  .wordControl input {
+    font-size: 14px;
+    width: 72px;
+    letter-spacing: 2px;
+  }
+  .pickTiming,
+  .deliveries {
+    gap: 5px;
+  }
+  .pickTiming button {
+    font-size: 13px;
+  }
+  .pickTiming svg {
+    width: 46px;
+    height: 28px;
+  }
+  .exampleTop {
+    gap: 2px;
+    margin-bottom: 10px;
+  }
+  .exampleTop h2 {
+    font-size: 21px;
+  }
+  .exampleTop span {
+    font-size: 12px;
+  }
+  .deliveries > div > div {
+    font-size: 11px;
+  }
+  .deliveries > div > div svg {
+    display: none;
+  }
+  .deliveries > div {
+    padding: 6px 3px;
+    min-height: 116px;
+    gap: 3px;
+    align-content: start;
+    padding-top: 12px;
+  }
+  .deliveries span {
+    font-size: 11px;
+    max-width: 50px;
+    overflow-wrap: normal;
+  }
+  .deliveries strong {
+    font-size: 38px;
+  }
+  .toolsPage .exampleRun {
+    padding: 12px;
+  }
+  .outcome {
+    gap: 4px 9px;
+  }
+  .explore .row,
+  .allTimings .headline {
+    gap: 7px;
+  }
+  .explore .row button {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+  .scheduleList button {
+    grid-template-columns: 28px minmax(0, 1fr) auto 52px;
+    font-size: 12px;
+    padding: 7px;
+  }
+  .toolsPage .checker .right {
+    margin-left: 0;
+  }
+}
+
+.wordControl button,
+.pickTiming button {
+  transition: none;
+}
+@media (min-width: 1001px) {
+  .pickTiming button {
+    font-size: 15px;
+  }
+  .pickTiming svg {
+    width: 50px;
+  }
+}

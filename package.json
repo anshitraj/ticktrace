@@ -1,0 +1,34 @@
+{
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@playwright/test": "^1.65.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/w3c-web-serial": "^1.0.9",
+    "eslint": "^9.39.5",
+    "lucide-react": "^1.92.0",
+    "prettier": "^3.9.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rollup": "^4.52.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.72.0",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.4"
+  },
+  "name": "sametick",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "verify:silicon": "node tools/verify-silicon.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "lint": "eslint src tests",
+    "test": "vitest run tests/core.test.ts tests/lab.test.ts",
+    "e2e": "playwright test tests/browser.spec.ts"
+  }
+}

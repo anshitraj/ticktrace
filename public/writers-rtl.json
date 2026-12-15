@@ -1,0 +1,4815 @@
+[
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "969eb24a-512f-47d7-bfec-c5a7143b3f0b",
+    "timestamp": "2026-12-15T17:15:52.920006+00:00",
+    "source": "rtl",
+    "slots": "0000",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "d0649f7e143d5c1684b7503096dd7e57e27dcff4d89e53617ffdf6a48d2bc040",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1300
+    ],
+    "queue": [
+      0
+    ],
+    "acks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000514\n[fifo_drain] bank 1 level=1, reading 1\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 11641056 ps  (2400 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "2a9f0f48-4dc7-4507-b134-a4a520620804",
+    "timestamp": "2026-12-15T17:15:53.222895+00:00",
+    "source": "rtl",
+    "slots": "0001",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "63bae505c20c60f9882cf5a9ed8c373743cce3ac1f0af81620474a521734f770",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1299,
+      1572
+    ],
+    "queue": [
+      0,
+      3
+    ],
+    "acks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000513\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000624\n[fifo_drain] bank 1 level=2, reading 2\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 13720224 ps  (3600 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0,
+          1,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 8
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 3,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "d0ab9a32-f0e9-4072-b66f-0feef000a792",
+    "timestamp": "2026-12-15T17:15:53.581045+00:00",
+    "source": "rtl",
+    "slots": "0010",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "c91e7df04a44ec941210bc47268b5d0f181e27f2fcd381a65a8f2867e37982b3",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1299,
+      1572
+    ],
+    "queue": [
+      0,
+      2
+    ],
+    "acks": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000513\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000624\n[fifo_drain] bank 1 level=2, reading 2\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 13720224 ps  (3600 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0,
+          1,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 4
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 2,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "293142a4-35c2-4012-9cf3-1e70299c4eef",
+    "timestamp": "2026-12-15T17:15:54.027250+00:00",
+    "source": "rtl",
+    "slots": "0011",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "9aab42e618c89785363330cc29e368c2b8e6505928096e4f021793dbbf136a06",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1572
+    ],
+    "queue": [
+      0,
+      2
+    ],
+    "acks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000624\n[fifo_drain] bank 1 level=2, reading 2\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 13720224 ps  (3600 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0,
+          1
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 12
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          2,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 2,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "7dbe37ee-2c59-4ad1-9cc8-85f5efdeb1b0",
+    "timestamp": "2026-12-15T17:15:54.346796+00:00",
+    "source": "rtl",
+    "slots": "0100",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "a1b641fc954debb6490c8f1c48a2ed4dfbc7ad7ed6f0b19fc74dc53c0eb67fde",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1299,
+      1572
+    ],
+    "queue": [
+      0,
+      1
+    ],
+    "acks": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000513\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000624\n[fifo_drain] bank 1 level=2, reading 2\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[done] sim_time = 13720224 ps  (3600 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0,
+          2,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 2
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "591ba515-5147-4871-b5b6-28596bb24a29",
+    "timestamp": "2026-12-15T17:15:54.666421+00:00",
+    "source": "rtl",
+    "slots": "0101",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "894a86f6773b5648784d82f84b22fa10aa8dd25e986019168521fe8e62d066be",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1572
+    ],
+    "queue": [
+      0,
+      1
+    ],
+    "acks": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000624\n[fifo_drain] bank 1 level=2, reading 2\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 13720224 ps  (3600 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 10
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "5b1e7445-a44a-43bb-9ef6-1377661adc73",
+    "timestamp": "2026-12-15T17:15:55.170591+00:00",
+    "source": "rtl",
+    "slots": "0110",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "6d046b201544d753c22aa423411203976a4ab775bea4d197ed8f5c6afd30233e",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1572
+    ],
+    "queue": [
+      0,
+      1
+    ],
+    "acks": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000624\n[fifo_drain] bank 1 level=2, reading 2\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 13720224 ps  (3600 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 6
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "9b495ee6-aeec-4245-aba2-012d021d0316",
+    "timestamp": "2026-12-15T17:15:55.474397+00:00",
+    "source": "rtl",
+    "slots": "0111",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "36e26de38d44b139fc5003c47f209b34978f492773a19b074a1bdd642e42e410",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1572
+    ],
+    "queue": [
+      0,
+      1
+    ],
+    "acks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000624\n[fifo_drain] bank 1 level=2, reading 2\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 13720224 ps  (3600 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 14
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1,
+          2,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "02cee989-e915-4cdd-a404-a624d0cf1623",
+    "timestamp": "2026-12-15T17:15:55.773988+00:00",
+    "source": "rtl",
+    "slots": "1000",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "6ebf1b871fc4dc0436272542ede2b6d57f8e5813aadf18ecbed73bd4594a0fb0",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1299,
+      1572
+    ],
+    "queue": [
+      1,
+      0
+    ],
+    "acks": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000513\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000624\n[fifo_drain] bank 1 level=2, reading 2\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[done] sim_time = 13720224 ps  (3600 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1,
+          2,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 1
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "a363a6c0-5f14-41e9-b07d-e8577e7b009f",
+    "timestamp": "2026-12-15T17:15:56.132404+00:00",
+    "source": "rtl",
+    "slots": "1001",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "dc66bdec0b2ceeb6927a8da3b4cfce350bb18e0221f45122f514ba30a19cefd2",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1572
+    ],
+    "queue": [
+      1,
+      0
+    ],
+    "acks": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000624\n[fifo_drain] bank 1 level=2, reading 2\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 13720224 ps  (3600 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 9
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "c3c87645-b9a4-41e5-ab66-e8ee53a8e547",
+    "timestamp": "2026-12-15T17:15:56.477848+00:00",
+    "source": "rtl",
+    "slots": "1010",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "6e5dcd4e9d1ab75d076f6d71c8a18546e25a8b8e75e272e1c153e4d2fd8b8982",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1572
+    ],
+    "queue": [
+      1,
+      0
+    ],
+    "acks": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000624\n[fifo_drain] bank 1 level=2, reading 2\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 13720224 ps  (3600 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 5
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "51ba0858-bd29-49a4-89fd-ca79295cd1d4",
+    "timestamp": "2026-12-15T17:15:56.789674+00:00",
+    "source": "rtl",
+    "slots": "1011",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "a6f3ed44d21f0d48d2016b732d6919689b3cfdb6a963a1677b423ecfa61b3ad9",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1572
+    ],
+    "queue": [
+      1,
+      0
+    ],
+    "acks": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000624\n[fifo_drain] bank 1 level=2, reading 2\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 13720224 ps  (3600 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 13
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0,
+          2,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "1d19cb59-0c47-444a-85d4-9b320f71b377",
+    "timestamp": "2026-12-15T17:15:57.089341+00:00",
+    "source": "rtl",
+    "slots": "1100",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "45dbf74eb1e6c61fb83b43a02cfc46aeb86b2ce3b144f4541370ceed28992903",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1572
+    ],
+    "queue": [
+      2,
+      0
+    ],
+    "acks": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000624\n[fifo_drain] bank 1 level=2, reading 2\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[done] sim_time = 13720224 ps  (3600 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          2,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 2,
+        "stall": 3
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0,
+          1
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "4e08a387-5512-4e06-a5d6-7a8e8806b5a0",
+    "timestamp": "2026-12-15T17:15:57.538317+00:00",
+    "source": "rtl",
+    "slots": "1101",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "b61560d1492fcd088cb9628798cfb5a5ebe7069b6381db9f77034313775150c7",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1572
+    ],
+    "queue": [
+      2,
+      0
+    ],
+    "acks": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000624\n[fifo_drain] bank 1 level=2, reading 2\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 13720224 ps  (3600 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 2,
+        "stall": 11
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0,
+          1,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "d2f2a4da-11ae-412e-9587-cb63b2966fa7",
+    "timestamp": "2026-12-15T17:15:57.850136+00:00",
+    "source": "rtl",
+    "slots": "1110",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "e69af8415dce89928bd0b9e68f3ff1981277448b283b1d6534087f9b285a38aa",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1572
+    ],
+    "queue": [
+      3,
+      0
+    ],
+    "acks": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000624\n[fifo_drain] bank 1 level=2, reading 2\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 13720224 ps  (3600 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 3,
+        "stall": 7
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0,
+          1,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "fc6753fb-dcdc-4cd5-9da2-e77e996821a9",
+    "timestamp": "2026-12-15T17:15:58.179320+00:00",
+    "source": "rtl",
+    "slots": "0012",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "46eec034f4d52ac81f5aebfc72f3ccc17479f4261817b2461fd6a41dedd4950a",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1571,
+      5684
+    ],
+    "queue": [
+      0,
+      2,
+      3
+    ],
+    "acks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0,
+          1
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 12
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 2,
+        "stall": 8
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 3,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "553d1fb6-f94e-4b13-8a1e-647bf02f7a49",
+    "timestamp": "2026-12-15T17:15:58.714975+00:00",
+    "source": "rtl",
+    "slots": "0021",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "5a4b7ad7e41190a036fae66be859c99747d1913ec8be00fae2f619a103451179",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1571,
+      5684
+    ],
+    "queue": [
+      0,
+      3,
+      2
+    ],
+    "acks": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0,
+          1
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 12
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 3,
+        "stall": 4
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 2,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "61b12643-0a33-4f14-897f-3c08c1f3d5bd",
+    "timestamp": "2026-12-15T17:15:59.083822+00:00",
+    "source": "rtl",
+    "slots": "0102",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "a3849f09caab8fd47db6053b59b4e2e1e0a2c8a0ae961bb4624548b52d0a5f39",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1571,
+      5684
+    ],
+    "queue": [
+      0,
+      1,
+      3
+    ],
+    "acks": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 10
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 8
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 3,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "cfb4e60b-e91c-4190-b0d8-a5fc6e4063db",
+    "timestamp": "2026-12-15T17:15:59.445191+00:00",
+    "source": "rtl",
+    "slots": "0112",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "0c732c960f59c0bed2243c6b5d650a510a97c110d7c7662d20cad5c95fcff191",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1571,
+      5684
+    ],
+    "queue": [
+      0,
+      1,
+      3
+    ],
+    "acks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 14
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 8
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 3,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "19d5c8f5-2438-4a7c-b445-5ea509f34b5c",
+    "timestamp": "2026-12-15T17:15:59.974129+00:00",
+    "source": "rtl",
+    "slots": "0120",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "0d598462662502626e34886b066dc72f0350e30c047137439649cf22a2e1d1f5",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1571,
+      5684
+    ],
+    "queue": [
+      0,
+      1,
+      2
+    ],
+    "acks": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 6
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 4
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 2,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "77d08e00-7d7b-4eaa-bb1e-0cceea78fdf3",
+    "timestamp": "2026-12-15T17:16:00.357627+00:00",
+    "source": "rtl",
+    "slots": "0121",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "e8ed52038498b58b257ae5cb8f6deb1c0e5ce4750b449a928b2c00150532edf2",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1571,
+      5684
+    ],
+    "queue": [
+      0,
+      1,
+      2
+    ],
+    "acks": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 14
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 4
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 2,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "489e585c-d53c-4c1d-ab18-4dd0a4e8ecaa",
+    "timestamp": "2026-12-15T17:16:00.705892+00:00",
+    "source": "rtl",
+    "slots": "0122",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "994824444292d8ba5b41b1192d139e482b4c0eb352c9f32dd3ea9a3c22381ff7",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5684
+    ],
+    "queue": [
+      0,
+      1,
+      2
+    ],
+    "acks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 14
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 12
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          2,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 2,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "9eba697b-efdc-438e-bd12-5f63bb1adf77",
+    "timestamp": "2026-12-15T17:16:01.127367+00:00",
+    "source": "rtl",
+    "slots": "0201",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "911b7ca39e09d490dc3282934ed8ab7f91c84172302536c7207187dc06b7e180",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1571,
+      5684
+    ],
+    "queue": [
+      0,
+      3,
+      1
+    ],
+    "acks": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 10
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 3,
+        "stall": 2
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "5584c351-1f10-4d14-abf0-593122f077ef",
+    "timestamp": "2026-12-15T17:16:01.501060+00:00",
+    "source": "rtl",
+    "slots": "0210",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "a85b920f01f5e5c74bbe0424714b7a1ecf865817dce2b3656c6a2843625b7308",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1571,
+      5684
+    ],
+    "queue": [
+      0,
+      2,
+      1
+    ],
+    "acks": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 6
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 2,
+        "stall": 2
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "f8e74aff-6a01-4058-beb3-1f3e238bbed5",
+    "timestamp": "2026-12-15T17:16:01.870314+00:00",
+    "source": "rtl",
+    "slots": "0211",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "5430ea42d2a6ac6bc36d00e84eae9a778ce0405acc970e6ee6634dba6d1ecc6b",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1571,
+      5684
+    ],
+    "queue": [
+      0,
+      2,
+      1
+    ],
+    "acks": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 14
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          2,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 2,
+        "stall": 2
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "d310290f-67bf-494a-a14e-bcc99d28fd52",
+    "timestamp": "2026-12-15T17:16:02.339614+00:00",
+    "source": "rtl",
+    "slots": "0212",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "4e9f67e020d344935a8e71632af4253848aeebd336d2b3868ac7e6443feda439",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5684
+    ],
+    "queue": [
+      0,
+      2,
+      1
+    ],
+    "acks": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 14
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 2,
+        "stall": 10
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          1,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "565e6473-ddff-4eeb-896a-1c09b23a163e",
+    "timestamp": "2026-12-15T17:16:02.687564+00:00",
+    "source": "rtl",
+    "slots": "0221",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "672073aee54163ea8a0c265703fffa49377ecf6c565bde9ea71b9cef1b54b80d",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5684
+    ],
+    "queue": [
+      0,
+      3,
+      1
+    ],
+    "acks": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 14
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 3,
+        "stall": 6
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          1,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "32acd23d-f263-4e90-a8b5-b1aff87b2af8",
+    "timestamp": "2026-12-15T17:16:03.039434+00:00",
+    "source": "rtl",
+    "slots": "1002",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "efdc1d534903a52e0104bd82fe4aad29e5b7a756da790012623c9481a4dc65c7",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1571,
+      5684
+    ],
+    "queue": [
+      1,
+      0,
+      3
+    ],
+    "acks": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 9
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 8
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 3,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "0934f82a-c9e2-42e4-b7b9-0493a86d827f",
+    "timestamp": "2026-12-15T17:16:03.467621+00:00",
+    "source": "rtl",
+    "slots": "1012",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "8e6c147bc253ae5039c751d1795501b8423031ecaaabb71a4ea18721d1c01941",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1571,
+      5684
+    ],
+    "queue": [
+      1,
+      0,
+      3
+    ],
+    "acks": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 13
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 8
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 3,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "ab7e4f33-7311-45e5-9491-7e513f3e1823",
+    "timestamp": "2026-12-15T17:16:03.832763+00:00",
+    "source": "rtl",
+    "slots": "1020",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "110f8668fa3e37c51ab7d7ac0dc45f281634a555ef81070574e6b0644e0df8e1",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1571,
+      5684
+    ],
+    "queue": [
+      1,
+      0,
+      2
+    ],
+    "acks": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 5
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 4
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 2,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "dd0424a5-d4e8-484c-9cce-dbec0ddec2f2",
+    "timestamp": "2026-12-15T17:16:04.209206+00:00",
+    "source": "rtl",
+    "slots": "1021",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "a46c9d02c230129bb2a81cf318ba1df0e31e9cec60fca6501fcaf3436fe86c66",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1571,
+      5684
+    ],
+    "queue": [
+      1,
+      0,
+      2
+    ],
+    "acks": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 13
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 4
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 2,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "bd54dc07-6577-4bd8-8951-8621766b58b8",
+    "timestamp": "2026-12-15T17:16:04.696075+00:00",
+    "source": "rtl",
+    "slots": "1022",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "7a5cff7698f4876e571e7b9ee888fdcbd187403b852eeffa3bfe43634504125a",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5684
+    ],
+    "queue": [
+      1,
+      0,
+      2
+    ],
+    "acks": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 13
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 12
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          2,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 2,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "3ea1c815-9377-47d6-8b1d-9f60459503f8",
+    "timestamp": "2026-12-15T17:16:05.092567+00:00",
+    "source": "rtl",
+    "slots": "1102",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "b7ad0404e6cce542183cc46d4faf3740b6ef917cece283d11cb7787f8c4cd9b1",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1571,
+      5684
+    ],
+    "queue": [
+      2,
+      0,
+      3
+    ],
+    "acks": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 2,
+        "stall": 11
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0,
+          1
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 8
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 3,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "718fb889-ff05-4b7a-895f-8062fc6db0cc",
+    "timestamp": "2026-12-15T17:16:05.497579+00:00",
+    "source": "rtl",
+    "slots": "1120",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "588496d54188b3ebc51f7ddea600f2a7992080c02fb42b0aa5503cd4fa75f7ee",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1571,
+      5684
+    ],
+    "queue": [
+      3,
+      0,
+      2
+    ],
+    "acks": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 3,
+        "stall": 7
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0,
+          1
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 4
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 2,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "fcd7ecc1-f7aa-4f43-844f-d746fb07a41d",
+    "timestamp": "2026-12-15T17:16:05.916842+00:00",
+    "source": "rtl",
+    "slots": "1200",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "38fea56630bb5445512714f79e77638d0b66b0125dd44ba82b738cad3e67bda7",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1571,
+      5684
+    ],
+    "queue": [
+      2,
+      0,
+      1
+    ],
+    "acks": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          2,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 2,
+        "stall": 3
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 2
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "388ffef0-b1e5-4213-8207-3007024b31c2",
+    "timestamp": "2026-12-15T17:16:06.323372+00:00",
+    "source": "rtl",
+    "slots": "1201",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "b0a15b78563de2ee43ae23550dc014aa2a6e728bc3f96fc78576c49beb08ccca",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1571,
+      5684
+    ],
+    "queue": [
+      2,
+      0,
+      1
+    ],
+    "acks": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 2,
+        "stall": 11
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 2
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "5fd5f853-925f-4c5a-875c-d0c181b9b6f2",
+    "timestamp": "2026-12-15T17:16:06.719350+00:00",
+    "source": "rtl",
+    "slots": "1202",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "4c2c10e9c77f0f0cdc3452ac3d0a2627d54c0fc4d0591341e92deef72df5f488",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5684
+    ],
+    "queue": [
+      2,
+      0,
+      1
+    ],
+    "acks": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 2,
+        "stall": 11
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 10
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          1,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "71bf5917-a6ad-46be-bfcd-3491972ec3a8",
+    "timestamp": "2026-12-15T17:16:07.098047+00:00",
+    "source": "rtl",
+    "slots": "1210",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "72660a79f26397d6305d081811ea847a0d82b0f5b1090d2bce42ba2d626b1b36",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1571,
+      5684
+    ],
+    "queue": [
+      3,
+      0,
+      1
+    ],
+    "acks": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 3,
+        "stall": 7
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 2
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "eb8d46b0-0522-49bb-84d3-46852a3b7154",
+    "timestamp": "2026-12-15T17:16:07.454000+00:00",
+    "source": "rtl",
+    "slots": "1220",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "b2319635b836bc00256ad944464fe56c6f666956609d488484e47ba97cebfa46",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5684
+    ],
+    "queue": [
+      3,
+      0,
+      1
+    ],
+    "acks": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 3,
+        "stall": 7
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 6
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          1,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "4f108ec0-567c-403a-a163-d0a466d56a8e",
+    "timestamp": "2026-12-15T17:16:07.888159+00:00",
+    "source": "rtl",
+    "slots": "2001",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "a1a77c7d89280c8ffee693639245242b8dadd7d7ccef7f27c497eebb3047dedb",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1571,
+      5684
+    ],
+    "queue": [
+      1,
+      3,
+      0
+    ],
+    "acks": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 9
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 3,
+        "stall": 1
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "7b5d7e29-5a0f-4f69-830e-45f85fde6e92",
+    "timestamp": "2026-12-15T17:16:08.300102+00:00",
+    "source": "rtl",
+    "slots": "2010",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "e35428988801fa28efdb73fa4ed9221509d04dbe395aaee9f4b9a357a74f2877",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1571,
+      5684
+    ],
+    "queue": [
+      1,
+      2,
+      0
+    ],
+    "acks": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 5
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 2,
+        "stall": 1
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "536f6060-0776-4738-8530-e4428357c9e5",
+    "timestamp": "2026-12-15T17:16:08.679107+00:00",
+    "source": "rtl",
+    "slots": "2011",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "ed51955295316a93c14571c0ad38b2e87e8ab02074fc7e305a98491e7505a3d3",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1571,
+      5684
+    ],
+    "queue": [
+      1,
+      2,
+      0
+    ],
+    "acks": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 13
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          2,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 2,
+        "stall": 1
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "03eaa9ef-5251-4bc9-a9bd-aefca7fd9c72",
+    "timestamp": "2026-12-15T17:16:09.100814+00:00",
+    "source": "rtl",
+    "slots": "2012",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "e052982523c1495f64b879dc22b7c65db65e534e57db0d8e38e28fd12d6944df",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5684
+    ],
+    "queue": [
+      1,
+      2,
+      0
+    ],
+    "acks": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 13
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 2,
+        "stall": 9
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "556a1a54-8944-45cd-896e-7b82c9ef3b2f",
+    "timestamp": "2026-12-15T17:16:09.471995+00:00",
+    "source": "rtl",
+    "slots": "2021",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "81c22c2696906f87a28312f65068f5ed0db91d3750612c64944f5cbb07960eec",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5684
+    ],
+    "queue": [
+      1,
+      3,
+      0
+    ],
+    "acks": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 13
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 3,
+        "stall": 5
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "f8cf4059-2117-44df-8804-007fcffe20dc",
+    "timestamp": "2026-12-15T17:16:09.822211+00:00",
+    "source": "rtl",
+    "slots": "2100",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "3c49c1f2333f73756b93cc2f61b1a1d628f6be8c70ca34c037c7628ebb2edab9",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1298,
+      1571,
+      5684
+    ],
+    "queue": [
+      2,
+      1,
+      0
+    ],
+    "acks": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000512\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          2,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 2,
+        "stall": 3
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 1
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "f035a348-a24b-449f-a61f-71f419590647",
+    "timestamp": "2026-12-15T17:16:10.192193+00:00",
+    "source": "rtl",
+    "slots": "2101",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "c10314082ab6e1f0de74bf6be9c6cd7faa288e752ac0be3f45c9d756a2e00e35",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1571,
+      5684
+    ],
+    "queue": [
+      2,
+      1,
+      0
+    ],
+    "acks": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 2,
+        "stall": 11
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 1
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "fade9867-248d-4e51-8f00-6a60c3a6ae58",
+    "timestamp": "2026-12-15T17:16:10.547211+00:00",
+    "source": "rtl",
+    "slots": "2102",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "d5cf31c40f00af378592305deef8a009356dba5d9c3e6171479951a747044c5d",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5684
+    ],
+    "queue": [
+      2,
+      1,
+      0
+    ],
+    "acks": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 2,
+        "stall": 11
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 9
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0,
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "79237bdd-62d5-4380-91e6-c8a431df16f1",
+    "timestamp": "2026-12-15T17:16:10.905953+00:00",
+    "source": "rtl",
+    "slots": "2110",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "e4f4da3576eea171a4116d615bd6dd15e58609d93d58d943e9fde3841233487e",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1571,
+      5684
+    ],
+    "queue": [
+      3,
+      1,
+      0
+    ],
+    "acks": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000623\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 3,
+        "stall": 7
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 1
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "78aca3da-b86a-487f-8b27-9f0692ad04b2",
+    "timestamp": "2026-12-15T17:16:11.258775+00:00",
+    "source": "rtl",
+    "slots": "2120",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "b463702b18e3f58fdd7ca4c2ff96789415771249be98d171e842c720fbd545e4",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5684
+    ],
+    "queue": [
+      3,
+      1,
+      0
+    ],
+    "acks": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 3,
+        "stall": 7
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 5
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0,
+          2
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "e72da115-2efc-4493-9550-1127709d734d",
+    "timestamp": "2026-12-15T17:16:11.717059+00:00",
+    "source": "rtl",
+    "slots": "2201",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "bcc3a2052654025125efb4e64bd9e1281bb2afe25837d4a82994d4350ba08040",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5684
+    ],
+    "queue": [
+      2,
+      3,
+      0
+    ],
+    "acks": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 2,
+        "stall": 11
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 3,
+        "stall": 3
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0,
+          1
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "044ea897-b348-40f2-bf0e-5517517630ca",
+    "timestamp": "2026-12-15T17:16:12.078147+00:00",
+    "source": "rtl",
+    "slots": "2210",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "c04a6c525a5c2439af039685caa3ce2ec74672592e50a3fbe9fe90bae4ea91ea",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5684
+    ],
+    "queue": [
+      3,
+      2,
+      0
+    ],
+    "acks": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001634\n[fifo_drain] bank 1 level=3, reading 3\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[done] sim_time = 15799392 ps  (4800 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 3,
+        "stall": 7
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 2,
+        "stall": 3
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0,
+          1
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "89524628-0096-4a8c-8cd2-b91bada95b31",
+    "timestamp": "2026-12-15T17:16:12.438105+00:00",
+    "source": "rtl",
+    "slots": "0123",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "62be0f4eb0ba313fb080b2505307d35811a523291b5d253ff47d0c7a2d4009e6",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "acks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 14
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 12
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 2,
+        "stall": 8
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 3,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "93d55664-cf0e-4663-a0bf-ee806c75967a",
+    "timestamp": "2026-12-15T17:16:12.941761+00:00",
+    "source": "rtl",
+    "slots": "0132",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "1cd300f3853e1fabea9e13c87ca69314585f8c780888368040c8872e7e64e721",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "acks": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 14
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 12
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 3,
+        "stall": 4
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 2,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "c80f8531-4ee9-4af3-82ee-9bf81031b955",
+    "timestamp": "2026-12-15T17:16:13.352338+00:00",
+    "source": "rtl",
+    "slots": "0213",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "0249ec4eb4731c5681cab9b9bb72e6bb9afd32f3fde8976d9df44178bad93aeb",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "acks": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 14
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 2,
+        "stall": 10
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 1,
+        "stall": 8
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 3,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "51cbcfb3-c984-46c0-a33d-61178742c831",
+    "timestamp": "2026-12-15T17:16:13.816455+00:00",
+    "source": "rtl",
+    "slots": "0231",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "0968467ab8b044967ce1a38a641b9208d912e4d4a9fc9d2bc8047bbf16cf81ca",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "acks": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 14
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 3,
+        "stall": 6
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 1,
+        "stall": 4
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 2,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "07170652-d5a1-44ce-b1ef-79d31b2d5191",
+    "timestamp": "2026-12-15T17:16:14.262231+00:00",
+    "source": "rtl",
+    "slots": "0312",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "b7363c9ad79bb0b15ae2134bca2547e1bbc35576539b2c8fdb67dcf98f3b74a2",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "acks": [
+      0,
+      2,
+      3,
+      1
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 14
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 2,
+        "stall": 10
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 3,
+        "stall": 2
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "37d51083-9e34-49da-a262-1b1d64e81dcc",
+    "timestamp": "2026-12-15T17:16:14.681241+00:00",
+    "source": "rtl",
+    "slots": "0321",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "0e2690cfc76302a7855996280af70ebc490fd54ff0a99c81960a20c5430fe94c",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "acks": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000000  (s16=0)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 0,
+        "stall": 14
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 3,
+        "stall": 6
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 2,
+        "stall": 2
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "66369d9f-3952-4c43-b4f9-08c2b73004c6",
+    "timestamp": "2026-12-15T17:16:15.256218+00:00",
+    "source": "rtl",
+    "slots": "1023",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "6f2980d38aa12b1b0128033f53a43d262d81559d65f3fa2c1072307b01507817",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "acks": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 13
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 12
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 2,
+        "stall": 8
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 3,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "f508e401-d861-4648-86cf-9dbf9fdb34c8",
+    "timestamp": "2026-12-15T17:16:15.688219+00:00",
+    "source": "rtl",
+    "slots": "1032",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "37598cc04f38c2453c16ad05fdd970df6ea3f054faa30b9d2d9e3487d717a243",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "acks": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 13
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 12
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 3,
+        "stall": 4
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 2,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "352be6af-b615-4dc6-8056-ad32bc786424",
+    "timestamp": "2026-12-15T17:16:16.217989+00:00",
+    "source": "rtl",
+    "slots": "1203",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "6cf453aacb3ada95028117872d3892815d1b48e3772eb4c9ee7680824b9b2b92",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "acks": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 2,
+        "stall": 11
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 10
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 1,
+        "stall": 8
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 3,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "c2ba51c0-0ca8-4730-bf2b-9271e82137be",
+    "timestamp": "2026-12-15T17:16:16.704817+00:00",
+    "source": "rtl",
+    "slots": "1230",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "184c8567d30a96d22c9f9e09c8a0aed470116eb466f61845760521a536f94858",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "acks": [
+      3,
+      0,
+      1,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 3,
+        "stall": 7
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 6
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 1,
+        "stall": 4
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 2,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "030c0c07-fb0d-405e-859b-c21e9a85be17",
+    "timestamp": "2026-12-15T17:16:17.124323+00:00",
+    "source": "rtl",
+    "slots": "1302",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "2a193b307541a7c8d0f32b6f30ab8fb55b535452fca8d3e10d4c2fd7ec83e470",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "acks": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 2,
+        "stall": 11
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 10
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 3,
+        "stall": 2
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "61cd9935-a05c-42cb-972c-0526634d7c32",
+    "timestamp": "2026-12-15T17:16:17.692489+00:00",
+    "source": "rtl",
+    "slots": "1320",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "0afc51df523e6f2febac29985a63e5d326f88b83d50c7f8dfcf6fdc6d47fb166",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "acks": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000000  (s16=0)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 3,
+        "stall": 7
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 0,
+        "stall": 6
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 2,
+        "stall": 2
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "1227127c-5ce1-4572-87ee-8936b55cc66d",
+    "timestamp": "2026-12-15T17:16:18.110576+00:00",
+    "source": "rtl",
+    "slots": "2013",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "031c2766f9980e1723950872394c98ada876188fe299032a2bfffb038ff04b3a",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "acks": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 13
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 2,
+        "stall": 9
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 8
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 3,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "417cdfca-edbb-42f4-9453-abd2b024252b",
+    "timestamp": "2026-12-15T17:16:18.538871+00:00",
+    "source": "rtl",
+    "slots": "2031",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "51c642eff48482918eb49bec25c3bea3b6645b0dd526be1b6f15f0bcc5c267a0",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "acks": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 13
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 3,
+        "stall": 5
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 4
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 2,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "96b994ef-dbb2-4a0e-9bdc-8c5bf1d69ef0",
+    "timestamp": "2026-12-15T17:16:18.999311+00:00",
+    "source": "rtl",
+    "slots": "2103",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "3b290b109209cfc4d0cc05a23720889f610f6db261b54314f45ddf61ec02ffc5",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "acks": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000003  (s16=3)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 2,
+        "stall": 11
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 9
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 8
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 3,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "dc308b81-d7c5-43a7-8074-504ea222963d",
+    "timestamp": "2026-12-15T17:16:19.408597+00:00",
+    "source": "rtl",
+    "slots": "2130",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "70f271a746313690717ecf7f6aae2680d41312e850192baf4fbdea1756551faf",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "acks": [
+      3,
+      1,
+      0,
+      2
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000002  (s16=2)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 3,
+        "stall": 7
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 5
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 4
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 2,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "8b8b1c87-e6cf-4b74-84e3-404d824fe862",
+    "timestamp": "2026-12-15T17:16:19.917139+00:00",
+    "source": "rtl",
+    "slots": "2301",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "fa49332def24347270775d45103d246e6fd65054acad22ea2359b096352ab441",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "acks": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 2,
+        "stall": 11
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 3,
+        "stall": 3
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 2
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "c0c34691-c396-419d-9b2b-b6c80bbd785e",
+    "timestamp": "2026-12-15T17:16:20.333245+00:00",
+    "source": "rtl",
+    "slots": "2310",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "9ea54e5e1eae21250f93459ad376f1804767a12f351a67debc327c15e45e81e6",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "acks": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000000  (s16=0)\n[fifo_drain]   [3] = 0x00000001  (s16=1)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 3,
+        "stall": 7
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 2,
+        "stall": 3
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 0,
+        "stall": 2
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 1,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "8266b2fc-0867-4e9c-8945-fc6bac92eede",
+    "timestamp": "2026-12-15T17:16:20.758851+00:00",
+    "source": "rtl",
+    "slots": "3012",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "e0f4abd840b5edecdb88e0e38de60c9fb5f8f97ca5b99439faa5e6cedb1b3a6c",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "acks": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 13
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 2,
+        "stall": 9
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 3,
+        "stall": 1
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "730f9c63-02df-4cff-84ae-ecec70e30862",
+    "timestamp": "2026-12-15T17:16:21.262761+00:00",
+    "source": "rtl",
+    "slots": "3021",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "10f8c30a77e2f9b146ba68b868fd31acb65dc4445464e0426d3a7456fa6d94d3",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "acks": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000001  (s16=1)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 1,
+        "stall": 13
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 3,
+        "stall": 5
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 2,
+        "stall": 1
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "687a87ab-439a-49fb-badb-81bc71c7d701",
+    "timestamp": "2026-12-15T17:16:21.682489+00:00",
+    "source": "rtl",
+    "slots": "3102",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "51e3e05428816437d16d8d341364d9026376acad3580041b4d0b39b917e06e2f",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "acks": [
+      2,
+      1,
+      3,
+      0
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000003  (s16=3)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 2,
+        "stall": 11
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 9
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 3,
+        "stall": 1
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "349fac0d-b642-4205-8228-d81f13840656",
+    "timestamp": "2026-12-15T17:16:22.195762+00:00",
+    "source": "rtl",
+    "slots": "3120",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "ed690271218ba91009c7fb0bb98e1ed3298f823481e7eb0eb5c1433f59c9f27a",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "acks": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000001  (s16=1)\n[fifo_drain]   [2] = 0x00000002  (s16=2)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 3,
+        "stall": 7
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 1,
+        "stall": 5
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 2,
+        "stall": 1
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "0c5b9c41-ce51-4b61-98ec-432b18c5bf55",
+    "timestamp": "2026-12-15T17:16:22.626535+00:00",
+    "source": "rtl",
+    "slots": "3201",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "c1501d7a8348c8c342e319bb9bc416bc178fec05ed64ca2a4a38a9c543788803",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "acks": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000002  (s16=2)\n[fifo_drain]   [1] = 0x00000003  (s16=3)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 2,
+        "stall": 11
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 3,
+        "stall": 3
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 1,
+        "stall": 1
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "write",
+    "id": "b1de572b-2e16-44fc-9067-ec879d22e109",
+    "timestamp": "2026-12-15T17:16:23.037193+00:00",
+    "source": "rtl",
+    "slots": "3210",
+    "firmware": "13d2875858e3ae662a92c1b7abf57da9a5cb6bfd857847130393ca320da517c8",
+    "imageHash": "30e7bf9567476251809a4d57478274f223257771055cbc8f0b0da3d316db8e36",
+    "commit": "7e9c9615e1c900c7ddae1c4645a87078b217abc3",
+    "version": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "levels": [
+      1024,
+      1297,
+      1570,
+      5683,
+      9796
+    ],
+    "queue": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "acks": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "raw": "[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[poke] WARN sfr_event_status is read-only; write ignored by RTL\n[poke] WARN sfr_flevel is read-only; write ignored by RTL\n[selftest] sfr_cfginfo @0x04 = 0x10000408 (expect 0x10000408) -> PASS\n[peek] sfr @0x040 = 0x00000000\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x00c = 0x00000400\n[peek] sfr @0x040 = 0x10000000\n[peek] sfr @0x00c = 0x00000511\n[peek] sfr @0x040 = 0x30000000\n[peek] sfr @0x00c = 0x00000622\n[peek] sfr @0x040 = 0x70000000\n[peek] sfr @0x00c = 0x00001633\n[peek] sfr @0x040 = 0xf0000000\n[peek] sfr @0x00c = 0x00002644\n[fifo_drain] bank 1 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[fifo_drain] bank 0 level=4, reading 4\n[fifo_drain]   [0] = 0x00000003  (s16=3)\n[fifo_drain]   [1] = 0x00000002  (s16=2)\n[fifo_drain]   [2] = 0x00000001  (s16=1)\n[fifo_drain]   [3] = 0x00000000  (s16=0)\n[done] sim_time = 17878560 ps  (6000 cycles)",
+    "edges": [
+      {
+        "edge": 6307,
+        "cores": [
+          3
+        ],
+        "writeEnable": 1,
+        "level": 0,
+        "data": 3,
+        "stall": 7
+      },
+      {
+        "edge": 7699,
+        "cores": [
+          2
+        ],
+        "writeEnable": 1,
+        "level": 1,
+        "data": 2,
+        "stall": 3
+      },
+      {
+        "edge": 9091,
+        "cores": [
+          1
+        ],
+        "writeEnable": 1,
+        "level": 2,
+        "data": 1,
+        "stall": 1
+      },
+      {
+        "edge": 10483,
+        "cores": [
+          0
+        ],
+        "writeEnable": 1,
+        "level": 3,
+        "data": 0,
+        "stall": 0
+      }
+    ]
+  }
+]

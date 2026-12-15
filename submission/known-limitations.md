@@ -1,0 +1,11 @@
+# What the evidence supports
+
+- The physical dataset is from one Dabao A0, reader inputs BOAT, PASS and AABC and 75 groupings per experiment. USB observations capture delivery and levels. Clock-edge evidence comes only from RTL. A first developer boot risks irreversible changes. Read [hardware setup](../docs/hardware-setup.md).
+- BIO-sim models the block and drives APB from a host harness. It does not run the production application CPU, OS or USB controller. An RTL edge is not a silicon timing measurement.
+- Four cores each read once from a preloaded FIFO or each write once to an initially empty FIFO. The 75 arrangements cover ordered group membership. Other clock phases, stalls, producers, workloads and chip functions remain outside scope.
+- The first software event design stalled. [Research](../docs/research.md) links its preserved log. The implemented level-trigger design passed the recorded tests. The first failure’s cause is unresolved.
+- BOAT and PASS have bundled board and RTL observations with RTL waveform data. AABC has two importable sweeps without waveforms under docs/. Other inputs require the model, imported matching records or a local live simulator. The static build has no local process runner. The simulator uses a fixed settling budget. Missing observations cannot pass.
+- One Unicode scalar per job. Some characters may lack display glyphs. Export JSON to keep the exact values. The local record store is bounded. Imports are user-supplied and unauthenticated. The protocol checks compatibility, not identity of the physical device.
+- Four 1,125-run stress sessions tested repeatability on one board. Each grouping appears five times per session. Neither arbitrary clock offsets nor other boards have been tested. See [the writer finding](../docs/writer-finding.md).
+- Two sessions include a public SHA-256 fingerprint of the USB stream. These checks detect changes against the recorded checksum. They cannot establish the source of the file, prevent deliberate recomputation, or certify the quality of the random bits.
+- SameTick uses a bare-metal RISC-V application and the BIO engine. The simulation covers BIO. Xous userspace, memory protection, Iris inspection and a full-chip simulation are outside this implementation.
