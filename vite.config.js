@@ -34,8 +34,10 @@ export default defineConfig({
             }
           }
           try {
-            const { word, slots, kind, probe } = JSON.parse(data);
-            if (kind === "probe") {
+            const { word, slots, kind, probe, program } = JSON.parse(data);
+            if (kind === "kernel") {
+              if (!program || !existsSync(".local/kernel.bin")) throw Error();
+            } else if (kind === "probe") {
               if (
                 typeof probe !== "string" ||
                 !/^[0-4][0123f]{4}$/.test(probe) ||
@@ -54,9 +56,11 @@ export default defineConfig({
               throw Error();
             running = true;
             const args =
-              kind === "probe"
-                ? ["python3", "tools/probe_rtl.py", probe]
-                : ["python3", "tools/rtl.py", "--stdin"];
+              kind === "kernel"
+                ? ["python3", "tools/kernel_rtl.py"]
+                : kind === "probe"
+                  ? ["python3", "tools/probe_rtl.py", probe]
+                  : ["python3", "tools/rtl.py", "--stdin"];
             if (process.platform === "win32")
               args.unshift("wsl", "-d", "Ubuntu", "--");
             const child = execFile(
@@ -72,7 +76,11 @@ export default defineConfig({
               },
             );
             child.stdin.on("error", () => {});
-            child.stdin.end(JSON.stringify({ word, slots, kind }));
+            child.stdin.end(
+              JSON.stringify(
+                kind === "kernel" ? program : { word, slots, kind },
+              ),
+            );
           } catch {
             running = false;
             res.statusCode = 400;

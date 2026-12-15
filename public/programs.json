@@ -1,0 +1,377 @@
+{
+  "timestamp": "2026-12-15T19:31:40.718Z",
+  "trials": [
+    {
+      "program": {
+        "mode": 1,
+        "inputs": [
+          65,
+          91,
+          73,
+          108
+        ],
+        "offsets": "0000",
+        "words": [
+          85078675,
+          1229459,
+          1217075
+        ]
+      },
+      "rtl": {
+        "kernel": "dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da",
+        "level": 1284,
+        "events": 0,
+        "status": 0,
+        "fifo": [],
+        "acks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rev": "7e9c9615e1c900c7ddae1c4645a87078b217abc3"
+      },
+      "usb": {
+        "request": "P6c108d47100000041005b0049006c051232930012c29300129233",
+        "reply": "3P6c108d4766b8c7191b9eb588fe5ac52c7bf853e5dff51268a41ba4220c779671f9b62b0f00dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da050400000000000000000000010000000200000003"
+      }
+    },
+    {
+      "program": {
+        "mode": 1,
+        "inputs": [
+          65,
+          91,
+          73,
+          108
+        ],
+        "offsets": "0123",
+        "words": [
+          85078675,
+          1229459,
+          1217075
+        ]
+      },
+      "rtl": {
+        "kernel": "dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da",
+        "level": 1284,
+        "events": 10,
+        "status": 0,
+        "fifo": [],
+        "acks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rev": "7e9c9615e1c900c7ddae1c4645a87078b217abc3"
+      },
+      "usb": {
+        "request": "P62fc9a88101230041005b0049006c051232930012c29300129233",
+        "reply": "3P62fc9a8815d5a98815dc2afa0a5d4fee08c920aefe24344456dfcdf0a9f6eb565bc0444d00dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da050400000a00000000000000010000000200000003"
+      }
+    },
+    {
+      "program": {
+        "mode": 0,
+        "inputs": [
+          17,
+          23,
+          41,
+          67
+        ],
+        "offsets": "0000",
+        "words": [
+          2232851,
+          1204787
+        ]
+      },
+      "rtl": {
+        "kernel": "dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da",
+        "level": 1300,
+        "events": 0,
+        "status": 0,
+        "fifo": [
+          68
+        ],
+        "acks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rev": "7e9c9615e1c900c7ddae1c4645a87078b217abc3"
+      },
+      "usb": {
+        "request": "Pf0ef68220000000110017002900430022121300126233",
+        "reply": "3Pf0ef68228478c0206067870338bc32727288baca1984ec994f258ad9b5a352412d08778e00dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da05140000000000004400000000000000010000000200000003"
+      }
+    },
+    {
+      "program": {
+        "mode": 0,
+        "inputs": [
+          17,
+          23,
+          41,
+          67
+        ],
+        "offsets": "0123",
+        "words": [
+          2232851,
+          1204787
+        ]
+      },
+      "rtl": {
+        "kernel": "dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da",
+        "level": 1348,
+        "events": 0,
+        "status": 0,
+        "fifo": [
+          68,
+          93,
+          166,
+          271
+        ],
+        "acks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rev": "7e9c9615e1c900c7ddae1c4645a87078b217abc3"
+      },
+      "usb": {
+        "request": "Pc4f969eb0012300110017002900430022121300126233",
+        "reply": "3Pc4f969ebefdda318ac9a4221fcb299d59dffc69743fe5055947682bad2c00ab27de1ef6a00dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da0544000000000000440000005d000000a60000010f00000000000000010000000200000003"
+      }
+    },
+    {
+      "program": {
+        "mode": 1,
+        "inputs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "offsets": "0000",
+        "words": [
+          1049107,
+          1184307
+        ]
+      },
+      "rtl": {
+        "kernel": "dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da",
+        "level": 1284,
+        "events": 1,
+        "status": 0,
+        "fifo": [],
+        "acks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rev": "7e9c9615e1c900c7ddae1c4645a87078b217abc3"
+      },
+      "usb": {
+        "request": "P7c33af981000000000000000000000010021300121233",
+        "reply": "3P7c33af98a64183415cf18a3baba49a4ab65403ae3724b7193459cea5fcd08c4b186085ee00dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da050400000100000000000000010000000200000003"
+      }
+    },
+    {
+      "program": {
+        "mode": 1,
+        "inputs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "offsets": "0123",
+        "words": [
+          1049107,
+          1184307
+        ]
+      },
+      "rtl": {
+        "kernel": "dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da",
+        "level": 1284,
+        "events": 15,
+        "status": 0,
+        "fifo": [],
+        "acks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rev": "7e9c9615e1c900c7ddae1c4645a87078b217abc3"
+      },
+      "usb": {
+        "request": "P829166ad1012300000000000000000010021300121233",
+        "reply": "3P829166ad741aa7fa6e6c3451ff5a025d039b07abdc9b6a365f625340730a2590450310b100dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da050400000f00000000000000010000000200000003"
+      }
+    },
+    {
+      "program": {
+        "mode": 2,
+        "inputs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "offsets": "0000",
+        "words": [
+          1049107,
+          1184307
+        ]
+      },
+      "rtl": {
+        "kernel": "dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da",
+        "level": 1284,
+        "events": 16777214,
+        "status": 0,
+        "fifo": [],
+        "acks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rev": "7e9c9615e1c900c7ddae1c4645a87078b217abc3"
+      },
+      "usb": {
+        "request": "Pf378de122000000000000000000000010021300121233",
+        "reply": "3Pf378de1298ae1aee753a5e4eec310c3994f80d2a54e4fc55ce0cda286b29b751c4aa716c00dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da0504fffffe00000000000000010000000200000003"
+      }
+    },
+    {
+      "program": {
+        "mode": 2,
+        "inputs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "offsets": "0123",
+        "words": [
+          1049107,
+          1184307
+        ]
+      },
+      "rtl": {
+        "kernel": "dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da",
+        "level": 1284,
+        "events": 16777200,
+        "status": 0,
+        "fifo": [],
+        "acks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rev": "7e9c9615e1c900c7ddae1c4645a87078b217abc3"
+      },
+      "usb": {
+        "request": "P656813a62012300000000000000000010021300121233",
+        "reply": "3P656813a69120ffd9ff3e1e0808badaef000ce352fe0a9f2640c90dff2a72960f458a609a00dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da0504fffff000000000000000010000000200000003"
+      }
+    },
+    {
+      "program": {
+        "mode": 0,
+        "inputs": [
+          3,
+          9,
+          27,
+          81
+        ],
+        "offsets": "0000",
+        "words": [
+          7471763,
+          1229363
+        ]
+      },
+      "rtl": {
+        "kernel": "dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da",
+        "level": 1300,
+        "events": 0,
+        "status": 0,
+        "fifo": [
+          10
+        ],
+        "acks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rev": "7e9c9615e1c900c7ddae1c4645a87078b217abc3"
+      },
+      "usb": {
+        "request": "P457b8a7a0000000030009001b0051007202930012c233",
+        "reply": "3P457b8a7a7efe2bbd77fc71e232d89d7d83d43af95a14a9d07e6278238e31c9b034ecc3f100dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da05140000000000000a00000000000000010000000200000003"
+      }
+    },
+    {
+      "program": {
+        "mode": 0,
+        "inputs": [
+          3,
+          9,
+          27,
+          81
+        ],
+        "offsets": "0123",
+        "words": [
+          7471763,
+          1229363
+        ]
+      },
+      "rtl": {
+        "kernel": "dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da",
+        "level": 1348,
+        "events": 0,
+        "status": 0,
+        "fifo": [
+          10,
+          17,
+          32,
+          91
+        ],
+        "acks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rev": "7e9c9615e1c900c7ddae1c4645a87078b217abc3"
+      },
+      "usb": {
+        "request": "Pae96fab00012300030009001b0051007202930012c233",
+        "reply": "3Pae96fab04b15e714e7c3bd3f54520af191f0f20efad68503671411cfcaea158bec74398b00dbf6f9a7e7bd47afaf3985166548759118070a9001dd809a8c291e326b4a82da05440000000000000a00000011000000200000005b00000000000000010000000200000003"
+      }
+    }
+  ],
+  "signatures": [
+    {
+      "value": "AQJmawDxi/7W8PM/Av2KwgAHTCHq+kxCT7KWA2ERLunOZmUIQca/4loTawlaz7FZH1iCDZTBv1ShJQ5TbGTvfQoBAAECdLMqUcKJ1hrVybOOcdaQid2Y9bEIb2A4HbFa8WkrUjkFSlNamSkhBk0k6HFg2jh8fDW13bySu4HkH6hAQQVEjQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBACJEYWJhbyB8IHNoaXBtZW50IDQyIHwgc2VhbHMgaW50YWN0",
+      "usb": {
+        "request": "M1f3917ce0102666b00f18bfed6f0f33f02fd8ac200074c21eafa4c424fb2960361112ee9ce66650841c6bfe25a136b095acfb1591f58820d94c1bf54a1250e536c64ef7d0a0100010274b32a51c289d61ad5c9b38e71d69089dd98f5b1086f60381db15af1692b5239054a535a992921064d24e87160da387c7c35b5ddbc92bb81e41fa8404105448d00000000000000000000000000000000000000000000000000000000000000000101010022446162616f207c20736869706d656e74203432207c207365616c7320696e74616374",
+        "reply": "3M1f3917cef40795a8559d8f4fc8efa8c61460fe70ee596f4fe9b0f76a7c43fc336623be9c0001"
+      }
+    },
+    {
+      "value": "AQJmawDxi/7W8PM/Av2KwgAHTCHq+kxCT7KWA2ERLunOZmUIQca/4loTawlaz7FZH1iCDZTBv1ShJQ5TbGTvfQoBAAECdLMqUcKJ1hrVybOOcdaQid2Y9bEIb2A4HbFa8WkrUjkFSlNamSkhBk0k6HFg2jh8fDW13bySu4HkH6hAQQVEjQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBACJEYWJhbyB8IHNoaXBtZW50IDQyIHwgc2VhbHMgaW50YWN1",
+      "usb": {
+        "request": "M109f1fb40102666b00f18bfed6f0f33f02fd8ac200074c21eafa4c424fb2960361112ee9ce66650841c6bfe25a136b095acfb1591f58820d94c1bf54a1250e536c64ef7d0a0100010274b32a51c289d61ad5c9b38e71d69089dd98f5b1086f60381db15af1692b5239054a535a992921064d24e87160da387c7c35b5ddbc92bb81e41fa8404105448d00000000000000000000000000000000000000000000000000000000000000000101010022446162616f207c20736869706d656e74203432207c207365616c7320696e74616375",
+        "reply": "3M109f1fb49fefd8a3262a99ac4526b52ad8da285596a5a8dc356b5d5340652be1f07e668f0000"
+      }
+    }
+  ]
+}

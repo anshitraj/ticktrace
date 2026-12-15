@@ -4,7 +4,7 @@
 #include "hardware/sha.h"
 #include "hardware/trng.h"
 
-static char line[48], out[256];
+static char line[2473], out[256];
 static unsigned used, pos;
 static const char hex[]="0123456789abcdef";
 
@@ -175,14 +175,21 @@ static int finish_report(void) {
     for(unsigned i=0;i<32;i++) put(digest[i],2);
     return 0;
 }
+#include "apps.inc"
 static void handle(void){
     int writing=(used==13 && line[0]=='W');
     int probing=(used==14 && line[0]=='D');
     int begin=(used==13 && line[0]=='B') || (used==21 && line[0]=='S');
     int end=used==9 && line[0]=='E';
-    if(!(begin || end || writing || probing || (used==9 && line[0]=='H') || (used==45 && line[0]=='R'))) return;
+    int app=(line[0]=='P' && used>=30 && used<=126) || (line[0]=='M' && used>=9);
+    if(!(app || begin || end || writing || probing || (used==9 && line[0]=='H') || (used==45 && line[0]=='R'))) return;
     for(unsigned i=1;i<used;i++)
         if(!((line[i]>='0'&&line[i]<='9')||(line[i]>='a'&&line[i]<='f'))) return;
+    if(app) {
+        limit=0;
+        app_request();
+        return;
+    }
     pos=0;
     out[pos++]=(begin||end)?'2':'1';
     for(unsigned i=0;i<used;i++) out[pos++]=line[i];
@@ -217,6 +224,7 @@ static void echo_task(void){
     if(!tud_cdc_connected()){ used=0; limit=0; return; }
     if(!tud_cdc_available() || tud_cdc_write_available()<sizeof(out)) return;
     int ch=tud_cdc_read_char();
-    if(ch=='\n'){handle(); used=0;}
+    if(ch=='\n'){if(used && used<=sizeof(line)) handle(); used=0;}
     else if(used<sizeof(line)) line[used++]=ch;
+    else used=sizeof(line)+1;
 }

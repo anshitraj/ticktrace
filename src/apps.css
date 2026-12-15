@@ -1,0 +1,304 @@
+.apps {
+  max-width: 1180px;
+  margin: 28px auto 60px;
+  line-height: 1.5;
+}
+.apps h1,
+.apps h2,
+.apps h3,
+.apps p {
+  margin: 0;
+}
+.apps h1 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+.apps h2 {
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+.apps h3 {
+  font-size: 23px;
+  margin-top: 8px;
+}
+.apps p {
+  color: var(--quiet);
+  font-size: 14px;
+  margin: 10px 0 16px;
+}
+.apps .attention {
+  color: #a53b14;
+}
+.appTitle,
+.readingHead,
+.appActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.appTitle span {
+  color: var(--quiet);
+}
+.appTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0 22px;
+}
+.appTabs button {
+  padding: 10px 15px;
+  border-radius: 25px;
+}
+.appTabs button[aria-pressed="true"],
+.runApp {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: white;
+}
+.appGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 20px;
+}
+.appEditor,
+.appResults {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(14px, 2vw, 28px);
+  min-width: 0;
+}
+.appEditor fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.appEditor label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.appEditor input,
+.appEditor select {
+  width: 100%;
+  font-family: var(--mono);
+  padding: 9px;
+}
+.appEditor textarea {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  resize: vertical;
+  background: var(--deep);
+  color: #aff7cb;
+  padding: 15px;
+  border: 0;
+  font: 15px/1.6 var(--mono);
+  border-radius: 10px;
+}
+.appInputs,
+.crates,
+.appFields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+.appFields {
+  grid-template-columns: 1fr 1fr;
+}
+.appEditor details {
+  padding: 10px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.appEditor code {
+  font-family: var(--mono);
+}
+.appActions {
+  justify-content: flex-start;
+  margin-top: 12px;
+}
+.appActions button {
+  padding: 12px 18px;
+  border-radius: 25px;
+}
+.appEditor .csvUpload {
+  position: relative;
+  color: var(--green);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.csvUpload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.csvUpload:focus-within {
+  outline: 2px solid;
+}
+.appResults {
+  background: var(--deep);
+  color: white;
+  display: grid;
+  gap: 16px;
+}
+.appResults .appTitle button {
+  background: transparent;
+  color: white;
+  border-color: #ffffff55;
+}
+.appIntro {
+  padding: 20px 6px;
+}
+.appIntro small,
+.readingHead {
+  font: 12px/1.45 var(--mono);
+}
+.appIntro small {
+  color: var(--mint);
+}
+.appIntro p {
+  color: var(--soft);
+}
+.appIntro h2 {
+  margin: 15px 0 24px;
+  line-height: 1.15;
+  font-size: clamp(26px, 3vw, 42px);
+}
+.lanes > div {
+  display: grid;
+  grid-template-columns: 25px repeat(4, 1fr) 92px;
+  gap: 5px;
+  align-items: center;
+  margin: 8px 0;
+}
+.lanes code {
+  font: 13px var(--mono);
+  text-align: right;
+}
+.lanes i {
+  background: #ffffff1a;
+  border-radius: 4px;
+  min-height: 34px;
+}
+.lanes .firing {
+  background: var(--mint);
+}
+.reading {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 16px;
+  border-radius: 12px;
+}
+.readingHead {
+  color: var(--green);
+}
+.reading dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px;
+  font-size: 13px;
+  margin: 10px 0 2px;
+}
+.reading dd {
+  font: 13px/1.6 var(--mono);
+  text-align: right;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.reading p {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+.crates > div {
+  border: 1px solid var(--line);
+  padding: 9px 1px;
+  text-align: center;
+  font-size: 12px;
+  border-radius: 9px;
+}
+.crates b {
+  display: block;
+  font-size: 20px;
+}
+.crates .lost {
+  background: #ffe4d4;
+  color: #842900;
+  border-color: #fac7b3;
+}
+.crates .seen {
+  background: var(--leaf);
+  color: var(--forest);
+}
+@media (max-width: 850px) {
+  .appGrid {
+    grid-template-columns: 1fr;
+  }
+  .apps {
+    margin-top: 16px;
+  }
+  .appTabs {
+    gap: 5px;
+  }
+  .appTabs button {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .appInputs input {
+    padding: 6px;
+  }
+}
+@media (max-width: 440px) {
+  .appInputs,
+  .crates {
+    gap: 4px;
+  }
+  .crates > div {
+    font-size: 10px;
+  }
+  .crates b {
+    font-size: 17px;
+  }
+  .reading {
+    padding: 10px;
+  }
+  .appEditor textarea {
+    font-size: 13px;
+  }
+  .appActions button {
+    padding: 10px 12px;
+  }
+}
+.sweepMap > div {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 3px;
+  max-width: 425px;
+}
+.sweepMap p {
+  color: var(--soft);
+}
+.sweepMap button {
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 3px;
+  background: var(--mint);
+  border: none;
+}
+.sweepMap button.missing {
+  background: #ffac68;
+}
+.sweepMap button.diff {
+  background: #c296fc;
+}
+.sweepMap button:hover:not(:disabled) {
+  background: white;
+}

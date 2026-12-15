@@ -1,0 +1,115 @@
+.boardViewer {
+  width: 100%;
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  position: relative;
+  min-width: 0;
+}
+.modelArea {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 50/36;
+  background: radial-gradient(circle, #8ed6a44a 1px, transparent 1.3px)
+    center/17px 17px;
+}
+.modelArea:before,
+.modelArea:after {
+  content: "+";
+  position: absolute;
+  color: #779689;
+  font: 23px/1 var(--mono);
+}
+.modelArea:before {
+  top: -3px;
+  left: -2px;
+}
+.modelArea:after {
+  bottom: -3px;
+  right: -2px;
+}
+.modelArea canvas,
+.modelArea img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 14px 12px #002d202b);
+}
+.modelArea canvas {
+  cursor: grab;
+  touch-action: none;
+}
+.modelArea canvas:active {
+  cursor: grabbing;
+}
+.boardViewer figcaption {
+  display: flex;
+  gap: 3px;
+  margin-top: 10px;
+  border-radius: 32px;
+  padding: 4px;
+  background: var(--deep);
+}
+.boardViewer figcaption button {
+  color: var(--chalk);
+  border: 1px solid transparent;
+  border-radius: 30px;
+  background: transparent;
+  min-height: 34px;
+  padding: 5px 16px;
+}
+.boardViewer figcaption button[aria-pressed="true"],
+.boardViewer figcaption button:hover:not(:disabled) {
+  border-color: var(--mint);
+  background: #124329;
+}
+.modelArea .pin {
+  position: absolute;
+  border-radius: 50%;
+  width: 5%;
+  min-height: 0;
+  padding: 0;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: 0;
+}
+.modelArea .pin[aria-pressed="true"],
+.modelArea .pin:hover:not(:disabled) {
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 4px var(--pine);
+  background: #7dffc56e;
+}
+.boardViewer output {
+  position: absolute;
+  bottom: 15%;
+  color: var(--mint);
+  background: var(--deep);
+  font: clamp(11px, 1vw, 14px) var(--mono);
+  padding: 4px;
+}
+@media (max-width: 1080px) {
+  .home .bar nav {
+    gap: 1px;
+  }
+  .home .bar nav button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 540px) {
+  .home .bar nav button[aria-current] {
+    display: none;
+  }
+  .home .bar nav button {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  .home .bar nav {
+    flex-wrap: wrap;
+  }
+  .boardViewer output {
+    bottom: 16%;
+  }
+}

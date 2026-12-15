@@ -1,3 +1,4 @@
+import { Apps } from "./Apps";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -52,6 +53,7 @@ const link = new Link(),
     "Stress lab",
     "Live test",
     "Discover",
+    "Chip apps",
   ];
 const sources = {
   model: "Reference model",
@@ -125,7 +127,9 @@ function stored(): R[] {
 }
 function App() {
   const [repairChoice, chooseRepair] = useState("");
-  const [page, go] = useState(location.hash === "#discover" ? 7 : 6),
+  const [page, go] = useState(
+      location.hash === "#discover" ? 7 : location.hash === "#apps" ? 8 : 6,
+    ),
     [mode, source] = useState<Mode>("model"),
     [live, available] = useState(false),
     [connected, connect] = useState(false),
@@ -515,40 +519,42 @@ function App() {
             Dabao Processor Lab
           </button>
           <nav>
-            {(page === 6 ? [6, 7, 5, 0] : [6, 7, 0, 4, 1, 5, 2, 3]).map((i) => (
-              <button
-                disabled={busy}
-                key={i}
-                aria-current={page === i ? "page" : undefined}
-                onClick={() => {
-                  setProgress("");
-                  if (i === 4 || i === 5) {
-                    if (
-                      page === 6 ||
-                      mode === "model" ||
-                      (i === 5 && mode !== "board")
-                    )
-                      source(connected ? "board" : "capture");
-                  }
-                  if (i === 0 && page === 6)
-                    source(connected ? "board" : "model");
-                  go(i);
-                  window.scrollTo(0, 0);
-                  warn("");
-                }}
-              >
-                {page === 6 && i === 5
-                  ? "Hardware report"
-                  : page === 6 && i === 0
-                    ? "All tools"
-                    : i === 6 && page !== 6
-                      ? "Demo"
-                      : pages[i]}
-              </button>
-            ))}
+            {(page === 6 ? [6, 8, 7, 5, 0] : [6, 8, 7, 0, 4, 1, 5, 2, 3]).map(
+              (i) => (
+                <button
+                  disabled={busy}
+                  key={i}
+                  aria-current={page === i ? "page" : undefined}
+                  onClick={() => {
+                    setProgress("");
+                    if (i === 4 || i === 5) {
+                      if (
+                        page === 6 ||
+                        mode === "model" ||
+                        (i === 5 && mode !== "board")
+                      )
+                        source(connected ? "board" : "capture");
+                    }
+                    if (i === 0 && page === 6)
+                      source(connected ? "board" : "model");
+                    go(i);
+                    window.scrollTo(0, 0);
+                    warn("");
+                  }}
+                >
+                  {page === 6 && i === 5
+                    ? "Hardware report"
+                    : page === 6 && i === 0
+                      ? "All tools"
+                      : i === 6 && page !== 6
+                        ? "Demo"
+                        : pages[i]}
+                </button>
+              ),
+            )}
           </nav>
           <div className="row right">
-            {page !== 6 && page !== 7 && (
+            {page !== 6 && page !== 7 && page !== 8 && (
               <select
                 disabled={busy}
                 aria-label="Execution source"
@@ -639,6 +645,7 @@ function App() {
         )}
         {page !== 6 &&
           page !== 7 &&
+          page !== 8 &&
           mode === "board" &&
           !connected &&
           !bootloader && (
@@ -1199,6 +1206,15 @@ function App() {
           </>
         )}
         {page === 3 && <Guide />}
+        {page === 8 && (
+          <Apps
+            connected={connected}
+            link={link}
+            busy={busy}
+            wait={wait}
+            live={live}
+          />
+        )}
         <Discovery
           visible={page === 7}
           connected={connected}

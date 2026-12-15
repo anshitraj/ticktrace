@@ -1,5 +1,17 @@
 # <img src="public/symbol.svg" width="32" alt=""> Dabao Processor Lab
 
+**Two crates were over the temperature limit. The board reported zero alerts.** Four BIO cores wrote at once. Separating those writes recovered both alerts on a physical Dabao A0. We used sample temperatures and measured the actual event register over USB.
+
+[Watch the 56-second live demo](docs/apps.mp4) · [Download Chip apps for offline use](https://github.com/anshitraj/dabao/raw/refs/heads/main/submission/ChipApps.html) · [Reproduce the results](docs/chip-apps.md)
+
+Open the downloaded file and choose **Replay recording**. Try **Sweep 256 · model** to explore the timing map. The corresponding [physical sweep](docs/program-sweep.json) lost at least one alert in **184 of 256** schedules. BIO-sim's internal event latch matched the board in the example runs. Its status read sometimes differed, so the lab preserves both.
+
+![Interactive Dabao illustration with front, back and pin views](docs/landing.png)
+
+Run `npm ci` and `npm run dev` with Node 24, then open [Chip apps](http://127.0.0.1:5173/#apps). Write up to twelve instructions from a 19-operation RV32I subset and compare the model, local BIO-sim and a [compatible board](docs/hardware-setup.md). A separate CPU demo verifies a public Solana memo signature and detects a one-bit change offline. It sends no payments.
+
+## Discover the FIFO behavior
+
 **Four processors finished writing. Only one message arrived.** We reduced that result to two writers and an empty queue on a physical Dabao A0. Moving one write a single instruction later restored both messages.
 
 [Download the offline explorer](https://github.com/anshitraj/dabao/raw/refs/heads/main/submission/Discover.html) · [Watch the 55-second walkthrough](docs/discover.mp4) · [Inspect the evidence](docs/probe-report.md)

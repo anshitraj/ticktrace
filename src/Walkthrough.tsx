@@ -1,3 +1,4 @@
+import { Board } from "./Board";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -504,7 +505,7 @@ export function Walkthrough({
           )}
         </section>
         <div className="boardStage">
-          <Routes key={replay} record={x} word={word} />
+          {x ? <Routes key={replay} record={x} word={word} /> : <Board />}
         </div>
       </div>
       <div className="testBar">

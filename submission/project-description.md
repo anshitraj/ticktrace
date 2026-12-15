@@ -8,6 +8,12 @@ We ran all 3,120 combinations of starting depth, active writers and instruction 
 
 The [programming guide](https://baochip.github.io/baochip-1x/ch02-00-bio-overview.html) describes competing writers waiting their turn. We hope the experiment helps clarify what programmers can rely on. The [55-second walkthrough](../docs/discover.mp4) replays a hardware recording and runs six fresh simulations.
 
+## Try the chip apps
+
+Watch the [live hardware demo](../docs/apps.mp4), then open the downloaded [offline lab](ChipApps.html) and choose **Replay recording**. With four sample crate temperatures, two exceeded the threshold. A simultaneous write hid both alerts on a real board. Scheduling the writes separately preserved both. We measured at least one missing alert in 184 of 256 slot patterns.
+
+The [program editor](../docs/chip-apps.md) supports 19 RV32I operations. Run your own program on all four BIO cores, inspect the simulated event latch and status read separately, and export the measured results. An additional offline Solana memo demo compares the board CPU's Ed25519 verification against WebCrypto without sending funds.
+
 ## Try the reader experiment
 
 Try PASS. When the last two processors read together, both receive the first S. The output still spells PASS, but the second S sits unread. Click **Separate the readers**. The word stays the same. Now each processor has read a different numbered card.

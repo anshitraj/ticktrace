@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:03,669
+Dabao A0 connected over USB. This screen recording uses a live pyserial bridge.
+
+2
+00:00:03,669 --> 00:00:07,832
+Four BIO cores can write to the same event register. What happens when they finish together?
+
+3
+00:00:07,832 --> 00:00:18,740
+These are sample temperatures. Two of the four crates are over 8 °C.
+
+4
+00:00:18,740 --> 00:00:22,952
+All four cores finish. Both alerts vanish. Stagger the writes and both arrive.
+
+5
+00:00:22,952 --> 00:00:29,128
+The board matches the RTL latch. The simulator status read differs. We preserve both.
+
+6
+00:00:29,128 --> 00:00:33,662
+On this board 184 of 256 schedules lost at least one alert. Each square is a USB trial.
+
+7
+00:00:33,662 --> 00:00:43,187
+Change the assembly. Add nine to each reading and tag it with the core ID.
+
+8
+00:00:43,187 --> 00:00:47,616
+One packet arrives, then four. The model and fresh BIO-sim run agree with USB.
+
+9
+00:00:47,616 --> 00:00:51,429
+The main processor can also check a public Solana memo offline. No payment is sent.
+
+10
+00:00:51,429 --> 00:00:56,568
+Both Dabao and WebCrypto accept the original. Changing one bit breaks the signature.

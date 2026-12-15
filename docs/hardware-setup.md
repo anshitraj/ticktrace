@@ -1,8 +1,14 @@
 # Physical Dabao · experimental
 
-## Discover firmware · 16 December 2026
+## Chip apps firmware · 16 December 2026
 
-The new timing sweep needs the **D** command. The 139-block application is installed on the development A0 used here. Its UF2 SHA-256 is `c31bc0ec7f2ce7bb18965b3bd19b10a8c8ee0066fd3b137cc1a494646e9edda6`. All blocks were within the application range, from 0x60060000 through 0x60068aff. The SDK confirmed unchanged boot0 and boot1 hashes, existing bootwait enabled, no bootwait counter change and boot1 returning after reset. Two 3,120-case USB sweeps on COM14 matched the Verilator matrix. The earlier read, write and hardware report commands also passed a fresh 1,125-case run.
+The development A0 now runs the 167-block application. SHA-256 of the installed UF2 is `5aea97923d43ea2997bbb22f2d98d8fa539b6d4a956022829be6b8d284fd0ab3`. The SDK validated the application addresses from 0x60060000 through 0x6006a6ff. Both boot partition hashes matched before and after installation. Bootwait stayed enabled with no counter change. Boot1 returned after reset, then the application appeared on COM14.
+
+The P and M commands require this version. Older commands were retested, including the 3,120-case discovery sweep and 1,125 earlier trials. The [new programs](chip-apps.md) include 1,024 timing checks on USB. An intermediate SDK signature experiment stopped responding and required a physical reset. The installed build uses Monocypher on the CPU for verification. The build pulls its pinned 4.0.2 sources into .local and includes them in the temporary SDK build. Keep the [upstream notices](https://github.com/LoupVaillant/Monocypher/blob/0d85f98c9d9b0227e42cf795cb527dff372b40a4/LICENCE.md) with any redistribution.
+
+## Earlier Discover firmware · 16 December 2026
+
+The timing sweep needs the **D** command. The 139-block application was previously installed on this development A0. Its UF2 SHA-256 is `c31bc0ec7f2ce7bb18965b3bd19b10a8c8ee0066fd3b137cc1a494646e9edda6`. All blocks were within the application range, from 0x60060000 through 0x60068aff. The SDK confirmed unchanged boot0 and boot1 hashes, existing bootwait enabled, no bootwait counter change and boot1 returning after reset. Two 3,120-case USB sweeps on COM14 matched the Verilator matrix. The earlier read, write and hardware report commands also passed a fresh 1,125-case run.
 
 Older SameTick installations still work for the earlier experiments. They cannot run Discover over USB. If you have an older build, use the offline explorer or recorded data. A successful H handshake identifies the reader template only. A D reply also has to identify the probe template. [Protocol and reproduction](discovery.md).
 

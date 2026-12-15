@@ -455,3 +455,88 @@ test("portable explorer verifies hardware with networking offline", async ({
   await expect(p.getByRole("button", { name: "Repeat on USB" })).toHaveCount(0);
   expect(network).toEqual([]);
 });
+test("board views, CSV, chip apps and separate proof sources", async ({
+  page: p,
+}) => {
+  await p.goto("/");
+  const button = (name: string) => p.getByRole("button", { name, exact: true });
+  await button("Back").click();
+  await button("Pins").click();
+  await button("Pin 1 PC13").focus();
+  await expect(p.locator("output").first()).toContainText("BIO29");
+  await button("Front").click();
+  await button("Chip apps").click();
+  await button("Replay recording").click();
+  await expect(p.locator(".appResults")).toContainText(
+    "0 of 2 alerts received",
+  );
+  await expect(p.locator(".appResults")).toContainText(
+    "2 of 2 alerts received",
+  );
+  await expect(p.locator(".appResults")).toContainText(
+    "Simulator status differs",
+  );
+  await p.locator(".csvUpload input").setInputFiles({
+    name: "crate.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from("7.5,8.0,10.1,3.5"),
+  });
+  await expect(p.getByLabel("Core 2", { exact: true })).toHaveValue("10.1");
+  await expect(button("Replay recording")).toHaveCount(0);
+  await button("Custom BIO").click();
+  await p.locator("textarea").fill("0000006f");
+  await expect(p.getByRole("alert")).toContainText("Line 1");
+  await expect(p.locator(".runApp")).toBeDisabled();
+  await p.locator("textarea").fill("addi x4, x4, -1");
+  await p.locator(".runApp").click();
+  await expect(p.locator(".appResults")).toContainText("2 · 8 · 26 · 80", {
+    timeout: 30000,
+  });
+  await button("Solana memo").click();
+  await button("Replay recording").click();
+  await expect(p.locator(".appResults")).toContainText("Signature matches");
+  await expect(p.locator(".appResults")).toContainText("Signature rejected");
+  await button("Verify in browser").click();
+  await expect(p.locator(".appResults")).toContainText("WebCrypto only");
+  await expect(p.locator(".appResults")).not.toContainText("Dabao CPU");
+});
+test("landing and chip apps fit narrow screens", async ({ page: p }) => {
+  for (const w of [320, 390, 768, 1060, 1240]) {
+    await p.setViewportSize({ width: w, height: 840 });
+    await p.goto("/");
+    await p.evaluate(() => document.fonts.ready);
+    const width = () => p.evaluate(() => document.documentElement.scrollWidth);
+    expect(await width()).toBeLessThanOrEqual(w + 1);
+    await p.getByRole("button", { name: "Chip apps", exact: true }).click();
+    await p.getByRole("button", { name: "Replay recording" }).click();
+    await expect(p.locator(".appResults")).toContainText(
+      "2 of 2 alerts received",
+    );
+    expect(await width()).toBeLessThanOrEqual(w + 1);
+  }
+});
+test("portable chip apps replay USB offline and sweep the model", async ({
+  page: p,
+  context,
+}) => {
+  const { pathToFileURL } = await import("node:url");
+  const network: string[] = [];
+  p.on("request", (r) => {
+    if (/^https?:/.test(r.url())) network.push(r.url());
+  });
+  await context.setOffline(true);
+  await p.goto(pathToFileURL("submission/ChipApps.html").href);
+  const button = (name: string) => p.getByRole("button", { name, exact: true });
+  await button("Replay recording").click();
+  await expect(p.locator(".appResults")).toContainText(
+    "2 of 2 alerts received",
+  );
+  await button("Sweep 256 · model").click();
+  await expect(p.locator(".sweepMap")).toContainText("184 of 256");
+  await button("Slots 0123 missing 0").click();
+  await expect(p.getByLabel("Slots · cores 0–3")).toHaveValue("0123");
+  await button("Solana memo").click();
+  await button("Replay recording").click();
+  await expect(p.locator(".appResults")).toContainText("Signature rejected");
+  expect(network).toEqual([]);
+});

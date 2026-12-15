@@ -4,3 +4,7 @@
 submission/Discover.html linguist-generated=true
 public/probe-*.json linguist-generated=true
 docs/probe-repeat.json linguist-generated=true
+submission/ChipApps.html linguist-generated=true
+public/board-*.webp binary
+docs/program-sweep.json linguist-generated=true
+docs/app-film-frames.json linguist-generated=true
