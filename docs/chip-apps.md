@@ -1,6 +1,6 @@
 # Four channels, two missing alerts
 
-[Captioned live demo](apps.mp4) · [Offline app](https://github.com/anshitraj/dabao/raw/refs/heads/main/submission/ChipApps.html) · [USB and RTL examples](../public/programs.json) · [1,024 physical trials](program-sweep.json)
+[Captioned live demo](apps.mp4) · [Offline app](https://github.com/anshitraj/ticktrace/raw/refs/heads/main/submission/ChipApps.html) · [USB and RTL examples](../public/programs.json) · [1,024 physical trials](program-sweep.json)
 
 ![The same two alerts disappear and return on the connected board](apps.png)
 

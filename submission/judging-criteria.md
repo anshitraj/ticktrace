@@ -1,6 +1,6 @@
 # Judge’s guide
 
-**Start with [Discover](https://github.com/anshitraj/dabao/raw/refs/heads/main/submission/Discover.html).** Save the file and open it in Chrome or Edge. Choose **Minimize**, then **Verify repair**. Watch the missing ID return. **Which rule predicts the queue?** tests four explanations against 3,120 recorded cases. The [walkthrough](../docs/discover.mp4) also shows the live simulator. From a checkout with Node 24, `npm run discover` regenerates the report without installing packages.
+**Start with [Discover](https://github.com/anshitraj/ticktrace/raw/refs/heads/main/submission/Discover.html).** Save the file and open it in Chrome or Edge. Choose **Minimize**, then **Verify repair**. Watch the missing ID return. **Which rule predicts the queue?** tests four explanations against 3,120 recorded cases. The [walkthrough](../docs/discover.mp4) also shows the live simulator. From a checkout with Node 24, `npm run discover` regenerates the report without installing packages.
 
 | Criterion | What to try |
 |---|---|

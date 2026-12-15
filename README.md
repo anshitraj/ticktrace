@@ -2,7 +2,7 @@
 
 **Two temperature readings should have triggered warnings. The board reported zero.** Four BIO cores wrote at once. Separating those writes recovered both alerts on a physical Dabao A0. We used sample temperatures and measured the actual event register over USB.
 
-[Watch the captioned live demo](docs/apps.mp4) · [Timed narration](submission/voiceover.md) · [Download Chip apps for offline use](https://github.com/anshitraj/dabao/raw/refs/heads/main/submission/ChipApps.html) · [Reproduce the results](docs/chip-apps.md)
+[Watch the captioned live demo](docs/apps.mp4) · [Timed narration](submission/voiceover.md) · [Download Chip apps for offline use](https://github.com/anshitraj/ticktrace/raw/refs/heads/main/submission/ChipApps.html) · [Reproduce the results](docs/chip-apps.md)
 
 The videos and some screenshots show the earlier project name. The original hardware recordings are unchanged.
 
@@ -27,7 +27,7 @@ In both runs, Dabao and WebCrypto accepted the original Ed25519 signature and re
 
 **Four processors finished writing. Only one message arrived.** We reduced that result to two writers and an empty queue on a physical Dabao A0. Moving one write a single instruction later restored both messages.
 
-[Download the offline explorer](https://github.com/anshitraj/dabao/raw/refs/heads/main/submission/Discover.html) · [Watch the 55-second walkthrough](docs/discover.mp4) · [Inspect the evidence](docs/probe-report.md)
+[Download the offline explorer](https://github.com/anshitraj/ticktrace/raw/refs/heads/main/submission/Discover.html) · [Watch the 55-second walkthrough](docs/discover.mp4) · [Inspect the evidence](docs/probe-report.md)
 
 Open the downloaded HTML in Chrome or Edge and click **Minimize**, then **Verify repair**. Pick a square on the timing map to try another case. The file includes measured USB frames and simulation results. It checks them locally, with no installation or network required. The video uses recorded hardware data and reruns six cases in BIO-sim.
 

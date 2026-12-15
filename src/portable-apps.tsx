@@ -18,7 +18,7 @@ function Portable() {
         <div className="bar">
           <strong className="brand">TickTrace</strong>
           <span>Offline · USB recordings and editable model</span>
-          <a className="right" href="https://github.com/anshitraj/dabao">
+          <a className="right" href="https://github.com/anshitraj/ticktrace">
             Source and live setup ↗
           </a>
         </div>
