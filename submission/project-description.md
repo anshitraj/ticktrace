@@ -1,8 +1,8 @@
-# Dabao Processor Lab
+# TickTrace
 
 Four processors wrote their IDs to a queue with space for all four. Every processor reported finishing. The queue held just one ID.
 
-Dabao Processor Lab lets you investigate that result on a real board, in BIO-sim or with the [offline explorer](Discover.html). Open **Discover**, choose **Minimize** and then **Verify repair**. Two cores writing to an empty queue still reproduce the loss. Each writer succeeds alone. Move one write a single instruction later and both arrive.
+TickTrace lets you investigate that result on a real board, in BIO-sim or with the [offline explorer](Discover.html). Open **Discover**, choose **Minimize** and then **Verify repair**. Two cores writing to an empty queue still reproduce the loss. Each writer succeeds alone. Move one write a single instruction later and both arrive.
 
 We ran all 3,120 combinations of starting depth, active writers and instruction timing in our [bounded experiment](../docs/discovery.md) twice on one Dabao A0. The recorded queues matched the simulated circuit in every case. In 2,080 configurations at least one writer's ID was missing. The lab found and checked an alternate timing for every failure. The [engineering report](../docs/probe-report.md) contains the frames, simulated edges and commands to reproduce the finding.
 

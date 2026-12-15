@@ -256,8 +256,8 @@ test("writer program runs live RTL and compares captured board", async ({
 test("no typing demo and offline fingerprint recheck", async ({ page: p }) => {
   await p.goto("/");
   const button = (name: string) => p.getByRole("button", { name, exact: true });
-  await expect(p).toHaveTitle("Dabao Processor Lab");
-  await expect(button("Dabao Processor Lab home")).toBeVisible();
+  await expect(p).toHaveTitle("TickTrace");
+  await expect(button("TickTrace home")).toBeVisible();
   await expect(p.locator("h1")).toContainText("Who read what?");
   await expect(p.getByLabel("Your four letters")).toHaveValue("PASS");
   await button("See an example").click();

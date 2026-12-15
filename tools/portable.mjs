@@ -41,13 +41,13 @@ const licenses = [
 ]
   .map(
     (p) =>
-      (p || "Dabao Processor Lab") +
+      (p || "TickTrace") +
       "\n" +
       read(p ? "node_modules/" + p + "/LICENSE" : "LICENSE"),
   )
   .join("\n\n");
 const html = [
-  '<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>Dabao Processor Lab · ' +
+  '<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>TickTrace · ' +
     (apps ? "Chip apps" : "Discover") +
     "</title>",
   '<meta name="viewport" content="width=device-width, initial-scale=1">',

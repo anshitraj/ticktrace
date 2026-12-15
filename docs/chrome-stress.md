@@ -1,4 +1,4 @@
-# Dabao Processor Lab · Verification report
+# TickTrace · Verification report
 
 2026-12-15T17:29:35.551Z · Chrome Web Serial
 

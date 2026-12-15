@@ -1,4 +1,4 @@
-"""Opt-in bench test. Only use with Dabao Processor Lab already running and Web Serial closed."""
+"""Opt-in bench test. Only use with TickTrace already running and Web Serial closed."""
 import secrets,sys
 import serial
 from serial.tools.list_ports import comports

@@ -1,4 +1,4 @@
-# Dabao Processor Lab · live demonstration
+# TickTrace · live demonstration
 
 **Open Discover first.** “Four writers finished. How many messages arrived?” Point to C0 in the queue. “There was space for all four. The board matches the published circuit. Does that match what a programmer would expect?”
 

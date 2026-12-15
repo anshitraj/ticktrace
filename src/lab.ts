@@ -114,7 +114,7 @@ export function decodeWriter(raw: string, id: string, slots: string): Writer {
   const prefix = "1W" + id + slots + writerHash + "00";
   if (!raw.startsWith(prefix) || !/^[0-9a-f]+$/.test(raw.slice(prefix.length)))
     throw Error(
-      "Writer response invalid. Check the installed Dabao Processor Lab version.",
+      "Writer response invalid. Check the installed TickTrace version.",
     );
   const size = groups(slots).length + 1;
   const body = raw.slice(prefix.length);
@@ -332,7 +332,7 @@ export function reportText(
 ) {
   const s = summarize(report, refs);
   return [
-    "# Dabao Processor Lab · Verification report",
+    "# TickTrace · Verification report",
     "",
     report.started + " · " + report.client,
     "",

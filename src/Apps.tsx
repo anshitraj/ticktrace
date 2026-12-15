@@ -545,7 +545,7 @@ export function Apps({ link, connected, busy, wait, live, offline }: Props) {
                           type: "application/json",
                         }),
                       );
-                      a.download = "dabao-app.json";
+                      a.download = "ticktrace-app.json";
                       a.click();
                       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
                     }}

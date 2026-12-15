@@ -16,7 +16,7 @@ function Portable() {
     <div className="toolsPage">
       <header>
         <div className="bar">
-          <strong className="brand">Dabao Processor Lab</strong>
+          <strong className="brand">TickTrace</strong>
           <span>Offline explorer · Recorded measurements</span>
           <a className="right" href="https://github.com/anshitraj/dabao">
             Source and live setup ↗

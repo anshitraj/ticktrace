@@ -1,4 +1,4 @@
-# Dabao Processor Lab handoff · 16 December 2026
+# TickTrace handoff · 16 December 2026
 
 ## Current build · Discover
 
@@ -30,7 +30,7 @@ The owner-authorized combined firmware was installed at 22:52 IST on one Dabao A
 
 ## Earlier reader-only build
 
-At 22:27 IST the owner-authorized installation completed on one Dabao A0. Boot1 was on COM13, the native Dabao Processor Lab application enumerated as COM14. The SDK acknowledged 116 blocks and verified unchanged boot0/boot1 partition hashes. Bootwait was already enabled and was left alone. The developer transition may have erased device secrets. Do not assume original credentials remain usable. The board's security state after installation was not independently measured.
+At 22:27 IST the owner-authorized installation completed on one Dabao A0. Boot1 was on COM13, the native TickTrace application enumerated as COM14. The SDK acknowledged 116 blocks and verified unchanged boot0/boot1 partition hashes. Bootwait was already enabled and was left alone. The developer transition may have erased device secrets. Do not assume original credentials remain usable. The board's security state after installation was not independently measured.
 
 - Firmware UF2 SHA-256 db2f91918c33863ddfca8c42ecb29241e38f6ba6eaa5ecb37dad8d696c1431c3.
 - The BOAT signature test returned BOBA with T left. Numerical serialization returned BOAT with an empty FIFO.
@@ -41,4 +41,4 @@ At 22:27 IST the owner-authorized installation completed on one Dabao A0. Boot1 
 
 22:33 IST — 23 tests passed with COM14, including physical acquisition. Five Playwright tests passed. Build, type check and lint passed. Physical acquisition verified through pyserial. Video regenerated with bundled board data and RTL edge inspection.
 
-22:35 IST — Chrome connected to the Dabao Processor Lab application on COM14 via Web Serial. The [shared read](docs/chrome-BOBA.json) returned BOBA and left T in the FIFO. The [one-at-a-time read](docs/chrome-BOAT.json) returned BOAT and emptied it. A separate [Chrome sweep](docs/chrome-sweep.json) matched RTL on all 75 schedules. Exactly 24 delivered each job once. All 77 exports had distinct request IDs and passed offline validation.
+22:35 IST — Chrome connected to the TickTrace application on COM14 via Web Serial. The [shared read](docs/chrome-BOBA.json) returned BOBA and left T in the FIFO. The [one-at-a-time read](docs/chrome-BOAT.json) returned BOAT and emptied it. A separate [Chrome sweep](docs/chrome-sweep.json) matched RTL on all 75 schedules. Exactly 24 delivered each job once. All 77 exports had distinct request IDs and passed offline validation.

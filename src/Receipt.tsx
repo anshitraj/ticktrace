@@ -93,7 +93,7 @@ export function CheckFile({
     say("Checking " + file.name + "…");
     try {
       if (file.size > 16000000)
-        throw Error("Choose a Dabao Processor Lab report smaller than 16 MB.");
+        throw Error("Choose a TickTrace report smaller than 16 MB.");
       const data = JSON.parse(await file.text());
       const { summary, references } = portable(data, refs);
       const fingerprint = await verifyHardware(data);

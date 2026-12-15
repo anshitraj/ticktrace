@@ -1,8 +1,10 @@
-# <img src="public/symbol.svg" width="32" alt=""> Dabao Processor Lab
+# <img src="public/symbol.svg" width="32" alt=""> TickTrace
 
-**Two crates were over the temperature limit. The board reported zero alerts.** Four BIO cores wrote at once. Separating those writes recovered both alerts on a physical Dabao A0. We used sample temperatures and measured the actual event register over USB.
+**Two temperature readings should have triggered warnings. The board reported zero.** Four BIO cores wrote at once. Separating those writes recovered both alerts on a physical Dabao A0. We used sample temperatures and measured the actual event register over USB.
 
 [Watch the captioned live demo](docs/apps.mp4) · [Timed narration](submission/voiceover.md) · [Download Chip apps for offline use](https://github.com/anshitraj/dabao/raw/refs/heads/main/submission/ChipApps.html) · [Reproduce the results](docs/chip-apps.md)
+
+The videos and some screenshots show the earlier project name. The original hardware recordings are unchanged.
 
 Open the downloaded file and choose **Replay recording**. Try **Sweep 256 · model** to explore the timing map. The corresponding [physical sweep](docs/program-sweep.json) lost at least one alert in **184 of 256** schedules. BIO-sim's internal event latch matched the board in the example runs. Its status read sometimes differed, so the lab preserves both.
 
@@ -85,7 +87,7 @@ Four processors wrote to a queue with space for all four messages. Each reported
 
 ## Which parts of Dabao does this use?
 
-| Part | Role in Dabao Processor Lab |
+| Part | Role in TickTrace |
 |---|---|
 | Four BIO RISC-V processors | Each processor reads or sends one numbered message. Hardware events control which processors act together. |
 | VexRiscv host and USB | Loads the experiments, reads queue levels and sends the actual results to Chrome or Python. |
@@ -202,7 +204,7 @@ To rerun all 225 cases from scratch and check the resulting data and edge lists 
 
 ## Physical Dabao
 
-The signed UF2 was installed and tested through a direct USB data cable. Boot1 used COM13 and the application enumerated on COM14 in this session. Your port numbers may differ. Read [board setup and risks](docs/hardware-setup.md) before changing any firmware. **The first developer boot can erase device secrets and advance permanent state.** With Dabao Processor Lab already running on a dedicated board, connect via USB data cable and select **Connect Dabao** in Chrome or Edge. After a reset, if the bootloader appears on a board with Dabao Processor Lab already installed, choose **Start installed app**, wait for the port change and connect again. The app requires a versioned CDC handshake. A saved record does not imply a current connection.
+The signed UF2 was installed and tested through a direct USB data cable. Boot1 used COM13 and the application enumerated on COM14 in this session. Your port numbers may differ. Read [board setup and risks](docs/hardware-setup.md) before changing any firmware. **The first developer boot can erase device secrets and advance permanent state.** With TickTrace already running on a dedicated board, connect via USB data cable and select **Connect Dabao** in Chrome or Edge. After a reset, if the bootloader appears on a board with TickTrace already installed, choose **Start installed app**, wait for the port change and connect again. The app requires a versioned CDC handshake. A saved record does not imply a current connection.
 
 ## Tests
 
@@ -227,4 +229,4 @@ JSON v1 stores source, input, card IDs, grouping, build metadata, reports, queue
 
 ## Credits and license
 
-Dabao Processor Lab code and artwork use the [MIT license](LICENSE). The documented behavior, processor and harness are Baochip work. [BIO-sim](https://github.com/baochip/bio-sim) and [Armstrong Subero’s SDK](https://github.com/ArmstrongSubero/dabao-sdk) are fetched separately under their own licenses. The board build uses the SDK’s CDC example, Corigine driver and TinyUSB. Preserve their notices when distributing firmware. Bricolage Grotesque, Geist and IBM Plex Mono are served from Fontsource under the SIL OFL. Lucide provides interface icons. Dependency versions are locked in package-lock.json. [Submission materials](submission/project-description.md) include a recording script and checklist.
+TickTrace code and artwork use the [MIT license](LICENSE). The documented behavior, processor and harness are Baochip work. [BIO-sim](https://github.com/baochip/bio-sim) and [Armstrong Subero’s SDK](https://github.com/ArmstrongSubero/dabao-sdk) are fetched separately under their own licenses. The board build uses the SDK’s CDC example, Corigine driver and TinyUSB. Preserve their notices when distributing firmware. Bricolage Grotesque, Geist and IBM Plex Mono are served from Fontsource under the SIL OFL. Lucide provides interface icons. Dependency versions are locked in package-lock.json. [Submission materials](submission/project-description.md) include a recording script and checklist.

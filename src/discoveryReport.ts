@@ -28,7 +28,7 @@ export function evidence(s: Sweep, root: Case) {
 export function report(s: Sweep, root: Case) {
   const min = shrink(root, s.rows);
   return [
-    "# Dabao Processor Lab · FIFO writer experiment",
+    "# TickTrace · FIFO writer experiment",
     "",
     "Capture time supplied by host · " + s.doc.timestamp,
     "",

@@ -18,7 +18,7 @@ with serial.Serial(device,115200,timeout=4,write_timeout=2) as port:
         return response[:-1].decode('ascii')
     hello='H'+secrets.token_hex(4)
     if exchange(hello)!='1'+hello+template+'00':
-        sys.exit('Dabao Processor Lab handshake failed')
+        sys.exit('TickTrace handshake failed')
     print(json.dumps([exchange(start), None]),flush=True)
     for request in sys.stdin:
         request=request.strip()

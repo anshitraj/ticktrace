@@ -114,7 +114,7 @@ function download(data: R[], csv = false) {
   a.href = URL.createObjectURL(
     new Blob([body], { type: csv ? "text/csv" : "application/json" }),
   );
-  a.download = "dabao-processor-lab-" + data.length + (csv ? ".csv" : ".json");
+  a.download = "ticktrace-" + data.length + (csv ? ".csv" : ".json");
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
@@ -507,7 +507,7 @@ function App() {
         <div className="bar">
           <button
             className="brand"
-            aria-label="Dabao Processor Lab home"
+            aria-label="TickTrace home"
             disabled={busy}
             onClick={() => {
               go(6);
@@ -516,7 +516,7 @@ function App() {
             }}
           >
             <img src="/symbol.svg" alt="" />
-            Dabao Processor Lab
+            TickTrace
           </button>
           <nav>
             {(page === 6 ? [6, 8, 7, 5, 0] : [6, 8, 7, 0, 4, 1, 5, 2, 3]).map(
@@ -611,14 +611,14 @@ function App() {
         )}
         {bootloader && (
           <div role="status" className="warning">
-            Dabao is waiting in its bootloader. If Dabao Processor Lab is
+            Dabao is waiting in its bootloader. If TickTrace is
             already installed, start it and reconnect to the new USB port.{" "}
             <button
               disabled={busy}
               onClick={async () => {
                 if (
                   !confirm(
-                    "Start the installed application? Only continue if you installed Dabao Processor Lab on this board. Starting an unknown developer image can permanently erase factory secrets.",
+                    "Start the installed application? Only continue if you installed TickTrace on this board. Starting an unknown developer image can permanently erase factory secrets.",
                   )
                 )
                   return;
@@ -1279,14 +1279,13 @@ function Guide() {
       <details>
         <summary>Run your own test</summary>
         <p>
-          Connect a board running Dabao Processor Lab in one Chrome window.
+          Connect a board running TickTrace in one Chrome window.
           Enter any four letters or leave PASS in place. Choose Run live test
           and select Dabao USB Serial – Dabao CDC. The last two processors read
           at the same time. Click Separate the readers to try again.
         </p>
         <p>
-          After reset, if you see the bootloader and you know Dabao Processor
-          Lab is installed, start the installed app and reconnect to its new
+          After reset, if you see the bootloader and you know TickTrace is installed, start the installed app and reconnect to its new
           port. See docs/hardware-setup.md before installing anything. First
           developer boot can permanently erase secrets.
         </p>

@@ -1,4 +1,4 @@
-# Dabao Processor Lab · FIFO writer experiment
+# TickTrace · FIFO writer experiment
 
 Capture time supplied by host · 2026-12-15T18:54:26.769626+00:00
 

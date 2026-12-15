@@ -12,7 +12,7 @@ The timing sweep needs the **D** command. The 139-block application was previous
 
 Older SameTick installations still work for the earlier experiments. They cannot run Discover over USB. If you have an older build, use the offline explorer or recorded data. A successful H handshake identifies the reader template only. A D reply also has to identify the probe template. [Protocol and reproduction](discovery.md).
 
-**Verified on Dabao A0.** Boot1 answered on COM13. Dabao Processor Lab enumerated on COM14 and completed both 75-schedule sweeps via pyserial. Chrome Web Serial independently ran all 75 BOAT schedules on COM14. Port numbers may differ on your computer. A USB data cable suffices for this design. No external UART is used.
+**Verified on Dabao A0.** Boot1 answered on COM13. TickTrace enumerated on COM14 and completed both 75-schedule sweeps via pyserial. Chrome Web Serial independently ran all 75 BOAT schedules on COM14. Port numbers may differ on your computer. A USB data cable suffices for this design. No external UART is used.
 
 In Chrome, choose **Connect Dabao** and select **Dabao USB Serial - Dabao CDC**. Look for **Dabao ready · USB**. Keep PASS or type four letters and click **Run live test**. Click **Separate the readers** to repeat the experiment with the readers taking turns. For the editable experiment choose **All tools** and check for **Physical Dabao** and **Dabao connected**. Run **BOAT → BOBA** to reproduce the duplicate, then **Read one at a time** to serialize the reads. Both should pass **Silicon vs RTL**. Only the second should pass **Exactly once**. To verify the saved [Chrome sweep](chrome-sweep.json) offline, run `node tools/verify-sweep.mjs docs/chrome-sweep.json public/rtl.json` from the project root.
 
@@ -33,7 +33,7 @@ Chrome and the command-line tool independently acquired 1,125 trials each. [Veri
 ## Check before doing anything irreversible
 
 1. Connect the board directly using a USB data cable. In Windows PowerShell run `Get-PnpDevice -PresentOnly -Class Ports | Select-Object FriendlyName,InstanceId`. Compare with the unplugged list. Ignore Bluetooth ports. A serial port alone does not identify the firmware.
-2. The chooser also accepts boot1 (1D50:6196). A read-only bootwait check identifies bootloader mode. Disconnect to release the port before other tools use it. If Dabao Processor Lab firmware is already running, close other serial clients. Open the app in Chrome or Edge at http://127.0.0.1:5173 and choose **Connect Dabao**. The SDK’s test VID/PID 1209:0001 is shared. Choose only the newly attached CDC port. The UI requires a nonce echo, protocol version and expected BIO template hash before showing connected. A stock console or BIO-loader cannot answer this request.
+2. The chooser also accepts boot1 (1D50:6196). A read-only bootwait check identifies bootloader mode. Disconnect to release the port before other tools use it. If TickTrace firmware is already running, close other serial clients. Open the app in Chrome or Edge at http://127.0.0.1:5173 and choose **Connect Dabao**. The SDK’s test VID/PID 1209:0001 is shared. Choose only the newly attached CDC port. The UI requires a nonce echo, protocol version and expected BIO template hash before showing connected. A stock console or BIO-loader cannot answer this request.
 3. Otherwise stop here unless the owner has accepted the consequences below. The reference model and saved RTL need no USB permissions.
 
 **First developer boot can permanently erase factory secrets, invalidate credentials and advance a one-way counter.** The flasher overwrites the application and can advance the bootwait counter even without persistent mode. See [BOOTCHAIN.md](https://github.com/betrusted-io/xous-core/blob/dev/bao1x-boot/BOOTCHAIN.md) and [serial_flash.py](https://github.com/ArmstrongSubero/dabao-sdk/blob/26003ea0e64d36519e5860c553e99b2324ab9922/tools/serial_flash.py). Do not use a credential-bearing board for this experiment. Never infer development status from the COM number.
@@ -52,7 +52,7 @@ python -m pip install pure25519==0.0.1
 C_INCLUDE_PATH=/usr/include/newlib bash tools/board.sh
 ```
 
-The script exports the pinned SDK into a temporary directory, substitutes the Dabao Processor Lab CDC handler for the echo task, selects the installed cross compiler and runs the SDK build and signing tools. It never opens a port. Output is `.local/sametick.uf2`. Tested with Ubuntu GCC 14.2.0 and Python 3.14. The USB descriptors are the SDK bench demo's. The UF2 is a development artifact, excluded from source control.
+The script exports the pinned SDK into a temporary directory, substitutes the TickTrace CDC handler for the echo task, selects the installed cross compiler and runs the SDK build and signing tools. It never opens a port. Output is `.local/sametick.uf2`. Tested with Ubuntu GCC 14.2.0 and Python 3.14. The USB descriptors are the SDK bench demo's. The UF2 is a development artifact, excluded from source control.
 
 ## Owner-only deployment
 
@@ -63,7 +63,7 @@ Once the application enumerates, reconnect as above. Start with one BOAT run. In
 
 ## Restart and collect
 
-Bootwait remains enabled. A RESET can bring back the BAOCHIP drive and COM13. On this board with Dabao Processor Lab installed, select that port, choose **Start installed app**, confirm, and wait for the application port. Connect again to the new port. Boot sends one command without rewriting the image or changing bootwait. Do not start an unknown developer image.
+Bootwait remains enabled. A RESET can bring back the BAOCHIP drive and COM13. On this board with TickTrace installed, select that port, choose **Start installed app**, confirm, and wait for the application port. Connect again to the new port. Boot sends one command without rewriting the image or changing bootwait. Do not start an unknown developer image.
 
 To collect hardware JSON from PowerShell instead of Chrome, disconnect the browser first. With pyserial 3.5 installed and the application running, use a fresh output filename.
 

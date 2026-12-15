@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 338 44" role="img" aria-label="Dabao Processor Lab">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 44" role="img" aria-label="TickTrace">
 <circle cx="22" cy="22" r="22" fill="#63f0a2"/>
 <g fill="none" stroke="#054b28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
 <path d="M10 20h5l4 6 8-13"/><path d="M19 26l4 5 11-18"/></g>
-<text x="53" y="32" font-family="Arial, sans-serif" font-size="29" font-weight="bold" letter-spacing="-1.2" fill="#0c361e">Dabao Processor Lab</text>
+<text x="53" y="32" font-family="Arial, sans-serif" font-size="29" font-weight="bold" letter-spacing="-1.2" fill="#0c361e">TickTrace</text>
 </svg>

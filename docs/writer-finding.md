@@ -4,11 +4,11 @@ On a Dabao A0 with room for four entries in an initially empty BIO FIFO, four co
 
 The result agrees with the pinned BIO RTL. It raises a question about the [programming guide, lines 123–127](https://github.com/baochip/baochip-1x/blob/750f0e844bfd0a1bb238aa40c99ee1949e3f7ed5/docs/src/ch02-00-bio-overview.md#L123-L127), which says “Contested writes halt until the core’s turn comes up”. For these non-full queues, we saw no retry in the RTL trace. The experiment does not establish a chip defect, novelty of the behavior or a general guarantee for other revisions.
 
-![Dabao Processor Lab writer results from the saved board capture](writers.png)
+![TickTrace writer results from the saved board capture](writers.png)
 
 ## Reproduce in one minute
 
-1. Start Dabao Processor Lab with the [local instructions](../README.md). Select **Dabao · saved sweep**, then **Writers**. With the updated firmware and a dedicated Dabao, select **Physical Dabao** instead.
+1. Start TickTrace with the [local instructions](../README.md). Select **Dabao · saved sweep**, then **Writers**. With the updated firmware and a dedicated Dabao, select **Physical Dabao** instead.
 2. Click **All together**. Compare the four completion tokens against the queue. Expand the raw records below the trace.
 3. Click **Separate the writes**, then **Two pairs**. Try **Reverse order** to check that the measurement preserves arrival order. **Export evidence** retains the current pair of board and RTL records and up to 75 recent live writer observations.
 4. To rerun the design itself, build BIO-sim, select **RTL · live**, and use **Run live RTL**. The comparison then uses a saved board record.

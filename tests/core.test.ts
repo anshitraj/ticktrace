@@ -179,7 +179,7 @@ describe("CDC protocol fixtures only", () => {
   });
 });
 it.skipIf(!process.env.SAMETICK_PORT)(
-  "physical USB delivery requires attached Dabao with Dabao Processor Lab firmware",
+  "physical USB delivery requires attached Dabao with TickTrace firmware",
   async () => {
     const { execFileSync } = await import("node:child_process");
     const { writeFileSync } = await import("node:fs");

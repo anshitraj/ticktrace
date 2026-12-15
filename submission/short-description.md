@@ -1,3 +1,3 @@
-# Dabao Processor Lab
+# TickTrace
 
-Four cores finished writing. Only one message arrived. Dabao Processor Lab compares real hardware with RTL, reduces the failure to two writers and tests a one-instruction fix.
+Four processors finished writing. Only one message arrived. TickTrace shows why and tests a one-instruction fix on real hardware.

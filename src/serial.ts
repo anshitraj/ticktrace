@@ -126,7 +126,7 @@ export class Link {
       }
       const h = "H" + hex(crypto.getRandomValues(new Uint32Array(1))[0]);
       if ((await this.exchange(h)) !== "1" + h + firmware + "00")
-        throw Error("Dabao Processor Lab v1 handshake failed");
+        throw Error("TickTrace v1 handshake failed");
       return "ready" as const;
     } catch (e) {
       await this.close();
@@ -135,7 +135,7 @@ export class Link {
   }
   async run(word: string, slots: string): Promise<RecordV1> {
     if (this.port?.getInfo().usbVendorId !== 0x1209)
-      throw Error("Dabao Processor Lab firmware required");
+      throw Error("TickTrace firmware required");
     const id = this.nextId();
     const line = await this.exchange(
       "R" + id + slots + jobs(word).map(hex).join(""),
@@ -148,7 +148,7 @@ export class Link {
       !schedules.includes(slots)
     )
       throw Error(
-        "Select an installed Dabao Processor Lab board and a valid grouping",
+        "Select a board running TickTrace and a valid grouping",
       );
     const id = this.nextId();
     return decodeWriter(await this.exchange("W" + id + slots), id, slots);

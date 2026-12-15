@@ -55,7 +55,7 @@ export function Devnet({
     a.href = URL.createObjectURL(
       new Blob([JSON.stringify(result, null, 2)], { type: "application/json" }),
     );
-    a.download = "dabao-devnet-" + result?.tx.slot + ".json";
+    a.download = "ticktrace-devnet-" + result?.tx.slot + ".json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }

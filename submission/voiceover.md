@@ -1,4 +1,4 @@
-# Dabao Processor Lab voiceover
+# TickTrace voiceover
 
 [Watch the walkthrough](../docs/apps.mp4) · [Download the timed script](../docs/voiceover.srt) · [Inspect the hardware results](../docs/chip-apps.md#live-solana-devnet-verification)
 
